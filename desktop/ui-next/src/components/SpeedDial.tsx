@@ -104,9 +104,10 @@ export function SpeedDial({
           </linearGradient>
         </defs>
 
-        {/* The frame: track and scale stay faint at rest, so the smaller GO
-            still reads as part of a dial. */}
-        <g style={{ opacity: atRest ? 0.38 : 1, transition: "opacity 400ms ease" }}>
+        {/* The frame is the instrument, not the button. It appears when a
+            run starts and leaves with GO at rest, so nothing sits behind the
+            idle button. */}
+        <g style={{ opacity: atRest ? 0 : 1, transition: "opacity 300ms var(--ease-out)" }}>
           <path
             d={arcPath}
             fill="none"
@@ -138,7 +139,7 @@ export function SpeedDial({
         </g>
 
         {/* The reading face: lit arc and needle, only while a run exists. */}
-        <g style={{ opacity: atRest ? 0 : 1, transition: "opacity 400ms ease" }}>
+        <g style={{ opacity: atRest ? 0 : 1, transition: "opacity 300ms var(--ease-out)" }}>
           <path
             d={arcPath}
             fill="none"
@@ -149,7 +150,6 @@ export function SpeedDial({
               strokeDasharray: arcLen,
               strokeDashoffset: arcLen * (1 - frac),
               transition: "stroke-dashoffset 170ms cubic-bezier(0.22, 1, 0.36, 1)",
-              filter: "drop-shadow(0 0 5px var(--brand-mid))",
             }}
           />
 
@@ -161,11 +161,7 @@ export function SpeedDial({
               transition: "transform 170ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms ease",
             }}
           >
-            <path
-              d={needlePath}
-              fill="url(#qcDialNeedle)"
-              style={{ filter: "drop-shadow(0 1px 5px rgb(0 0 0 / 0.5))" }}
-            />
+            <path d={needlePath} fill="url(#qcDialNeedle)" />
           </g>
         </g>
       </svg>
@@ -179,9 +175,9 @@ export function SpeedDial({
           aria-label={phase === "done" ? t("startAgain") : t("startTest")}
           title={phase === "done" ? t("startAgain") : undefined}
           className={cn(
-            "absolute left-1/2 top-1/2 grid size-[50%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border transition-[opacity,border-color,transform] duration-300",
-            "border-[rgb(255_255_255/0.14)] bg-black/35 shadow-[inset_0_1px_0_rgb(255_255_255/0.10)] backdrop-blur-[14px] backdrop-saturate-150",
-            "hover:border-[rgb(255_255_255/0.26)] active:scale-[0.985] [-webkit-tap-highlight-color:transparent]",
+            "absolute left-1/2 top-1/2 grid size-[50%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border transition-[opacity,border-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "border-[var(--line-strong)] bg-[var(--surface-2)] shadow-[inset_0_1px_0_rgb(255_255_255/0.10)]",
+            "hover:border-[var(--brand-line)] active:scale-[0.985] [-webkit-tap-highlight-color:transparent]",
             atRest ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
           )}
         >
@@ -191,7 +187,7 @@ export function SpeedDial({
         <div className="absolute left-1/2 top-[calc(50%+26%)] w-full -translate-x-1/2 -translate-y-1/2">
           <div
             className={cn(
-              "flex flex-col items-center transition-[opacity,transform] duration-300",
+              "flex flex-col items-center transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
               atRest ? "translate-y-2 opacity-0" : "translate-y-0 opacity-100",
             )}
           >

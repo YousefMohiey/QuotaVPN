@@ -44,6 +44,13 @@
 > automatic server probe on launch is silent; a connection the user starts says Connecting instead
 > of Working. 0.7.4 remains published; 0.7.3 remains removed.
 >
+> **0.7.6-exp.21 note (29 November 2026):** the Speed instrument is hidden while idle; only the
+> GO disc is on the page. The ring, labels and needle fade in when a run starts, so no meter sits
+> behind the button before it is pressed. The GO disc is a flat surface with no backdrop blur, and
+> the animated arc and needle drop shadows are removed. Measured in the running app: about 260fps
+> reported by requestAnimationFrame, 3.85ms average frame time, no long tasks, on a 165Hz display.
+> The exp.20 speed values and all space behavior are unchanged.
+>
 > **0.7.6-exp.7 note (27 November 2026):** the Spaces LAN button now starts the bundled
 > QuotaSpace engine, not the in-house layer-2 switch. One press creates the
 > `QuotaSpace` TAP-Windows6 adapter, configures the coordination server with the bundled
