@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.6-exp.17",
-    "notes":  "Speed has a new original deck: a large live readout, phase chips, a segmented log-scale bar with a peak tick, and a smooth theme-accent trace that keeps the download shape after the run. Phases fade in, the bar sweeps and a finished run shows a ping/down/up summary. The WireGuard hint is shorter and no longer stacks, space addresses are copyable, and theme orbs sit on a light plate so dark palette quadrants stay visible. The Gamerz/Streamerz tween and Connection Type card are unchanged. Windows experimental build; the phone stays at 0.7.5.",
-    "pub_date":  "2026-11-28T17:21:36Z",
+    "version":  "0.7.6-exp.18",
+    "notes":  "Speed is back to the car cluster: the dark face, tick ring, lit arc, needle and digital capsule from exp.15, with the running phase named on the strip and the hint fixed during a provider-cli run. A space address is now a button on the whole line, so clicking the address copies it, not just the icon; hover lifts the line like the rest of the app and the copied state turns green with a check. The Remove space dialog is wider and its actions sit on one row. The shorter WireGuard hint, wider tooltip and theme orb plate remain. Windows experimental build; the phone stays at 0.7.5.",
+    "pub_date":  "2026-11-28T18:10:28Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUJUOU5YeEJnUk9abDN6YnhjdFdMUnNQQjFqYmttdGVoZDZCVHpGbU1FUVlKU0tySTlUZWNLanFrSGRsbFgrUmRsaXlqRWJlR1NreUlubExEc1hkRndnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODg2NDYwCWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjE3X3g2NC1zZXR1cC5leGUKN1FCUHR1ZEJZNDZxcVZsRmFpWVY2Q2hCeFVnNjdrVWYzMlljeWNyMVhsZnlXRzVsM0x4LzJjSkRvMndxMDNpbjY0dy9sMmplYlFJSnkwejNCbmJkQnc9PQo=",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.17/QuotaVPN_0.7.6-exp.17_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSU5BQXZ0bXpNcSs0MnlVM0VxWE0rVXliUCs2STdwRjl2dXdlVjJXWE1kY0E2RENKcy9YSzB3WTgxOUdBZGlYQmFsWVNjdk90cGpCWVR3Q3NXVExaRFEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODg5NDE1CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjE4X3g2NC1zZXR1cC5leGUKVWxBSkYreFhjdXFZNDFZemIwRW0vSzEwUVZVNTBRNVZ1YWhaUm9PMkI5VFVwQW9RcGxWOUM1bmhieGUwNEpPZVBDTUl4SW9ETVVCWFpJNGpPMlVGQlE9PQo=",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.18/QuotaVPN_0.7.6-exp.18_x64-setup.exe"
                                          }
                   },
-    "build":  "5a2ee2a"
+    "build":  "c67b96a"
 }
