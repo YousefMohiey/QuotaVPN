@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.6-exp.16",
-    "notes":  "The Speed dial now follows Speedtest by Ookla: a 270 degree arc, the nine labels from 0 to 1000, a translucent tapered needle and a small hub. Passed labels brighten, the arc uses the theme accent in a gradient, and the idle state is the thin theme-gradient ring around GO. Gamerz/Streamerz now moves with a slower 0.5 second ease-out tween. The Connection Type card, whole-card targets and space fixes remain. Windows experimental build; the phone stays at 0.7.5.",
-    "pub_date":  "2026-11-28T16:07:25Z",
+    "version":  "0.7.6-exp.17",
+    "notes":  "Speed has a new original deck: a large live readout, phase chips, a segmented log-scale bar with a peak tick, and a smooth theme-accent trace that keeps the download shape after the run. Phases fade in, the bar sweeps and a finished run shows a ping/down/up summary. The WireGuard hint is shorter and no longer stacks, space addresses are copyable, and theme orbs sit on a light plate so dark palette quadrants stay visible. The Gamerz/Streamerz tween and Connection Type card are unchanged. Windows experimental build; the phone stays at 0.7.5.",
+    "pub_date":  "2026-11-28T17:21:36Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUtzdHY5VnFOd0dwSjY0aWtDSXZkOWRWQkw2TGJyazdJVjNUV1BuNkNKUGgzdm9Mci9ycmsya0VmR0tqMTErZVhVSTFDRGpmSGQ1Z1VIc1l4eTZCTVFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODgxOTg5CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjE2X3g2NC1zZXR1cC5leGUKOUdvcDVsOHhuRnUzQ2xyYzB0Z2RNaVRXZ1RlNUJGbkhFZEt3VUpRK2VMM082YTNrdjhWRjdCRlo0QzVkQktnUWdpVmtCZHdMTndKd2xOSHhkUXNNQ3c9PQo=",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.16/QuotaVPN_0.7.6-exp.16_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUJUOU5YeEJnUk9abDN6YnhjdFdMUnNQQjFqYmttdGVoZDZCVHpGbU1FUVlKU0tySTlUZWNLanFrSGRsbFgrUmRsaXlqRWJlR1NreUlubExEc1hkRndnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODg2NDYwCWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjE3X3g2NC1zZXR1cC5leGUKN1FCUHR1ZEJZNDZxcVZsRmFpWVY2Q2hCeFVnNjdrVWYzMlljeWNyMVhsZnlXRzVsM0x4LzJjSkRvMndxMDNpbjY0dy9sMmplYlFJSnkwejNCbmJkQnc9PQo=",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.17/QuotaVPN_0.7.6-exp.17_x64-setup.exe"
                                          }
                   },
-    "build":  "b76f7c5"
+    "build":  "5a2ee2a"
 }
