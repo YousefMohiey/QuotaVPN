@@ -678,11 +678,11 @@ export function Speed() {
   ]
 
   return (
-    <div className="mx-auto flex h-full min-h-0 w-full max-w-[1180px] flex-col gap-3">
+    <div className="mx-auto flex h-full min-h-0 w-full max-w-[1180px] flex-col gap-3 [@media(max-width:1000px)]:h-auto">
       {/* one surface, the Home language: the dial holds the stage, the four
           readings stand in the rail beside it, and the facts sit in the band */}
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] overflow-hidden rounded-[var(--r-card)] border border-line bg-[var(--panel)]">
-        <section className="flex min-h-0 flex-col items-center justify-center gap-4 px-6 py-6">
+        <section className="flex min-h-0 flex-col items-center justify-center gap-4 px-6 py-6 [@media(max-height:660px)]:gap-2 [@media(max-height:660px)]:py-3">
           <SpeedDial
             display={fmt(value, unit)}
             value={dialValue}
@@ -774,10 +774,10 @@ export function Speed() {
           </div>
         </section>
 
-        <aside className="flex min-h-0 flex-col border-s border-line bg-[var(--side)] px-4 py-4">
-          <div className="flex shrink-0 items-center gap-3 pb-3">
+        <aside className="flex min-h-0 flex-col border-s border-line bg-[var(--side)] px-4 py-4 [@media(max-height:660px)]:py-3">
+          <div className="flex shrink-0 items-center gap-3 pb-3 [@media(max-height:660px)]:pb-2">
             <Gauge className="size-4 shrink-0 text-txt2" strokeWidth={1.7} aria-hidden />
-            <span className="min-w-0 flex-1 truncate text-xs font-medium uppercase tracking-[0.1em] text-txt2">
+            <span className="min-w-0 flex-1 truncate text-xs font-medium uppercase tracking-[0.1em] [@media(max-width:1100px)]:tracking-[0.06em] text-txt2">
               {t("speedTest")}
             </span>
           </div>
@@ -826,8 +826,8 @@ export function Speed() {
       </div>
 
       {/* where the run is pointed, who hosts it, what you are on */}
-      <section className="grid shrink-0 grid-cols-3 overflow-hidden rounded-[var(--r-card)] border border-line bg-[var(--panel)]">
-        <div className="group/server relative flex min-w-0 flex-col justify-center gap-2 px-6 py-4 transition-colors duration-200 hover:bg-[var(--surface-2)]">
+      <section className="grid shrink-0 grid-cols-3 overflow-hidden rounded-[var(--r-card)] border border-line bg-[var(--panel)] [@media(max-width:1100px)]:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="group/server relative flex min-w-0 flex-col justify-center gap-2 px-6 py-4 [@media(max-width:1100px)]:px-4 [@media(max-height:660px)]:gap-1 [@media(max-height:660px)]:py-3 transition-colors duration-200 hover:bg-[var(--surface-2)]">
           <button
             type="button"
             onClick={() => setPickOpen(true)}
@@ -836,7 +836,7 @@ export function Speed() {
             className="absolute inset-0 z-0 rounded-[var(--r-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-line)] disabled:cursor-default"
           />
           <div className="pointer-events-none relative z-0 flex min-w-0 flex-col justify-center gap-2">
-            <span className="flex min-w-0 items-center gap-2 text-xs font-medium uppercase tracking-[0.1em] text-txt2">
+            <span className="flex min-w-0 items-center gap-2 text-xs font-medium uppercase tracking-[0.1em] [@media(max-width:1100px)]:tracking-[0.06em] text-txt2">
               <Server
                 className="size-4 shrink-0 text-txt3 transition-colors duration-200 group-hover/server:text-brand-strong"
                 strokeWidth={1.8}
@@ -846,7 +846,7 @@ export function Speed() {
             </span>
             <div className="flex min-w-0 items-center gap-2">
               <span className="flex min-w-0 flex-1 items-center gap-2 text-start text-txt">
-                <span className="min-w-0 flex-1 truncate text-sm" dir="auto">
+                <span className="min-w-0 flex-1 truncate text-sm [@media(max-width:1100px)]:text-xs" dir="auto">
                   {picking ? t("findingServer") : srv.label}
                 </span>
                 <ChevronDown
@@ -870,12 +870,12 @@ export function Speed() {
                 )}
               </button>
             </div>
-            <span className="truncate text-xs text-txt3" dir="auto">{srv.detail || srv.host}</span>
+            <span className="truncate text-xs text-txt3 [@media(max-height:660px)]:hidden" dir="auto">{srv.detail || srv.host}</span>
           </div>
         </div>
 
-        <div className="group/host flex min-w-0 flex-col justify-center gap-2 border-s border-line px-6 py-4 transition-colors duration-200 hover:bg-[var(--surface-2)]">
-          <span className="flex min-w-0 items-center gap-2 text-xs font-medium uppercase tracking-[0.1em] text-txt2">
+        <div className="group/host flex min-w-0 flex-col justify-center gap-2 border-s border-line px-6 py-4 [@media(max-width:1100px)]:px-4 [@media(max-height:660px)]:gap-1 [@media(max-height:660px)]:py-3 transition-colors duration-200 hover:bg-[var(--surface-2)]">
+          <span className="flex min-w-0 items-center gap-2 text-xs font-medium uppercase tracking-[0.1em] [@media(max-width:1100px)]:tracking-[0.06em] text-txt2">
             <Cloud
               className="size-4 shrink-0 text-txt3 transition-colors duration-200 group-hover/host:text-brand-strong"
               strokeWidth={1.8}
@@ -883,13 +883,13 @@ export function Speed() {
             />
             <span className="truncate transition-colors duration-200 group-hover/host:text-txt">{t("hostedBy")}</span>
           </span>
-          <span className="truncate text-sm font-medium text-txt" dir="auto">{sponsor}</span>
+          <span className="truncate text-sm font-medium text-txt [@media(max-width:1100px)]:text-xs" dir="auto">{sponsor}</span>
           <button
             type="button"
             onClick={() => void copyValue("host", hostText)}
             aria-label={`${t("copy")} ${hostText}`}
             title={t("copy")}
-            className="press group/hostcopy flex min-w-0 items-center gap-2 text-start text-xs text-txt3 transition-colors hover:text-txt"
+            className="press group/hostcopy flex min-w-0 items-center gap-2 text-start text-xs text-txt3 transition-colors hover:text-txt [@media(max-height:660px)]:hidden"
           >
             <span className="truncate" dir="auto">{hostText}</span>
             {copied === "host" ? (
@@ -900,8 +900,8 @@ export function Speed() {
           </button>
         </div>
 
-        <div className="group/conn flex min-w-0 flex-col justify-center gap-2 border-s border-line px-6 py-4 transition-colors duration-200 hover:bg-[var(--surface-2)]">
-          <span className="flex min-w-0 items-center gap-2 text-xs font-medium uppercase tracking-[0.1em] text-txt2">
+        <div className="group/conn flex min-w-0 flex-col justify-center gap-2 border-s border-line px-6 py-4 [@media(max-width:1100px)]:px-4 [@media(max-height:660px)]:gap-1 [@media(max-height:660px)]:py-3 transition-colors duration-200 hover:bg-[var(--surface-2)]">
+          <span className="flex min-w-0 items-center gap-2 text-xs font-medium uppercase tracking-[0.1em] [@media(max-width:1100px)]:tracking-[0.06em] text-txt2">
             <Wifi
               className="size-4 shrink-0 text-txt3 transition-colors duration-200 group-hover/conn:text-brand-strong"
               strokeWidth={1.8}
@@ -909,11 +909,11 @@ export function Speed() {
             />
             <span className="truncate transition-colors duration-200 group-hover/conn:text-txt">{t("yourConn")}</span>
           </span>
-          <span className="truncate text-sm font-medium text-txt" dir="auto">
+          <span className="truncate text-sm font-medium text-txt [@media(max-width:1100px)]:text-xs" dir="auto">
             {netInfo ? netInfo.isp || "-" : "-"}
           </span>
           {netInfo?.ip ? (
-            <span className="flex min-w-0 items-center gap-2 text-xs text-txt3">
+            <span className="flex min-w-0 items-center gap-2 text-xs text-txt3 [@media(max-height:660px)]:hidden">
               <button
                 type="button"
                 onClick={() => void copyValue("ip", netInfo.ip)}
@@ -930,8 +930,8 @@ export function Speed() {
               </button>
               {netInfo.place ? (
                 <>
-                  <span className="shrink-0 text-txt3/50" aria-hidden>·</span>
-                  <span className="truncate" dir="auto">{netInfo.place}</span>
+                  <span className="shrink-0 text-txt3/50 [@media(max-width:1100px)]:hidden" aria-hidden>·</span>
+                  <span className="truncate [@media(max-width:1100px)]:hidden" dir="auto">{netInfo.place}</span>
                 </>
               ) : null}
             </span>
@@ -1017,7 +1017,7 @@ function ReadingCard({
       disabled={disabled}
       title={label}
       className={cn(
-        "press group flex min-h-0 min-w-0 flex-1 flex-col justify-center gap-3 rounded-xl px-4 py-4 text-start transition-[background-color,box-shadow]",
+        "press group flex min-h-0 min-w-0 flex-1 flex-col justify-center gap-3 rounded-xl px-4 py-4 text-start transition-[background-color,box-shadow] [@media(max-height:660px)]:gap-1.5 [@media(max-height:660px)]:py-2.5",
         live ? "bg-[var(--brand-bg)]" : "bg-white/[0.035]",
         !disabled && !live && "hover:bg-white/[0.055] hover:ring-1 hover:ring-inset hover:ring-[var(--brand-line)]/30",
         disabled && "cursor-default",
@@ -1039,7 +1039,7 @@ function ReadingCard({
         <span
           className={cn(
             "font-display font-semibold leading-none tabular-nums",
-            wide ? "text-3xl" : "text-2xl",
+            wide ? "text-3xl [@media(max-height:660px)]:text-2xl" : "text-2xl [@media(max-height:660px)]:text-xl",
             value === null ? "text-txt3" : live ? "text-brand-strong" : "text-txt",
           )}
         >

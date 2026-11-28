@@ -151,12 +151,12 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
   ]
 
   return (
-    <div className="mx-auto flex h-full min-h-0 w-full max-w-[1180px] flex-col gap-3">
+    <div className="mx-auto flex h-full min-h-0 w-full max-w-[1180px] flex-col gap-3 [@media(max-width:1000px)]:h-auto">
       {/* one field: the control owns the left, the line owns the right, and a
           flat band underneath carries the settings the session runs on */}
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] overflow-hidden rounded-[var(--r-card)] border border-line bg-[var(--panel)] shadow-[inset_0_1px_0_var(--line)]">
-        <section aria-busy={working || settling} className="flex min-h-0 flex-col items-center justify-center gap-4 px-6 py-6">
-          <Dial size={206} state={state} onClick={toggle} />
+        <section aria-busy={working || settling} className="flex min-h-0 flex-col items-center justify-center gap-4 px-6 py-6 [@media(max-height:700px)]:gap-2 [@media(max-height:700px)]:py-3">
+          <Dial size="min(206px, 30vh)" state={state} onClick={toggle} />
           <div className="flex min-w-0 flex-col items-center gap-1 text-center">
             <span className="flex min-w-0 items-center justify-center gap-2">
               <motion.span
@@ -229,7 +229,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
                     void ensurePresetCard(kind).finally(() => setCreating(null))
                   }}
                   className={cn(
-                    "press group/preset relative flex min-h-0 min-w-0 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-start transition-colors duration-300 disabled:cursor-default disabled:opacity-70",
+                    "press group/preset relative flex min-h-0 min-w-0 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-start transition-colors duration-300 disabled:cursor-default disabled:opacity-70 [@media(max-height:700px)]:py-1.5",
                     isActive ? "text-txt" : "text-txt2 hover:bg-white/[0.03] hover:text-txt",
                   )}
                 >
@@ -266,8 +266,8 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
             })}
           </div>
 
-          <div className="grid w-full max-w-[440px] shrink-0 grid-cols-3 overflow-hidden rounded-xl bg-white/[0.03]">
-            <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 py-3">
+          <div className="grid w-full max-w-[440px] shrink-0 grid-cols-3 overflow-hidden rounded-xl bg-white/[0.03] [@media(max-width:1100px)]:grid-cols-[1.4fr_1.2fr_0.5fr]">
+            <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 py-3 [@media(max-height:700px)]:py-1.5">
               <span className="truncate text-xs font-medium uppercase tracking-[0.08em] text-txt2">{t("yourIp")}</span>
 
              <Tip text={copied ? t("copied") : t("copy")}>
@@ -275,7 +275,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
                  type="button"
                  onClick={() => void take()}
                  aria-label={`${t("copy")} ${ipText}`}
-                 className="press group flex min-w-0 items-center gap-2 text-sm tabular-nums transition-colors"
+                 className="press group flex min-w-0 items-center gap-2 text-sm tabular-nums transition-colors [@media(max-width:1100px)]:text-xs"
                >
                  <span className={cn("truncate", copied ? "text-[var(--green)]" : "text-txt")} dir="auto">
                    <SwapText text={copied ? t("copied") : ipText} />
@@ -284,16 +284,16 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
                </button>
              </Tip>
             </span>
-            <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 py-3">
+            <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 py-3 [@media(max-height:700px)]:py-1.5">
               <span className="truncate text-xs font-medium uppercase tracking-[0.08em] text-txt2">{t("yourLocation")}</span>
-              <span className="flex min-w-0 max-w-full items-center gap-1 text-sm text-txt">
+              <span className="flex min-w-0 max-w-full items-center gap-1 text-sm text-txt [@media(max-width:1100px)]:text-xs">
                 <span className="shrink-0" aria-hidden>{geo?.place ? flagFor(geo.place) : ""}</span>
                 <span className="truncate" dir="auto"><SwapText text={geo?.place || "-"} /></span>
               </span>
             </span>
-            <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 py-3">
+            <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 py-3 [@media(max-height:700px)]:py-1.5">
               <span className="truncate text-xs font-medium uppercase tracking-[0.08em] text-txt2">{t("ispLbl")}</span>
-              <span className="truncate text-sm text-txt" dir="auto"><SwapText text={geo?.isp || "-"} /></span>
+              <span className="truncate text-sm text-txt [@media(max-width:1100px)]:text-xs" dir="auto"><SwapText text={geo?.isp || "-"} /></span>
             </span>
           </div>
         </section>
@@ -301,7 +301,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
         <WeQuotaCard />
       </div>
 
-      <section className="grid shrink-0 grid-cols-[1fr_1fr_1.4fr] overflow-hidden rounded-[var(--r-card)] border border-line bg-[var(--panel)] shadow-[inset_0_1px_0_var(--line)]">
+      <section className="grid shrink-0 grid-cols-[1fr_1fr_1.4fr] overflow-hidden rounded-[var(--r-card)] border border-line bg-[var(--panel)] shadow-[inset_0_1px_0_var(--line)] [@media(max-width:1100px)]:grid-cols-[0.85fr_1.05fr_1.65fr]">
         {cells.slice(0, 3).map((c, i) => {
           const custom = c.id === "domain" && customOpen
           const clickable = !!c.onClick && !custom
@@ -317,7 +317,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
                     aria-hidden
                   />
                 ) : null}
-                <span className={cn("truncate", c.onClick && "transition-colors duration-200 group-hover/cell:text-txt")}>
+                <span className={cn("truncate [@media(max-width:1100px)]:tracking-[0.06em]", c.onClick && "transition-colors duration-200 group-hover/cell:text-txt")}>
                   {c.label}
                 </span>
               </span>
@@ -363,7 +363,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
             </>
           )
           const classes = cn(
-            "group/cell flex min-w-0 flex-col justify-center gap-2 px-6 py-4 text-start",
+            "group/cell flex min-w-0 flex-col justify-center gap-2 px-6 py-4 text-start [@media(max-width:1100px)]:px-3",
             i < 2 && "border-e border-line",
             clickable && "press w-full transition-colors duration-200 hover:bg-[var(--surface-2)]",
           )

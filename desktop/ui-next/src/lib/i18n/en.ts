@@ -517,7 +517,7 @@ export const en = {
   "updRemindSub": "Click to install",
   "stop": "Stop",
   "stopped": "Stopped",
-  "yourConn": "Your connection",
+  "yourConn": "Connection",
   "vpnConnected": "VPN Connected",
   "warnDomain": "Pick a domain for the card",
   "warnName": "Give the card a name first",

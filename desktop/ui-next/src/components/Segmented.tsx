@@ -49,7 +49,7 @@ export function Segmented<T extends string>({
               "group/seg relative transition-colors",
               boxed
                 ? cn(
-                    "flex h-full min-w-0 flex-1 items-center justify-center rounded-lg px-2 text-sm font-medium",
+                    "flex h-full min-w-0 flex-1 items-center justify-center rounded-lg px-2 text-sm font-medium [@media(max-width:1100px)]:px-1.5 [@media(max-width:1100px)]:text-xs",
                     on ? "text-txt" : "text-txt3 hover:text-txt",
                   )
                 : cn("rounded-md py-2", fill ? "min-w-0 flex-1 px-2 text-xs" : "px-3 text-xs", on ? "text-txt" : "text-txt3 hover:text-txt2"),

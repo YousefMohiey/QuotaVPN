@@ -111,7 +111,7 @@ export function SpeedDial({
   )
 
   return (
-    <div className="relative h-[300px] w-[300px] [@media(max-height:660px)]:h-[172px] [@media(max-height:660px)]:w-[172px]">
+    <div className="relative h-[clamp(220px,42vh,300px)] w-[clamp(220px,42vh,300px)]">
       <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="h-full w-full" aria-hidden focusable="false">
         <circle
           cx={C}
@@ -123,7 +123,7 @@ export function SpeedDial({
           strokeOpacity="0.55"
         />
 
-        <g style={{ opacity: atRest ? 0.32 : 1, transition: "opacity 400ms var(--ease-out)" }}>
+        <g style={{ opacity: atRest ? 0.5 : 1, transition: "opacity 400ms var(--ease-out)" }}>
           <path
             d={arcPath}
             fill="none"
@@ -175,7 +175,7 @@ export function SpeedDial({
                 fontWeight="600"
                 letterSpacing="0.02em"
                 fill="var(--txt2)"
-                fillOpacity="0.72"
+                fillOpacity="0.85"
                 className={runId > 0 ? "qc-lbl-flash" : undefined}
                 style={runId > 0 ? { animationDelay: `${i * 80}ms` } : undefined}
               >
@@ -213,25 +213,25 @@ export function SpeedDial({
           aria-label={phase === "done" ? t("startAgain") : t("startTest")}
           title={phase === "done" ? t("startAgain") : undefined}
           className={cn(
-            "absolute left-1/2 top-1/2 grid size-[160px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border transition-[opacity,border-color,transform] duration-300 [@media(max-height:660px)]:size-[128px]",
+            "absolute left-1/2 top-1/2 grid size-[53.3%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border transition-[opacity,border-color,transform] duration-300",
             "border-[var(--line-strong)] bg-black/30 shadow-[inset_0_1px_0_rgb(255_255_255/0.10)] backdrop-blur-[14px] backdrop-saturate-150",
             "hover:border-[var(--brand-line)] active:scale-[0.985] [-webkit-tap-highlight-color:transparent]",
             atRest ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
           )}
         >
-          <span className="text-xl font-bold tracking-[0.1em] text-txt [@media(max-height:660px)]:text-lg">GO</span>
+          <span className="text-[clamp(15px,2.5vh,20px)] font-bold tracking-[0.1em] text-txt">GO</span>
         </button>
 
         <div
           className={cn(
-            "absolute left-1/2 top-[calc(50%+56px)] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl bg-[var(--bg)]/55 px-4 py-1.5 ring-1 ring-inset ring-[var(--line)] transition-[opacity,transform] duration-300 [@media(max-height:660px)]:top-[calc(50%+40px)] [@media(max-height:660px)]:px-3 [@media(max-height:660px)]:py-1",
+            "absolute left-1/2 top-[calc(50%+18%)] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl bg-[var(--bg)]/55 px-4 py-1.5 ring-1 ring-inset ring-[var(--line)] transition-[opacity,transform] duration-300",
             atRest ? "scale-95 opacity-0" : "scale-100 opacity-100",
           )}
         >
           <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-txt3 [@media(max-height:660px)]:hidden">
             {phaseLabel}
           </span>
-          <span className="mt-0.5 font-display text-[40px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-txt [@media(max-height:660px)]:text-2xl">
+          <span className="mt-0.5 font-display text-[clamp(28px,5vh,40px)] font-semibold leading-none tracking-[-0.04em] tabular-nums text-txt">
             {display}
           </span>
           <span className="mt-1 flex items-center gap-1.5 text-xs text-txt2">

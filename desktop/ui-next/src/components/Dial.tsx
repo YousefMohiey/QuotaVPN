@@ -20,7 +20,7 @@ export function Dial({
   state: DialState
   onClick: () => void
   disabled?: boolean
-  size?: number
+  size?: number | string
   compact?: boolean
 }) {
   const { t } = useI18n()
