@@ -387,7 +387,7 @@ export const en = {
   "trGame": "Game",
   "trNoteHy2": "Fastest for gaming",
   "trNoteVless": "Uses your Gamerz and Streamerz packages",
-  "trNoteWg": "WireGuard: lightest, may be blocked on some networks",
+  "trNoteWg": "Lightest, but some networks block it",
   "quotaWarn": "Spends from your general quota, not your package",
   "dismiss": "Dismiss",
   "trStandard": "Standard",

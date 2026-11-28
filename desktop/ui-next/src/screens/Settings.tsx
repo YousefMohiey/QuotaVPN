@@ -260,10 +260,10 @@ export function Settings() {
                     aria-label={t(option.labelKey)}
                     className="group flex min-w-0 flex-col items-center gap-2 focus-visible:outline-none"
                   >
-                    <span className="relative">
+                    <span className="relative grid size-[56px] place-items-center rounded-full bg-white/[0.055]">
                       <span
                         className={cn(
-                          "grid size-12 grid-cols-2 grid-rows-2 overflow-hidden rounded-full border border-line transition-transform duration-200 group-hover:scale-105",
+                          "grid size-12 grid-cols-2 grid-rows-2 gap-px overflow-hidden rounded-full border border-white/20 bg-white/20 transition-transform duration-200 group-hover:scale-105",
                           active && "ring-2 ring-[var(--brand)] ring-offset-2 ring-offset-[var(--bg)]",
                         )}
                         aria-hidden

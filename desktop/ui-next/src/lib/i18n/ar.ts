@@ -390,7 +390,7 @@ export const ar = {
   "trGame": "ألعاب",
   "trNoteHy2": "الأسرع للألعاب",
   "trNoteVless": "يُحسب من باقات جيمرز وستريمرز",
-  "trNoteWg": "WireGuard: الأخف، وقد يُحجب على بعض الشبكات",
+  "trNoteWg": "الأخف، لكن بعض الشبكات تحجبه",
   "quotaWarn": "يُحتسب من الباقة العامة، وليس من باقتك",
   "dismiss": "إغلاق",
   "trStandard": "عادي",

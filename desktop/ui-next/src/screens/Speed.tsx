@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Activity, ArrowDown, ArrowUp, Check, ChevronDown, Cloud, Copy, Gauge, Gamepad2, Loader2, RefreshCw, Server, Tv, Video, Wifi } from "@/components/icons"
 import { PickerDialog } from "@/components/PickerDialog"
-import { SpeedDial } from "@/components/SpeedDial"
+import { SpeedDeck } from "@/components/SpeedDeck"
 import { useApp } from "@/state/app"
 import { useI18n, type StrKey } from "@/lib/i18n"
 import { copyText } from "@/lib/clipboard"
@@ -129,7 +128,6 @@ export function saveHistory(runs: Run[]) {
 
 export function Speed() {
   const { t } = useI18n()
-  const calm = useReducedMotion()
   const { card, hardRefresh, refreshing } = useApp()
 
   const [phase, setPhase] = useState<Phase>("idle")
@@ -153,9 +151,6 @@ export function Speed() {
   const [picking, setPicking] = useState(true)
   const [cliReady, setCliReady] = useState(false)
   const [pickOpen, setPickOpen] = useState(false)
-  // Bumped whenever a run starts: the dial replays its entry animation off
-  // this, so the scale flushes white in sequence every time.
-  const [runId, setRunId] = useState(0)
   // Which measurement the graph belongs to, so the line keeps its colour
   // after the run ends (green upload, amber ping, blue download).
   const [lastKind, setLastKind] = useState<"ping" | "down" | "up">("down")
@@ -389,7 +384,6 @@ export function Speed() {
 
   const run = async (which: "all" | "ping" | "down" | "up") => {
     if (running) return
-    setRunId((n) => n + 1)
     abort.current?.abort()
     if (isTauri()) void speedCancel()
     const gen = ++runSeq.current
@@ -450,16 +444,20 @@ export function Speed() {
             setPhase("ping")
             setUnit("Mbps")
             setValue(0)
+            setHint(t("findingServer"))
             clearSamples()
           } else if (p === "download") {
             setPhase("download")
             setUnit("Mbps")
             setValue(0)
+            setHint(t("downHint"))
             clearSamples()
           } else if (p === "upload") {
+            downSnap.current = samplesRef.current.slice()
             setPhase("upload")
             setUnit("Mbps")
             setValue(0)
+            setHint(t("upHint"))
             clearSamples()
           }
         }).catch(() => () => {})
@@ -596,6 +594,7 @@ export function Speed() {
     abort.current?.abort()
     if (isTauri()) void speedCancel()
     setPhase("idle")
+    setUnit("Mbps")
     setValue(0)
     setPeakSnap(null)
     setResult(EMPTY)
@@ -634,12 +633,19 @@ export function Speed() {
           : downSnap.current
       : samples
   const peak = Math.max(0, ...shown)
+  // One line that says what the run actually got, under "Test complete".
+  const doneNote =
+    phase === "done"
+      ? [
+          result.ping !== null ? `${t("pingTitle")} ${fmt(result.ping, "ms")} ms` : "",
+          result.down !== null ? `${t("chDown")} ${fmt(result.down, "Mbps")} Mbps` : "",
+          result.up !== null ? `${t("chUp")} ${fmt(result.up, "Mbps")} Mbps` : "",
+        ]
+          .filter(Boolean)
+          .join(" · ")
+      : ""
   // The dial reads throughput only; during ping the needle rests at zero.
-  const dialValue = unit === "ms" ? 0 : value
   const dialIcon = phase === "ping" ? Activity : phase === "download" ? ArrowDown : phase === "upload" ? ArrowUp : Gauge
-  const phaseLabel =
-    phase === "ping" ? t("pingTitle") : phase === "download" ? t("chDown") : phase === "upload" ? t("chUp") : ""
-  const BarIcon = dialIcon
   const srv = picked ?? CLOUDFLARE
   const sponsor = srv.label.includes(" · ") ? srv.label.split(" · ")[0].trim() : srv.label
   const hostText = srv.id === "cloudflare" ? "speed.cloudflare.com" : srv.host
@@ -677,80 +683,21 @@ export function Speed() {
       {/* one surface, the Home language: the dial holds the stage, the four
           readings stand in the rail beside it, and the facts sit in the band */}
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] overflow-hidden rounded-[var(--r-card)] border border-line bg-[var(--panel)]">
-        <section className="flex min-h-0 flex-col items-center justify-center gap-4 px-6 py-6">
-          <SpeedDial
-            value={dialValue}
+        <section className="flex min-h-0 flex-col items-center justify-center gap-5 px-6 py-6">
+          <SpeedDeck
+            display={fmt(value, unit)}
+            value={value}
+            unit={unit}
             phase={phase}
-            runId={runId}
+            samples={shown}
+            peak={shown.length > 0 ? peak : null}
+            hint={phase === "done" ? doneNote : hint}
+            icon={dialIcon}
             onStart={() => void run("all")}
+            onStop={stop}
           />
 
-          {/* the run's own control strip: the dial stays a gauge, and the
-              stop sits beside the line that says what is being measured */}
-          <div className="flex min-h-[46px] w-full items-center justify-center">
-            <AnimatePresence mode="wait" initial={false}>
-              {running ? (
-                <motion.div
-                  key="running"
-                  initial={calm ? false : { opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={calm ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  transition={{ duration: calm ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative flex w-full max-w-[560px] items-center gap-4 overflow-hidden rounded-2xl border border-line bg-white/[0.03] px-4 py-3"
-                >
-                  <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-[var(--brand-bg)] text-brand-strong">
-                    <span className="absolute inset-0 rounded-full border border-[var(--brand-line)]/60 motion-safe:animate-ping" aria-hidden />
-                    <BarIcon className="relative size-4" strokeWidth={1.8} aria-hidden />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-strong">
-                      <span className="size-1.5 rounded-full bg-brand-strong" aria-hidden />
-                      {t("measuring")}
-                      <span className="text-txt3">/</span>
-                      {phaseLabel}
-                    </span>
-                    <span className="mt-1 block truncate text-xs text-txt2">{hint || t("speedTag")}</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={stop}
-                    aria-label={t("stop")}
-                    title={t("stop")}
-                    className="press group/stop relative grid size-11 shrink-0 place-items-center rounded-full border border-[var(--red-line)] bg-[var(--red-bg)] text-[var(--red)] transition-colors hover:border-[var(--red)] hover:bg-[var(--red-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--red-line)]"
-                  >
-                    <span className="absolute inset-0 rounded-full border border-[var(--red-line)] opacity-40 motion-safe:animate-ping" aria-hidden />
-                    <span className="relative size-3 rounded-[2px] bg-[var(--red)]" aria-hidden />
-                  </button>
-                  {!calm ? (
-                    <motion.span
-                      aria-hidden
-                      className="absolute inset-x-0 bottom-0 h-[2px] w-1/3 bg-[var(--brand)]"
-                      animate={{ x: ["-100%", "300%"] }}
-                      transition={{ duration: 1.9, repeat: Infinity, ease: "linear" }}
-                    />
-                  ) : null}
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="idle"
-                  initial={calm ? false : { opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={calm ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  transition={{ duration: calm ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex min-w-0 flex-col items-center gap-1 text-center"
-                >
-                  <span className={cn("truncate font-display text-2xl font-semibold leading-tight tracking-[-0.02em]", "text-txt")}>
-                    {phase === "done" ? t("doneLabel") : t("idle")}
-                  </span>
-                  <span className="max-w-[380px] text-xs leading-snug text-txt2">
-                    {phase === "done" ? t("startAgain") : hint || t("speedTag")}
-                  </span>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <div className="grid w-full max-w-[440px] shrink-0 grid-cols-2 overflow-hidden rounded-xl bg-white/[0.03]">
+          <div className="grid w-full max-w-[620px] shrink-0 grid-cols-2 overflow-hidden rounded-xl bg-white/[0.03]">
             <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 py-3">
               <span className="truncate text-xs font-medium uppercase tracking-[0.08em] text-txt2">{t("selServer")}</span>
               <span className="w-full truncate text-center text-sm text-txt" dir="auto">

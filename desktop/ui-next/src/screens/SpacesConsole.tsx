@@ -40,6 +40,33 @@ function initial(name: string): string {
   return (name.trim()[0] ?? "?").toUpperCase()
 }
 
+/** A VPN address with its own copy control. The copy sits on the address, not
+    in a menu, so every peer row can be copied without aiming at a small link. */
+function CopyIp({ ip }: { ip: string }) {
+  const { t } = useI18n()
+  const [copied, setCopied] = useState(false)
+  if (!ip) return null
+  const take = async () => {
+    if (!(await copyText(ip))) return
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1400)
+  }
+  return (
+    <span className="inline-flex min-w-0 items-center gap-1.5">
+      <span className="truncate font-mono text-xs text-txt3" dir="ltr">{ip}</span>
+      <button
+        type="button"
+        onClick={() => void take()}
+        aria-label={`${t("copy")} ${ip}`}
+        title={copied ? t("copied") : t("copy")}
+        className="press grid size-5 shrink-0 place-items-center rounded text-txt3 transition-colors hover:text-brand-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--brand-line)]"
+      >
+        {copied ? <Check className="size-3 text-[var(--green)]" aria-hidden /> : <Copy className="size-3" aria-hidden />}
+      </button>
+    </span>
+  )
+}
+
 function DialogHead({ title, body }: { title: string; body: string }) {
   return (
     <div className="border-b border-line bg-[var(--surface-2)] px-6 py-5">
@@ -76,7 +103,7 @@ function PeerRow({ peer, self }: { peer: OpenRadPeer; self?: boolean }) {
             </span>
           ) : null}
         </div>
-        <div className="font-mono text-xs text-txt3">{peer.vip}</div>
+        <CopyIp ip={peer.vip} />
       </div>
       {!self ? (
         <div className="flex shrink-0 flex-col items-end gap-1">
@@ -168,7 +195,7 @@ function LanPanel({
               <span className="font-medium normal-case tracking-normal text-txt3/80">{device}</span>
             ) : null}
             {vip ? (
-              <span className="font-mono font-normal normal-case tracking-normal text-txt3/80">{vip}</span>
+              <CopyIp ip={vip} />
             ) : null}
           </div>
 
