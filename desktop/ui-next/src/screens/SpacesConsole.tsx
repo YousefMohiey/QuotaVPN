@@ -40,8 +40,8 @@ function initial(name: string): string {
   return (name.trim()[0] ?? "?").toUpperCase()
 }
 
-/** A VPN address with its own copy control. The copy sits on the address, not
-    in a menu, so every peer row can be copied without aiming at a small link. */
+/** A VPN address that copies itself. The whole address is the target, not just
+    the small icon, so a click anywhere on the line takes the value. */
 function CopyIp({ ip }: { ip: string }) {
   const { t } = useI18n()
   const [copied, setCopied] = useState(false)
@@ -52,18 +52,35 @@ function CopyIp({ ip }: { ip: string }) {
     window.setTimeout(() => setCopied(false), 1400)
   }
   return (
-    <span className="inline-flex min-w-0 items-center gap-1.5">
-      <span className="truncate font-mono text-xs text-txt3" dir="ltr">{ip}</span>
-      <button
-        type="button"
-        onClick={() => void take()}
-        aria-label={`${t("copy")} ${ip}`}
-        title={copied ? t("copied") : t("copy")}
-        className="press grid size-5 shrink-0 place-items-center rounded text-txt3 transition-colors hover:text-brand-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--brand-line)]"
+    <button
+      type="button"
+      onClick={() => void take()}
+      aria-label={`${t("copy")} ${ip}`}
+      title={copied ? t("copied") : t("copy")}
+      className={cn(
+        "press group -mx-1.5 inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-md px-1.5 py-0.5 text-start transition-colors duration-200 hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--brand-line)]",
+        copied && "bg-[var(--green-bg)]",
+      )}
+    >
+      <span
+        className={cn(
+          "truncate font-mono text-xs tracking-normal transition-colors duration-200",
+          copied ? "text-[var(--green)]" : "text-txt3 group-hover:text-txt",
+        )}
+        dir="ltr"
       >
-        {copied ? <Check className="size-3 text-[var(--green)]" aria-hidden /> : <Copy className="size-3" aria-hidden />}
-      </button>
-    </span>
+        {ip}
+      </span>
+      <span
+        className={cn(
+          "grid size-4 shrink-0 place-items-center transition-colors duration-200",
+          copied ? "text-[var(--green)]" : "text-txt3 group-hover:text-brand-strong",
+        )}
+        aria-hidden
+      >
+        {copied ? <Check className="net-check-in size-3" /> : <Copy className="size-3" />}
+      </span>
+    </button>
   )
 }
 
@@ -477,42 +494,46 @@ function RemoveSpaceDialog({
 
   return (
     <Dialog open={!!space} onOpenChange={(open) => (!open ? onClose() : undefined)}>
-      <DialogContent className="max-w-[480px] p-6">
+      <DialogContent className="p-6 sm:max-w-[480px]">
         <DialogTitle className="text-base font-semibold tracking-[-0.01em]">{title}</DialogTitle>
         <p className="text-sm leading-relaxed text-txt2">{body}</p>
         {space ? (
           <p className="truncate font-mono text-xs text-txt3">{space.name}</p>
         ) : null}
         {error ? <p className="text-xs leading-snug text-[var(--red)]">{error}</p> : null}
-        <div className="flex flex-wrap justify-end gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={!!busy}
-            className="press h-9 rounded-lg border border-line px-4 text-sm text-txt2 hover:text-txt disabled:opacity-50"
-          >
-            {t("cancel")}
-          </button>
+        <div className="mt-1 flex w-full flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
           {space?.owner ? (
             <button
               type="button"
               onClick={() => void run("delete")}
               disabled={!!busy}
-              className="press flex h-9 items-center gap-2 rounded-lg border border-[var(--red-line)] px-4 text-sm font-medium text-[var(--red)] hover:bg-[var(--red-bg)] disabled:opacity-50"
+              className="press flex h-9 items-center gap-2 rounded-lg border border-[var(--red-line)] px-4 text-sm font-medium text-[var(--red)] transition-colors hover:bg-[var(--red-bg)] disabled:opacity-50"
             >
               {busy === "delete" ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <Trash2 className="size-3.5" aria-hidden />}
               {t("lanSpaceDelete")}
             </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => void run("leave")}
-            disabled={!!busy}
-            className="press flex h-9 items-center gap-2 rounded-lg bg-[var(--brand)] px-4 text-sm font-medium text-[var(--on-brand)] hover:brightness-110 disabled:opacity-50"
-          >
-            {busy === "leave" ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <LogIn className="size-3.5 rotate-180" aria-hidden />}
-            {t("lanSpaceLeave")}
-          </button>
+          ) : (
+            <span />
+          )}
+          <div className="ms-auto flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={!!busy}
+              className="press h-9 rounded-lg border border-line px-4 text-sm text-txt2 transition-colors hover:text-txt disabled:opacity-50"
+            >
+              {t("cancel")}
+            </button>
+            <button
+              type="button"
+              onClick={() => void run("leave")}
+              disabled={!!busy}
+              className="press flex h-9 items-center gap-2 rounded-lg bg-[var(--brand)] px-4 text-sm font-medium text-[var(--on-brand)] transition-[filter] hover:brightness-110 disabled:opacity-50"
+            >
+              {busy === "leave" ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <LogIn className="size-3.5 rotate-180" aria-hidden />}
+              {t("lanSpaceLeave")}
+            </button>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
