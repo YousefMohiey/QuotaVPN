@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.6-exp.19",
-    "notes":  "The 125% and 150% layouts now fit. The home dial follows the window height, the connection band gives Standard, Hysteria2 and WireGuard room, and the speed page keeps a readable car cluster and folds its detail lines on a short window. Hint bubbles now fit their text, which removes the empty space beside Fastest for gaming. The car cluster design, the whole-line space address copy and the Remove space dialog are unchanged. Windows experimental build; the phone stays at 0.7.5.",
-    "pub_date":  "2026-11-28T19:33:25Z",
+    "version":  "0.7.6-exp.20",
+    "notes":  "Speed uses the 0.7.5 dial again: the 270 degree ring, the nine stops, the translucent needle and the reading in the bottom opening. The arc follows the theme, the scale stays faint at rest, and GO is half the face instead of the old 216px disc, so it no longer covers the scale. The round Stop in the measuring strip stays as the updated stop control. The exp.19 scale fixes and the space changes are unchanged. Windows experimental build; the phone stays at 0.7.5.",
+    "pub_date":  "2026-11-28T21:24:58Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUdhNlVnb1NiSmxPM0cwUzlJdGJaTWJZVHIwalBHUEtYYno5N3hhV0dUTW5ERkVod2s3SjluZ041cTh1ZHZXOU9Bc3o0WlgwTXFtb3RnTW43czJuS1E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODk0Mzg0CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjE5X3g2NC1zZXR1cC5leGUKbE4zZjVyN2drT3V6dE1DQUU0c1BQSjRtUnRpVjdwbXRySXd2M0Y0SmlSUjMyVnNkczRPQ3hBSEFVcWtzOVV5OC95V0ZxbVJnYURqbjBvZkEwbjBVRHc9PQo=",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.19/QuotaVPN_0.7.6-exp.19_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUVZak1yazVLUnB1bFU1YURSR3pWNTEzUlk1dkRBRnhkMld3VHlxY2xzNzRCaUphV3orSSs2RGNqR0M4YmRpWExSTVl5RmNER0IxeHM1SEJLMWhZOGdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTAxMDc4CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjIwX3g2NC1zZXR1cC5leGUKUkVXTGR0REFqZE8yVVBFTlNjZVF1Zmd0d0NRM3ovRlZiSWJSeDhYeDdhc21veUQweDcwaTJ6NDUxallzRG5oZjlJaElzYWJka3Uyemh6TUpBYkVmQ2c9PQo=",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.20/QuotaVPN_0.7.6-exp.20_x64-setup.exe"
                                          }
                   },
-    "build":  "cbd9851"
+    "build":  "e313367"
 }
