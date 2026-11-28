@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.6-exp.20",
-    "notes":  "Speed uses the 0.7.5 dial again: the 270 degree ring, the nine stops, the translucent needle and the reading in the bottom opening. The arc follows the theme, the scale stays faint at rest, and GO is half the face instead of the old 216px disc, so it no longer covers the scale. The round Stop in the measuring strip stays as the updated stop control. The exp.19 scale fixes and the space changes are unchanged. Windows experimental build; the phone stays at 0.7.5.",
-    "pub_date":  "2026-11-28T21:24:58Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUVZak1yazVLUnB1bFU1YURSR3pWNTEzUlk1dkRBRnhkMld3VHlxY2xzNzRCaUphV3orSSs2RGNqR0M4YmRpWExSTVl5RmNER0IxeHM1SEJLMWhZOGdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTAxMDc4CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjIwX3g2NC1zZXR1cC5leGUKUkVXTGR0REFqZE8yVVBFTlNjZVF1Zmd0d0NRM3ovRlZiSWJSeDhYeDdhc21veUQweDcwaTJ6NDUxallzRG5oZjlJaElzYWJka3Uyemh6TUpBYkVmQ2c9PQo=",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.20/QuotaVPN_0.7.6-exp.20_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUVHOXlhK09peW0zWEZuS2M4UHcxeHMrbE1KUDVzQlBaV2FnUjJTRE96aWRHRW9RUGhzU0d3OXhaeVlFRTFnb05MWDdNMEJGRml3ZDFTUXZjZlc0VVFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTA2NDU1CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjIxX3g2NC1zZXR1cC5leGUKZk5WRVRXdWRac2dPVWJCNjMyZUpjMWk3VnNjMTIxNTEyNTFMN1M1Y2tkQXpucHhXUUZCQm83QUQxSUROallndlVCY21XcktzckoweUtnWDRML21LQ0E9PQo=",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.21/QuotaVPN_0.7.6-exp.21_x64-setup.exe"
                                          }
                   },
-    "build":  "e313367"
+    "pub_date":  "2026-11-28T22:55:12Z",
+    "build":  "6035adc",
+    "version":  "0.7.6-exp.21",
+    "notes":  "The Speed instrument is hidden while idle, so no meter sits behind GO. The ring and needle fade in with the run. The GO disc is flat, and the animated SVG shadows and backdrop blur are gone. Measured about 260fps with 3.85ms frames and no long tasks on a 165Hz display. All exp.20 speed values, spaces and LAN behavior are unchanged. Windows experimental build; the phone stays at 0.7.5."
 }

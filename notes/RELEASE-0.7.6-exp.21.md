@@ -32,5 +32,5 @@ path are unchanged.
 
 ## Build
 
-- Build stamp: to be filled after the build
-- Installer SHA-256: to be filled after the build
+- Build stamp: `6035adc`
+- Installer SHA-256: `3568144B7A9F0C84FE413F9E13B7688A82D37F48A84FE5E04A8C533037A40563`
