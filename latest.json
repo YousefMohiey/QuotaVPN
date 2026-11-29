@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.6-exp.24",
-    "notes":  "Copy is now one control across the app: the home IP, speed host and IP, space IPs, the invite block, Network addresses and names, and the Valorant facts all use the same whole-value target, hover lift, green copied state and popping check. The preset switch no longer slides or pops; the selected card fades its own background in place in 200ms. Checked the space owner case: the patched OpenRad server promotes the oldest remaining member and keeps the network, so the owner disconnecting does not drop the other members; only Delete space removes it. The exp.23 Speed dial behavior and the scale fixes are unchanged. Windows experimental build; the phone stays at 0.7.5.",
-    "pub_date":  "2026-11-29T06:35:49Z",
+    "version":  "0.7.6-exp.25",
+    "notes":  "Copy feedback is neutral grey now: the value keeps its normal colour and the glyph becomes a grey check, with no tinted box. Network uses the same whole-value control for IP, MAC and name; the icon-only copies are gone. The preset switch changes in one step. The Network roster merges the self row and router names, stays in IP order, polls only while a device is carried, and pauses the 20 second refresh during a session. All-device live rates are not possible from this PC on a switched LAN; the router or a mirrored port has to provide them. The selected device rates stay live. Windows experimental build; the phone stays at 0.7.5.",
+    "pub_date":  "2026-11-29T07:06:26Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUdYSFlPMk00RE5nZEwyOExEOE9leUZ5RDJXblBZcC83TGhxV1NPT0tFa3VqME9sdFJPSklNcjdweC83M2RPTFVzRUhEeDBUVHhIT0l2MmJCWWtibndrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTM0MTI0CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjI0X3g2NC1zZXR1cC5leGUKSjQzcGE0ZC9WaFl6STJYN0xBak9Od1ZHQ3UvT2R4MTBhTmpoUlBKTnk1S0JQN05xb2xYejEvd2Uxd3ptOWk1UnlkckMrNjc4b0xVUEpBQkRNQ1M3QkE9PQo=",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.24/QuotaVPN_0.7.6-exp.24_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUVYVVUzcElXdmtaQ0xWcTJWMllmVmtIbTN1OEtxd2V5MGMyM1lVdWkzcGZSaW9ZWGdqTnJGUmVsUXF2VEdEdThNTmthelJGVUhEZ2FvS1N2OEZXdHdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTM1OTYwCWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjI1X3g2NC1zZXR1cC5leGUKWXRxWSt0dmRMbEY3Qk41VW5BSE9iU0NiSklwMEtmeWxmUHpwcEJVRXNSL004UGowRzR1blpPVU9lckpKTHZDdWJJMmNPM3VHVEI4cTIwZVdId0dDRGc9PQo=",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.25/QuotaVPN_0.7.6-exp.25_x64-setup.exe"
                                          }
                   },
-    "build":  "542ecd1"
+    "build":  "7ced7ea"
 }
