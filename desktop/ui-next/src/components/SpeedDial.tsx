@@ -104,9 +104,9 @@ export function SpeedDial({
           </linearGradient>
         </defs>
 
-        {/* The frame is the instrument, not the button. It sits faintly behind
-            GO at rest, then comes up to full strength while a run is live. */}
-        <g style={{ opacity: atRest ? 0.38 : 1, transition: "opacity 300ms var(--ease-out)" }}>
+        {/* The meter is hidden while GO is the only thing on the panel. It
+            comes up when a run starts and leaves again when the run ends. */}
+        <g style={{ opacity: atRest ? 0 : 1, transition: "opacity 300ms var(--ease-out)" }}>
           <path
             d={arcPath}
             fill="none"
