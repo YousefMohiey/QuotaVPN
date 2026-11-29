@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.6-exp.22",
-    "notes":  "Speed has a bigger GO at 62% of the dial, and the faint track and labels are back with a slow halo at idle. The measuring card is now a borderless rail with a compact red Stop pill; its bottom line drains across the phase. The run brings the frame up, flashes the labels and swings the needle. The phase hints are shorter so they fit at 150%. The 0.7.5 dial geometry, the exp.19 scale fixes and the space behavior are unchanged. Windows experimental build; the phone stays at 0.7.5.",
-    "pub_date":  "2026-11-29T05:21:33Z",
+    "version":  "0.7.6-exp.23",
+    "notes":  "Speed hides the meter behind GO at rest. The track, the nine stops and the needle are invisible at idle and after a run; pressing GO brings them up and a finished run hides them again. The slow halo stays as the idle motion. The bigger GO, the borderless stop rail, the red Stop pill and the 0.7.5 dial geometry are unchanged. Windows experimental build; the phone stays at 0.7.5.",
+    "pub_date":  "2026-11-29T05:46:08Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUM1a0ZiNGprclFkY2p3TDVaZ0lWQ05BWUJ0cDMvZkRmcHpMOGJkL1NQaldCZXFIWTRmcFlFcHNLejNWbzUxVWxWL1QwallQY05tV2FheXRCcndveVFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTI5NjY5CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjIyX3g2NC1zZXR1cC5leGUKK2k0Nld3cmNFQVFUelRPRmd5VTZaSEFsaE1RdU5DWDVjVWMrYXBXaWJ0RHU1K0VTL2pQZi9HM0h6VkttTzdaVzI4QmZSVWJmSzhxN1NRaDVRSENwQ3c9PQo=",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.22/QuotaVPN_0.7.6-exp.22_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUYxMzV0MGFFc1NsendFeVpaTjg3NTkrRDlaYjFoV0dPOFJvcVRFNVFLYlFZWHdTbEtYSDluNSs0R3NkaUI1bEZOaUhsbWdzYWNFL0NRODA2d0JLM2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTMxMTQ2CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjIzX3g2NC1zZXR1cC5leGUKOEQxZVZLN1gwc3BSWVVOTlhEQ2ZFcDliYWFJZm16UDBRUllubFpYZmZLS3g2alB3dDRsd0pxd0YvMUhRamQzWVowb2FWeTV4ellBUmtaa0w4YVVzREE9PQo=",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.23/QuotaVPN_0.7.6-exp.23_x64-setup.exe"
                                          }
                   },
-    "build":  "a80ff79"
+    "build":  "0806b10"
 }
