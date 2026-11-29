@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { Activity, ArrowDown, ArrowUp, Check, ChevronDown, Cloud, Copy, Gauge, Gamepad2, Loader2, RefreshCw, Server, Tv, Video, Wifi } from "@/components/icons"
+import { Activity, ArrowDown, ArrowUp, ChevronDown, Cloud, Gauge, Gamepad2, Loader2, RefreshCw, Server, Tv, Video, Wifi } from "@/components/icons"
 import { PickerDialog } from "@/components/PickerDialog"
 import { SpeedDial } from "@/components/SpeedDial"
+import { CopyValue } from "@/components/CopyValue"
 import { useApp } from "@/state/app"
 import { useI18n, type StrKey } from "@/lib/i18n"
-import { copyText } from "@/lib/clipboard"
 import { measureDownload, measurePing, measureUpload } from "@/lib/speedtest"
 import { CLOUDFLARE, loadPool, pickFastest, type SpeedServer } from "@/lib/speedservers"
 import { isTauri, netInfo, onSpeedPhase, onSpeedResult, onSpeedTick, speedDown, speedLatency, speedUp, speedtestCli, speedtestCliReady, type CliSpeed, speedCancel } from "@/lib/ipc"
@@ -143,7 +143,6 @@ export function Speed() {
   const [hint, setHint] = useState("")
   const [history, setHistory] = useState<Run[]>(() => loadHistory())
   const [netInfo, setNetInfo] = useState<NetInfo | null>(null)
-  const [copied, setCopied] = useState<"host" | "ip" | null>(null)
   const [pool, setPool] = useState<SpeedServer[]>([CLOUDFLARE])
   const [picked, setPicked] = useState<SpeedServer | null>(null)
   // True while the server list is loading and the nearest one is being found,
@@ -649,14 +648,6 @@ export function Speed() {
   const sponsor = srv.label.includes(" · ") ? srv.label.split(" · ")[0].trim() : srv.label
   const hostText = srv.id === "cloudflare" ? "speed.cloudflare.com" : srv.host
 
-  const copyValue = async (kind: "host" | "ip", value: string | null | undefined) => {
-    if (!value) return
-    if (await copyText(value)) {
-      setCopied(kind)
-      window.setTimeout(() => setCopied(null), 1400)
-    }
-  }
-
   const chooseServer = async (id: string) => {
     if (id === "auto") {
       setPicking(true)
@@ -888,20 +879,7 @@ export function Speed() {
             <span className="truncate transition-colors duration-200 group-hover/host:text-txt">{t("hostedBy")}</span>
           </span>
           <span className="truncate text-sm font-medium text-txt [@media(max-width:1100px)]:text-xs" dir="auto">{sponsor}</span>
-          <button
-            type="button"
-            onClick={() => void copyValue("host", hostText)}
-            aria-label={`${t("copy")} ${hostText}`}
-            title={t("copy")}
-            className="press group/hostcopy flex min-w-0 items-center gap-2 text-start text-xs text-txt3 transition-colors hover:text-txt [@media(max-height:660px)]:hidden"
-          >
-            <span className="truncate" dir="auto">{hostText}</span>
-            {copied === "host" ? (
-              <Check className="net-check-in size-3.5 shrink-0 text-[var(--green)]" aria-hidden />
-            ) : (
-              <Copy className="size-3.5 shrink-0 opacity-60 transition-opacity group-hover/hostcopy:opacity-100" aria-hidden />
-            )}
-          </button>
+          <CopyValue value={hostText} className="text-xs [@media(max-height:660px)]:hidden" />
         </div>
 
         <div className="group/conn flex min-w-0 flex-col justify-center gap-2 border-s border-line px-6 py-4 [@media(max-width:1100px)]:px-4 [@media(max-height:660px)]:gap-1 [@media(max-height:660px)]:py-3 transition-colors duration-200 hover:bg-[var(--surface-2)]">
@@ -918,20 +896,7 @@ export function Speed() {
           </span>
           {netInfo?.ip ? (
             <span className="flex min-w-0 items-center gap-2 text-xs text-txt3 [@media(max-height:660px)]:hidden">
-              <button
-                type="button"
-                onClick={() => void copyValue("ip", netInfo.ip)}
-                aria-label={`${t("copy")} ${netInfo.ip}`}
-                title={t("copy")}
-                className="press group/ipcopy flex min-w-0 items-center gap-1 text-txt3 transition-colors hover:text-txt"
-              >
-                <span className="truncate" dir="auto">{netInfo.ip}</span>
-                {copied === "ip" ? (
-                  <Check className="net-check-in size-3.5 shrink-0 text-[var(--green)]" aria-hidden />
-                ) : (
-                  <Copy className="size-3.5 shrink-0 opacity-60 transition-opacity group-hover/ipcopy:opacity-100" aria-hidden />
-                )}
-              </button>
+              <CopyValue value={netInfo.ip} className="text-xs" valueClassName="font-mono" />
               {netInfo.place ? (
                 <>
                   <span className="shrink-0 text-txt3/50 [@media(max-width:1100px)]:hidden" aria-hidden>·</span>

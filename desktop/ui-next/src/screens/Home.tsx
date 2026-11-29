@@ -1,15 +1,14 @@
 import { useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { Building2, ChevronDown, ChevronRight, Copy, Gamepad2, Globe, LayoutGrid, Link2, Loader2, MapPin, Tv } from "@/components/icons"
+import { Building2, ChevronDown, ChevronRight, Gamepad2, Globe, LayoutGrid, Link2, Loader2, MapPin, Tv } from "@/components/icons"
 import { useGeo, useServerAddr } from "@/components/Hero"
 import { Dial, type DialState } from "@/components/Dial"
 import { WeQuotaCard } from "@/components/WeQuotaCard"
 import { PickerDialog, type PickerItem } from "@/components/PickerDialog"
 import { Segmented } from "@/components/Segmented"
-import { Tip } from "@/components/Tip"
+import { CopyValue } from "@/components/CopyValue"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { copyText } from "@/lib/clipboard"
 import { flagFor } from "@/lib/flags"
 import { displayHost } from "@/lib/format"
 import { useApp, type PresetKind } from "@/state/app"
@@ -112,16 +111,6 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
   const geo = useGeo(connected)
   const serverAddr = useServerAddr(connected, serverIp)
   const ipText = connected ? serverAddr || geo?.ip || "-" : geo?.ip || "-"
-  const [copied, setCopied] = useState(false)
-  const take = async () => {
-    if (!ipText || ipText === "-") return
-    if (!(await copyText(ipText))) {
-      setStatus(t("copyFailed"))
-      return
-    }
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1400)
-  }
 
   const cells: Array<{ id: string; label: string; icon?: typeof Globe; body: React.ReactNode; cls: string; chevron?: "down" | "right"; onClick?: () => void }> = [
     { id: "domain", label: t("domainSni"), icon: Globe, cls: "col-span-3 border-e border-b border-line", body: <span className="truncate text-xs text-txt" dir="auto">{domText}</span>, chevron: "down", onClick: () => setDomainOpen(true) },
@@ -131,20 +120,15 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
       { value: "hy2", label: "Hysteria2", hint: t("trNoteHy2") },
       { value: "wg", label: t("trWg"), hint: t("trNoteWg") },
     ]} /> },
-    { id: "ip", label: t("yourIp"), icon: MapPin, cls: "col-span-2 border-e border-line", body: (
-      <Tip text={copied ? t("copied") : t("copy")} align="start">
-        <button
-          type="button"
-          onClick={() => void take()}
-          aria-label={`${t("copy")} ${ipText}`}
-          className="press group inline-flex min-w-0 items-center gap-2 text-xs tabular-nums transition-colors"
-        >
-          <span className={cn("truncate", copied ? "text-[var(--green)]" : "text-txt")} dir="auto">
-            <SwapText text={copied ? t("copied") : ipText} />
-          </span>
-          <Copy className="size-3 shrink-0 text-txt2 transition-colors group-hover:text-brand-strong" aria-hidden />
-        </button>
-      </Tip>
+    { id: "ip", label: t("yourIp"), icon: MapPin, cls: "col-span-2 border-e border-line", body: ipText === "-" ? (
+      <span className="truncate text-xs text-txt" dir="auto">-</span>
+    ) : (
+      <CopyValue
+        value={ipText}
+        display={<SwapText text={ipText} />}
+        className="text-xs tabular-nums"
+        onError={() => setStatus(t("copyFailed"))}
+      />
     ) },
     { id: "location", label: t("yourLocation"), icon: MapPin, cls: "col-span-2 border-e border-line", body: <span className="truncate text-xs text-txt" dir="auto"><SwapText text={geo?.place || "-"} /></span> },
     { id: "isp", label: t("ispLbl"), icon: Building2, cls: "col-span-2", body: <span className="truncate text-xs text-txt" dir="auto"><SwapText text={geo?.isp || "-"} /></span> },
@@ -229,34 +213,26 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
                     void ensurePresetCard(kind).finally(() => setCreating(null))
                   }}
                   className={cn(
-                    "press group/preset relative flex min-h-0 min-w-0 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-start transition-colors duration-300 disabled:cursor-default disabled:opacity-70 [@media(max-height:700px)]:py-1.5",
-                    isActive ? "text-txt" : "text-txt2 hover:bg-white/[0.03] hover:text-txt",
+                    "press group/preset relative flex min-h-0 min-w-0 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-start transition-colors duration-200 disabled:cursor-default disabled:opacity-70 [@media(max-height:700px)]:py-1.5",
+                    isActive
+                      ? "bg-[var(--brand-bg)] text-txt shadow-[inset_0_0_0_1px_var(--brand-line)]"
+                      : "text-txt2 hover:bg-white/[0.03] hover:text-txt",
                   )}
                 >
-                  {isActive ? (
-                    <motion.span
-                      layoutId="profile-ring"
-                      aria-hidden
-                      className="absolute inset-0 rounded-xl bg-[var(--brand-bg)] shadow-[inset_0_0_0_1px_var(--brand-line)]"
-                      transition={calm ? { duration: 0 } : { type: "tween", duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  ) : null}
-                  <motion.span
+                  <span
                     className={cn(
-                      "relative grid size-8 shrink-0 place-items-center rounded-lg transition-colors duration-300",
+                      "relative grid size-8 shrink-0 place-items-center rounded-lg transition-colors duration-200",
                       isActive
                         ? "bg-white/[0.06] text-brand-strong"
                         : "bg-white/[0.04] text-txt3 group-hover/preset:text-brand-strong",
                     )}
-                    animate={calm ? undefined : { scale: isActive ? 1.07 : 1 }}
-                    transition={{ type: "tween", duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {creating === kind ? (
                       <Loader2 className="size-4 animate-spin" aria-hidden />
                     ) : (
                       <Icon className="size-4" aria-hidden />
                     )}
-                  </motion.span>
+                  </span>
                   <span className="relative min-w-0 flex-1">
                     <span className="block truncate text-xs font-medium">{t(kind === "Gamerz" ? "kindGamerz" : "kindStreamerz")}</span>
                     <span className="mt-0.5 block truncate font-mono text-xs text-txt2" dir="auto">{sni}</span>
@@ -270,19 +246,16 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
             <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 py-3 [@media(max-height:700px)]:py-1.5">
               <span className="truncate text-xs font-medium uppercase tracking-[0.08em] text-txt2">{t("yourIp")}</span>
 
-             <Tip text={copied ? t("copied") : t("copy")}>
-               <button
-                 type="button"
-                 onClick={() => void take()}
-                 aria-label={`${t("copy")} ${ipText}`}
-                 className="press group flex min-w-0 items-center gap-2 text-sm tabular-nums transition-colors [@media(max-width:1100px)]:text-xs"
-               >
-                 <span className={cn("truncate", copied ? "text-[var(--green)]" : "text-txt")} dir="auto">
-                   <SwapText text={copied ? t("copied") : ipText} />
-                 </span>
-                 <Copy className="size-3 shrink-0 text-txt2 transition-colors group-hover:text-brand-strong" aria-hidden />
-               </button>
-             </Tip>
+             {ipText === "-" ? (
+               <span className="truncate text-sm text-txt [@media(max-width:1100px)]:text-xs" dir="auto">-</span>
+             ) : (
+               <CopyValue
+                 value={ipText}
+                 display={<SwapText text={ipText} />}
+                 className="text-sm tabular-nums [@media(max-width:1100px)]:text-xs"
+                 onError={() => setStatus(t("copyFailed"))}
+               />
+             )}
             </span>
             <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 py-3 [@media(max-height:700px)]:py-1.5">
               <span className="truncate text-xs font-medium uppercase tracking-[0.08em] text-txt2">{t("yourLocation")}</span>

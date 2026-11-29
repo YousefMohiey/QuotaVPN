@@ -2,8 +2,6 @@ import { useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import {
   Cable,
-  Check,
-  Copy,
   Loader2,
   LogIn,
   Monitor,
@@ -13,7 +11,7 @@ import {
   X,
 } from "@/components/icons"
 import { useI18n } from "@/lib/i18n"
-import { copyText } from "@/lib/clipboard"
+import { CopyValue } from "@/components/CopyValue"
 import type { LanSpace, OpenRadPeer, OpenRadStatus } from "@/lib/ipc"
 import { cn } from "@/lib/utils"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
@@ -40,48 +38,10 @@ function initial(name: string): string {
   return (name.trim()[0] ?? "?").toUpperCase()
 }
 
-/** A VPN address that copies itself. The whole address is the target, not just
-    the small icon, so a click anywhere on the line takes the value. */
+/** A VPN address that copies itself through the shared copy control. */
 function CopyIp({ ip }: { ip: string }) {
-  const { t } = useI18n()
-  const [copied, setCopied] = useState(false)
   if (!ip) return null
-  const take = async () => {
-    if (!(await copyText(ip))) return
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1400)
-  }
-  return (
-    <button
-      type="button"
-      onClick={() => void take()}
-      aria-label={`${t("copy")} ${ip}`}
-      title={copied ? t("copied") : t("copy")}
-      className={cn(
-        "press group -mx-1.5 inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-md px-1.5 py-0.5 text-start transition-colors duration-200 hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--brand-line)]",
-        copied && "bg-[var(--green-bg)]",
-      )}
-    >
-      <span
-        className={cn(
-          "truncate font-mono text-xs tracking-normal transition-colors duration-200",
-          copied ? "text-[var(--green)]" : "text-txt3 group-hover:text-txt",
-        )}
-        dir="ltr"
-      >
-        {ip}
-      </span>
-      <span
-        className={cn(
-          "grid size-4 shrink-0 place-items-center transition-colors duration-200",
-          copied ? "text-[var(--green)]" : "text-txt3 group-hover:text-brand-strong",
-        )}
-        aria-hidden
-      >
-        {copied ? <Check className="net-check-in size-3" /> : <Copy className="size-3" />}
-      </span>
-    </button>
-  )
+  return <CopyValue value={ip} className="font-mono text-xs tracking-normal" />
 }
 
 function DialogHead({ title, body }: { title: string; body: string }) {
@@ -545,17 +505,9 @@ export default function SpacesConsole(props: Props) {
   const [newOpen, setNewOpen] = useState(false)
   const [joinOpen, setJoinOpen] = useState(false)
   const [remove, setRemove] = useState<LanSpace | null>(null)
-  const [copied, setCopied] = useState(false)
 
   const selected = props.selected
   const joinedName = props.lan?.snapshot?.networks?.[0]?.name ?? ""
-
-  const copyInvite = async () => {
-    if (!selected) return
-    if (!(await copyText(selected.invite))) return
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1600)
-  }
 
   return (
     <div className="flex w-full flex-col gap-6 pb-6">
@@ -654,18 +606,17 @@ export default function SpacesConsole(props: Props) {
             <section className="rounded-2xl border border-line bg-[var(--panel)] p-4 shadow-[var(--sh-1)]">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-txt">{t("lanSpaceInvite")}</h2>
-                <button
-                  type="button"
-                  onClick={() => void copyInvite()}
-                  aria-label={copied ? t("copied") : t("copy")}
-                  className="grid size-7 place-items-center rounded-md text-txt3 transition-colors hover:bg-[var(--surface-2)] hover:text-txt"
-                >
-                  {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
-                </button>
               </div>
-              <code className="mt-2 block max-h-20 overflow-y-auto break-all rounded-lg border border-line bg-[var(--surface-2)] px-3 py-2 font-mono text-xs leading-relaxed text-txt2" dir="ltr">
-                {selected.invite}
-              </code>
+              <div className="mt-2 rounded-lg border border-line bg-white/[0.03]">
+                <CopyValue
+                  value={selected.invite}
+                  display={selected.invite}
+                  multiline
+                  dir="ltr"
+                  className="w-full rounded-lg px-3 py-2 font-mono text-xs leading-relaxed"
+                  valueClassName="text-txt2 break-all"
+                />
+              </div>
               <p className="mt-2 text-xs leading-relaxed text-txt3">{t("lanSpaceInviteHint")}</p>
             </section>
 

@@ -3,7 +3,6 @@ import {
   Ban,
   Check,
   ChevronRight,
-  Copy,
   Gamepad2,
   Laptop,
   Loader2,
@@ -22,8 +21,8 @@ import {
 } from "@/components/icons"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useI18n } from "@/lib/i18n"
+import { CopyValue } from "@/components/CopyValue"
 import { api, type LanDevice, type LanPrepare, type LanStatus, type LanWire, type NetworkSnapshot } from "@/lib/ipc"
-import { copyText } from "@/lib/clipboard"
 import { cn } from "@/lib/utils"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
@@ -73,32 +72,6 @@ function iconFor(d: LanDevice) {
   return Laptop
 }
 
-function CopyButton({ value, label, onError }: { value: string; label: string; onError: (s: string) => void }) {
-  const [done, setDone] = useState(false)
-  if (!value) return null
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={async (e) => {
-        e.stopPropagation()
-        const ok = await copyText(value)
-        if (!ok) {
-          onError(label)
-          return
-        }
-        setDone(true)
-        window.setTimeout(() => setDone(false), 1200)
-      }}
-      className="press grid size-6 place-items-center rounded-md text-txt3 opacity-55 transition-opacity hover:bg-white/[0.06] hover:text-txt group-hover:opacity-100 focus-visible:opacity-100"
-    >
-      {done ? <Check className="net-check-in size-3.5 text-[var(--green)]" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
-    </button>
-  )
-}
-
-/** One live reading that answers a new value with a short fade instead of a jump. */
 function Rate({ value, unit }: { value: string; unit: string }) {
   const reduce = useReducedMotion()
   return (
@@ -736,11 +709,11 @@ export function Network() {
                       </div>
                       <div className="relative z-10 flex min-w-0 items-center gap-1">
                         <span className="truncate font-mono text-sm text-txt2">{d.ip}</span>
-                        <CopyButton value={d.ip} label={t("netCopyIp")} onError={() => setError(t("netCopyFailed"))} />
+                        <CopyValue iconOnly stopPropagation value={d.ip} label={t("netCopyIp")} onError={() => setError(t("netCopyFailed"))} />
                       </div>
                       <div className="net-mac relative z-10 flex min-w-0 items-center gap-1">
                         <span className="truncate font-mono text-xs text-txt3">{d.mac || "-"}</span>
-                        <CopyButton value={d.mac} label={t("netCopyMac")} onError={() => setError(t("netCopyFailed"))} />
+                        <CopyValue iconOnly stopPropagation value={d.mac} label={t("netCopyMac")} onError={() => setError(t("netCopyFailed"))} />
                       </div>
                       <div className="relative z-10">
                         <span
@@ -811,7 +784,9 @@ export function Network() {
                           {selectedName || t("netUnknownName")}
                         </span>
                         {selectedName ? (
-                          <CopyButton
+                          <CopyValue
+                            iconOnly
+                            stopPropagation
                             value={selectedName}
                             label={t("netCopyName")}
                             onError={() => setError(t("netCopyFailed"))}
@@ -867,14 +842,14 @@ export function Network() {
                   <div className="text-xs uppercase tracking-[0.1em] text-txt3">{t("netColIp")}</div>
                   <div className="mt-1 flex items-center gap-1 font-mono text-sm text-txt">
                     {selectedDevice.ip}
-                    <CopyButton value={selectedDevice.ip} label={t("netCopyIp")} onError={() => setError(t("netCopyFailed"))} />
+                    <CopyValue iconOnly stopPropagation value={selectedDevice.ip} label={t("netCopyIp")} onError={() => setError(t("netCopyFailed"))} />
                   </div>
                 </div>
                 <div className="group px-4 py-3">
                   <div className="text-xs uppercase tracking-[0.1em] text-txt3">{t("netColMac")}</div>
                   <div className="mt-1 flex items-center gap-1 font-mono text-xs text-txt">
                     {selectedDevice.mac || "-"}
-                    <CopyButton value={selectedDevice.mac} label={t("netCopyMac")} onError={() => setError(t("netCopyFailed"))} />
+                    <CopyValue iconOnly stopPropagation value={selectedDevice.mac} label={t("netCopyMac")} onError={() => setError(t("netCopyFailed"))} />
                   </div>
                 </div>
               </div>

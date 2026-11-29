@@ -3,9 +3,8 @@ import { cn } from "@/lib/utils"
 import { useI18n } from "@/lib/i18n"
 import { useApp } from "@/state/app"
 import { api, netInfo } from "@/lib/ipc"
-import { copyText } from "@/lib/clipboard"
+import { CopyValue } from "./CopyValue"
 import { Dial, type DialState } from "./Dial"
-import { Tip } from "./Tip"
 import { displayHost, fmtDuration, mbps } from "@/lib/format"
 
 /** A one-second heartbeat for the session clock; polling still drives data. */
@@ -266,14 +265,6 @@ function FactRow({
   copy?: boolean
   dot?: "on" | "off"
 }) {
-  const { t } = useI18n()
-  const [copied, setCopied] = useState(false)
-  const take = async () => {
-    if (!copy || !value || value === "-") return
-    if (!(await copyText(value))) return
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1400)
-  }
   return (
     <div className="flex items-center justify-between gap-3 py-3">
       <span className="shrink-0 text-xs text-txt2">{label}</span>
@@ -284,22 +275,8 @@ function FactRow({
             className={cn("size-1.5 shrink-0 rounded-full", dot === "on" ? "bg-[var(--green)]" : "bg-txt3")}
           />
         ) : null}
-        {copy ? (
-          <Tip text={t("copy")}>
-            <button
-              type="button"
-              onClick={() => void take()}
-              aria-label={`${t("copy")} ${value}`}
-              className={cn(
-                "min-w-0 cursor-pointer truncate rounded text-sm transition-colors focus-visible:outline-none",
-                "hover:text-[var(--brand)] focus-visible:text-[var(--brand)]",
-                copied ? "text-[var(--green)]" : "text-txt",
-              )}
-              dir="auto"
-            >
-              {copied ? t("copied") : value}
-            </button>
-          </Tip>
+        {copy && value && value !== "-" ? (
+          <CopyValue value={value} className="text-sm" />
         ) : (
           <span className="truncate text-sm text-txt" dir="auto">
             {value}
