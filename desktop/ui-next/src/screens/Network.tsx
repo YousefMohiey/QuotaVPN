@@ -40,6 +40,26 @@ import { pushCloser } from "@/lib/navStack"
 
 const keyOf = (d: { mac: string; ip: string }) => (d.mac ? d.mac.toLowerCase() : d.ip)
 
+/** Keep the names and the self row the quick neighbour read already knows.
+    The full snapshot can arrive without either, and replacing the roster
+    outright made rows rename or vanish under the user every 20 seconds. */
+function mergeRoster(prev: LanDevice[], next: LanDevice[]): LanDevice[] {
+  const byIp = new Map<string, LanDevice>()
+  for (const d of next) byIp.set(d.ip, d)
+  for (const old of prev) {
+    const fresh = byIp.get(old.ip)
+    if (!fresh) {
+      if (old.self_pc) byIp.set(old.ip, old)
+      continue
+    }
+    let merged = fresh
+    if (old.name && !fresh.name) merged = { ...merged, name: old.name }
+    if (old.self_pc && !fresh.self_pc) merged = { ...merged, self_pc: true }
+    if (merged !== fresh) byIp.set(old.ip, merged)
+  }
+  return [...byIp.values()]
+}
+
 function fmtRate(bytes: number): [string, string] {
   if (bytes < 1024) return [String(Math.max(0, Math.round(bytes))), "B/s"]
   if (bytes < 1024 * 1024) return [String(Math.round(bytes / 1024)), "KB/s"]
@@ -237,7 +257,7 @@ export function Network() {
     try {
       const s = await api.networkSnapshot()
       setSnap(s)
-      setDevices(s.devices)
+      setDevices((prev) => mergeRoster(prev, s.devices))
       setActive(s.active)
       setSelected((cur) => {
         if (cur && s.active && (s.active.ip === cur || s.active.mac === cur)) return cur
@@ -291,14 +311,22 @@ export function Network() {
     }
   }, [load])
 
-  // Presence is cheap now, so the roster stays current without a sweep. The
-  // silent tick never clears a visible error and never spins the button.
+  // Presence is cheap now, so the roster stays current without a sweep. A live
+  // session owns the screen: no roster swap while it runs, so the rows never
+  // reorder under the user. The silent tick never clears a visible error.
   useEffect(() => {
-    const id = window.setInterval(() => void load(true), 20000)
+    const id = window.setInterval(() => {
+      if (!activeRef.current) void load(true)
+    }, 20000)
     return () => window.clearInterval(id)
   }, [load])
 
+  // The two second tick is only for a live session: its byte counters feed the
+  // rate readout. With no session there is nothing to poll, so the page stays
+  // still until the roster's own slow refresh.
+  const hasSession = !!active
   useEffect(() => {
+    if (!hasSession) return
     const id = window.setInterval(() => {
       void api
         .lanStatus()
@@ -306,7 +334,7 @@ export function Network() {
         .catch(() => undefined)
     }, 2000)
     return () => window.clearInterval(id)
-  }, [])
+  }, [hasSession])
 
   useEffect(() => {
     if (!active || active.blocked) {
@@ -341,10 +369,7 @@ export function Network() {
             !!(active && (active.ip === d.ip || active.mac === d.mac)),
         )
       : devices
-    return [...base].sort((a, b) => {
-      if (!!a.live !== !!b.live) return a.live ? -1 : 1
-      return ipRank(a.ip) - ipRank(b.ip)
-    })
+    return [...base].sort((a, b) => ipRank(a.ip) - ipRank(b.ip))
   }, [devices, onlineOnly, active])
 
   const selectedDevice = useMemo(() => visible.find((d) => keyOf(d) === selected) ?? null, [visible, selected])
@@ -707,13 +732,29 @@ export function Network() {
                           <span className="mt-0.5 block truncate text-xs text-txt3">{subtitleOf(d)}</span>
                         </span>
                       </div>
-                      <div className="relative z-10 flex min-w-0 items-center gap-1">
-                        <span className="truncate font-mono text-sm text-txt2">{d.ip}</span>
-                        <CopyValue iconOnly stopPropagation value={d.ip} label={t("netCopyIp")} onError={() => setError(t("netCopyFailed"))} />
+                      <div className="relative z-10 flex min-w-0 items-center">
+                        <CopyValue
+                          stopPropagation
+                          value={d.ip}
+                          label={t("netCopyIp")}
+                          className="font-mono text-sm"
+                          valueClassName="text-txt2"
+                          onError={() => setError(t("netCopyFailed"))}
+                        />
                       </div>
-                      <div className="net-mac relative z-10 flex min-w-0 items-center gap-1">
-                        <span className="truncate font-mono text-xs text-txt3">{d.mac || "-"}</span>
-                        <CopyValue iconOnly stopPropagation value={d.mac} label={t("netCopyMac")} onError={() => setError(t("netCopyFailed"))} />
+                      <div className="net-mac relative z-10 flex min-w-0 items-center">
+                        {d.mac ? (
+                          <CopyValue
+                            stopPropagation
+                            value={d.mac}
+                            label={t("netCopyMac")}
+                            className="font-mono text-xs"
+                            valueClassName="text-txt3"
+                            onError={() => setError(t("netCopyFailed"))}
+                          />
+                        ) : (
+                          <span className="font-mono text-xs text-txt3">-</span>
+                        )}
                       </div>
                       <div className="relative z-10">
                         <span
@@ -780,18 +821,20 @@ export function Network() {
                     </span>
                     <div className="min-w-0">
                       <div className="flex min-w-0 items-center gap-2">
-                        <span className="truncate text-base font-semibold text-txt">
-                          {selectedName || t("netUnknownName")}
-                        </span>
                         {selectedName ? (
                           <CopyValue
-                            iconOnly
                             stopPropagation
                             value={selectedName}
                             label={t("netCopyName")}
+                            className="text-base font-semibold"
+                            valueClassName="text-txt"
                             onError={() => setError(t("netCopyFailed"))}
                           />
-                        ) : null}
+                        ) : (
+                          <span className="truncate text-base font-semibold text-txt">
+                            {t("netUnknownName")}
+                          </span>
+                        )}
                       </div>
                       <div className="mt-1 flex min-w-0 items-center gap-2">
                         <span
@@ -841,15 +884,31 @@ export function Network() {
                 <div className="group px-4 py-3">
                   <div className="text-xs uppercase tracking-[0.1em] text-txt3">{t("netColIp")}</div>
                   <div className="mt-1 flex items-center gap-1 font-mono text-sm text-txt">
-                    {selectedDevice.ip}
-                    <CopyValue iconOnly stopPropagation value={selectedDevice.ip} label={t("netCopyIp")} onError={() => setError(t("netCopyFailed"))} />
+                    <CopyValue
+                      stopPropagation
+                      value={selectedDevice.ip}
+                      label={t("netCopyIp")}
+                      className="font-mono text-sm"
+                      valueClassName="text-txt"
+                      onError={() => setError(t("netCopyFailed"))}
+                    />
                   </div>
                 </div>
                 <div className="group px-4 py-3">
                   <div className="text-xs uppercase tracking-[0.1em] text-txt3">{t("netColMac")}</div>
                   <div className="mt-1 flex items-center gap-1 font-mono text-xs text-txt">
-                    {selectedDevice.mac || "-"}
-                    <CopyValue iconOnly stopPropagation value={selectedDevice.mac} label={t("netCopyMac")} onError={() => setError(t("netCopyFailed"))} />
+                    {selectedDevice.mac ? (
+                      <CopyValue
+                        stopPropagation
+                        value={selectedDevice.mac}
+                        label={t("netCopyMac")}
+                        className="font-mono text-xs"
+                        valueClassName="text-txt"
+                        onError={() => setError(t("netCopyFailed"))}
+                      />
+                    ) : (
+                      <span className="font-mono text-xs text-txt">-</span>
+                    )}
                   </div>
                 </div>
               </div>

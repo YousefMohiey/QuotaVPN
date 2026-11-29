@@ -213,7 +213,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
                     void ensurePresetCard(kind).finally(() => setCreating(null))
                   }}
                   className={cn(
-                    "press group/preset relative flex min-h-0 min-w-0 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-start transition-colors duration-200 disabled:cursor-default disabled:opacity-70 [@media(max-height:700px)]:py-1.5",
+                    "press group/preset relative flex min-h-0 min-w-0 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-start transition-none disabled:cursor-default disabled:opacity-70 [@media(max-height:700px)]:py-1.5",
                     isActive
                       ? "bg-[var(--brand-bg)] text-txt shadow-[inset_0_0_0_1px_var(--brand-line)]"
                       : "text-txt2 hover:bg-white/[0.03] hover:text-txt",
@@ -221,7 +221,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
                 >
                   <span
                     className={cn(
-                      "relative grid size-8 shrink-0 place-items-center rounded-lg transition-colors duration-200",
+                      "relative grid size-8 shrink-0 place-items-center rounded-lg transition-none",
                       isActive
                         ? "bg-white/[0.06] text-brand-strong"
                         : "bg-white/[0.04] text-txt3 group-hover/preset:text-brand-strong",

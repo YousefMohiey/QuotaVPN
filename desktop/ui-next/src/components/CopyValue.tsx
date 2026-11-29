@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils"
 
 /**
  * One copy interaction for the whole app: the value itself is the target, a
- * quiet surface lifts on hover, and the value and glyph turn green with a
- * popping check for a moment after the click. `iconOnly` keeps the same
- * feedback for the tight rows where only the glyph fits.
+ * quiet surface lifts on hover, and the glyph becomes a check for a moment
+ * after the click. The feedback is neutral grey, so the copied chip never
+ * fights the theme or the surrounding surface.
  */
 export function CopyValue({
   value,
@@ -16,7 +16,6 @@ export function CopyValue({
   label,
   className,
   valueClassName,
-  iconOnly = false,
   multiline = false,
   dir = "auto",
   stopPropagation = false,
@@ -27,7 +26,6 @@ export function CopyValue({
   label?: string
   className?: string
   valueClassName?: string
-  iconOnly?: boolean
   multiline?: boolean
   dir?: "auto" | "ltr"
   stopPropagation?: boolean
@@ -49,28 +47,6 @@ export function CopyValue({
     window.setTimeout(() => setCopied(false), 1400)
   }
 
-  if (iconOnly) {
-    return (
-      <button
-        type="button"
-        onClick={(e) => void take(e)}
-        aria-label={aria}
-        title={copied ? t("copied") : t("copy")}
-        className={cn(
-          "press grid size-6 shrink-0 place-items-center rounded-md text-txt3 transition-colors duration-200 hover:bg-[var(--surface-2)] hover:text-brand-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--brand-line)]",
-          copied && "bg-[var(--green-bg)] text-[var(--green)] hover:bg-[var(--green-bg)] hover:text-[var(--green)]",
-          className,
-        )}
-      >
-        {copied ? (
-          <Check className="net-check-in size-3.5 text-[var(--green)]" aria-hidden />
-        ) : (
-          <Copy className="size-3.5" aria-hidden />
-        )}
-      </button>
-    )
-  }
-
   return (
     <button
       type="button"
@@ -80,7 +56,6 @@ export function CopyValue({
       className={cn(
         "press group -mx-1 inline-flex min-w-0 max-w-full items-center gap-1 rounded-md px-1 py-0.5 text-start transition-colors duration-200 hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--brand-line)]",
         multiline ? "w-full items-start" : "",
-        copied && "bg-[var(--green-bg)] hover:bg-[var(--green-bg)]",
         className,
       )}
     >
@@ -88,7 +63,7 @@ export function CopyValue({
         className={cn(
           "min-w-0 transition-colors duration-200",
           multiline ? "flex-1 whitespace-normal break-all" : "truncate",
-          copied ? "text-[var(--green)]" : "group-hover:text-txt",
+          copied ? "text-txt" : "group-hover:text-txt",
           valueClassName,
         )}
         dir={dir}
@@ -99,7 +74,7 @@ export function CopyValue({
         className={cn(
           "grid size-3.5 shrink-0 place-items-center transition-colors duration-200",
           multiline ? "mt-0.5" : "",
-          copied ? "text-[var(--green)]" : "text-txt3 group-hover:text-brand-strong",
+          copied ? "text-txt2" : "text-txt3 group-hover:text-brand-strong",
         )}
         aria-hidden
       >

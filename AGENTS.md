@@ -90,7 +90,7 @@ Windows, run from git-bash. The toolchain this project was developed against:
   built exe for the dependency before it publishes.
 - **Version lives in four files**: `desktop/src-tauri/{tauri.conf.json,Cargo.toml}` and
   `android/tauri-app/src-tauri/{tauri.conf.json,Cargo.toml}`. A normal release bumps all four
-  together. The desktop is 0.7.6-exp.24; the phone is 0.7.5. The phone still compiles the legacy SSH
+  together. The desktop is 0.7.6-exp.25; the phone is 0.7.5. The phone still compiles the legacy SSH
   control plane (`legacy-ssh`) until its own credential migration lands; do not bump the phone
   to a version that has no tested APK behind it. Experimental desktop-only builds may move ahead
   of the phone; stable releases still ship both at the same version.
@@ -207,13 +207,13 @@ record carries `mode` (`l3` or `l2`) and the coordinator stores it, returns each
 accepts `POST /v1/spaces/{id}/mode`. Layer 3 is still the default, the phone is still 0.7.5, and
 `notes/SPACES-L2.md` holds the audit, the plan and the proofs.
 
-**The latest desktop release is v0.7.6-exp.24 (experimental, Windows); stable is v0.7.5, Windows
+**The latest desktop release is v0.7.6-exp.25 (experimental, Windows); stable is v0.7.5, Windows
 and Android.** This tree carries the 0.7.0
 credential migration (`notes/HANDOFF-2026-11-22.md`): the desktop imports a server-issued `qv1:`
 secret into a DPAPI-sealed per-card store (`qc1:` is still accepted), talks to the card API over
 HTTPS, and no longer compiles the SSH control plane. The phone is 0.7.5 too; its
-`server.rs`/`ssh.rs` path is still behind `legacy-ssh`. The exp.24 release carries the Windows setup
-`QuotaVPN_0.7.6-exp.24_x64-setup.exe`; the stable 0.7.5 release carries the phone APK
+`server.rs`/`ssh.rs` path is still behind `legacy-ssh`. The exp.25 release carries the Windows setup
+`QuotaVPN_0.7.6-exp.25_x64-setup.exe`; the stable 0.7.5 release carries the phone APK
 `QuotaVPN-mobile-signed.apk` (the name the phone updater looks for). The standalone `QuotaVPN.exe`
 is not uploaded as a release asset.
 
@@ -324,6 +324,15 @@ whole block. Network keeps the glyph only where the row opens a device, with the
 The preset switch no longer slides or pops: the selected card fades its own background in 200ms.
 The patched OpenRad server promotes the oldest remaining member when the owner leaves and keeps
 the network, so the owner disconnecting does not drop the other members; only Delete space does.
+
+**Exp.25 neutral copy and a still Network (29 November 2026).** The copied state is neutral grey
+now: the value keeps its normal colour and the glyph becomes a grey check, with no tinted box. The
+Network IP, MAC and name use the same whole-value control; the icon-only copies are gone. The
+preset switch changes in one step, with no fade or slide. The Network roster merges the quick
+neighbour read (self row and router names survive the 20 second snapshot), stays in IP order, and
+only polls the two second status while a device is carried. The 20 second roster refresh pauses
+during a session. All-device live rates are not possible from this PC on a switched LAN: the
+router or a mirrored port has to provide them. The selected device's rates remain live.
 
 0.7.4 restored the phone UI that shipped before the rejected 0.7.3 rebuild. 0.7.5 is the motion
 and interaction pass on that same layout: a sliding active pill in the bottom bar, a short page
