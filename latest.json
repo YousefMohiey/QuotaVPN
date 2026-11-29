@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.6-exp.23",
-    "notes":  "Speed hides the meter behind GO at rest. The track, the nine stops and the needle are invisible at idle and after a run; pressing GO brings them up and a finished run hides them again. The slow halo stays as the idle motion. The bigger GO, the borderless stop rail, the red Stop pill and the 0.7.5 dial geometry are unchanged. Windows experimental build; the phone stays at 0.7.5.",
-    "pub_date":  "2026-11-29T05:46:08Z",
+    "version":  "0.7.6-exp.24",
+    "notes":  "Copy is now one control across the app: the home IP, speed host and IP, space IPs, the invite block, Network addresses and names, and the Valorant facts all use the same whole-value target, hover lift, green copied state and popping check. The preset switch no longer slides or pops; the selected card fades its own background in place in 200ms. Checked the space owner case: the patched OpenRad server promotes the oldest remaining member and keeps the network, so the owner disconnecting does not drop the other members; only Delete space removes it. The exp.23 Speed dial behavior and the scale fixes are unchanged. Windows experimental build; the phone stays at 0.7.5.",
+    "pub_date":  "2026-11-29T06:35:49Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUYxMzV0MGFFc1NsendFeVpaTjg3NTkrRDlaYjFoV0dPOFJvcVRFNVFLYlFZWHdTbEtYSDluNSs0R3NkaUI1bEZOaUhsbWdzYWNFL0NRODA2d0JLM2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTMxMTQ2CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjIzX3g2NC1zZXR1cC5leGUKOEQxZVZLN1gwc3BSWVVOTlhEQ2ZFcDliYWFJZm16UDBRUllubFpYZmZLS3g2alB3dDRsd0pxd0YvMUhRamQzWVowb2FWeTV4ellBUmtaa0w4YVVzREE9PQo=",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.23/QuotaVPN_0.7.6-exp.23_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUdYSFlPMk00RE5nZEwyOExEOE9leUZ5RDJXblBZcC83TGhxV1NPT0tFa3VqME9sdFJPSklNcjdweC83M2RPTFVzRUhEeDBUVHhIT0l2MmJCWWtibndrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTM0MTI0CWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjI0X3g2NC1zZXR1cC5leGUKSjQzcGE0ZC9WaFl6STJYN0xBak9Od1ZHQ3UvT2R4MTBhTmpoUlBKTnk1S0JQN05xb2xYejEvd2Uxd3ptOWk1UnlkckMrNjc4b0xVUEpBQkRNQ1M3QkE9PQo=",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.24/QuotaVPN_0.7.6-exp.24_x64-setup.exe"
                                          }
                   },
-    "build":  "0806b10"
+    "build":  "542ecd1"
 }
