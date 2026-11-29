@@ -718,6 +718,50 @@
   animation: qc-flash 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* The idle speed GO carries one slow halo, so the page has a pulse without
+   any meter behind the button. */
+@keyframes qc-go-halo {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+.qc-go-halo {
+  animation: qc-go-halo 4.2s var(--ease-out) infinite;
+}
+
+/* The stop pill's thin line drains across the phase window. */
+@keyframes qc-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.qc-drain {
+  transform-origin: left;
+  animation: qc-drain 9s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qc-go-halo {
+    animation: none;
+    opacity: 0;
+  }
+  .qc-drain {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
 /* Keyboard users land here first. The hash is the router, so the link
    focuses the main region without changing it. */
 .skip-link {

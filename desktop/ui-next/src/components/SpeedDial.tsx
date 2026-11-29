@@ -104,10 +104,9 @@ export function SpeedDial({
           </linearGradient>
         </defs>
 
-        {/* The frame is the instrument, not the button. It appears when a
-            run starts and leaves with GO at rest, so nothing sits behind the
-            idle button. */}
-        <g style={{ opacity: atRest ? 0 : 1, transition: "opacity 300ms var(--ease-out)" }}>
+        {/* The frame is the instrument, not the button. It sits faintly behind
+            GO at rest, then comes up to full strength while a run is live. */}
+        <g style={{ opacity: atRest ? 0.38 : 1, transition: "opacity 300ms var(--ease-out)" }}>
           <path
             d={arcPath}
             fill="none"
@@ -166,8 +165,16 @@ export function SpeedDial({
         </g>
       </svg>
 
-      {/* The centre: GO at half the face, then the reading in the opening. */}
+      {/* The centre: GO at 62% of the face, then the reading in the opening. */}
       <div className="pointer-events-none absolute inset-0">
+        {atRest ? (
+          <span
+            className="pointer-events-none absolute left-1/2 top-1/2 size-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            aria-hidden
+          >
+            <span className="qc-go-halo absolute inset-0 rounded-full border border-[var(--brand-line)]" />
+          </span>
+        ) : null}
         <button
           type="button"
           onClick={onStart}
@@ -175,13 +182,13 @@ export function SpeedDial({
           aria-label={phase === "done" ? t("startAgain") : t("startTest")}
           title={phase === "done" ? t("startAgain") : undefined}
           className={cn(
-            "absolute left-1/2 top-1/2 grid size-[50%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border transition-[opacity,border-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "absolute left-1/2 top-1/2 z-10 grid size-[62%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border transition-[opacity,border-color,transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             "border-[var(--line-strong)] bg-[var(--surface-2)] shadow-[inset_0_1px_0_rgb(255_255_255/0.10)]",
-            "hover:border-[var(--brand-line)] active:scale-[0.985] [-webkit-tap-highlight-color:transparent]",
+            "hover:scale-[1.015] hover:border-[var(--brand-line)] hover:bg-[var(--surface-3)] active:scale-[0.985] [-webkit-tap-highlight-color:transparent]",
             atRest ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
           )}
         >
-          <span className="text-[clamp(18px,2.6vh,24px)] font-bold tracking-[0.06em] text-txt">GO</span>
+          <span className="text-[clamp(22px,3.4vh,28px)] font-bold tracking-[0.06em] text-txt">GO</span>
         </button>
 
         <div className="absolute left-1/2 top-[calc(50%+26%)] w-full -translate-x-1/2 -translate-y-1/2">

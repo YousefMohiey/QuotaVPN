@@ -704,37 +704,41 @@ export function Speed() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={calm ? { opacity: 0 } : { opacity: 0, y: -4 }}
                   transition={{ duration: calm ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative flex w-full max-w-[560px] items-center gap-4 overflow-hidden rounded-2xl border border-line bg-white/[0.03] px-4 py-3"
+                  className="relative flex w-full max-w-[500px] items-center gap-3 pb-2"
                 >
-                  <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-[var(--brand-bg)] text-brand-strong">
-                    <span className="absolute inset-0 rounded-full border border-[var(--brand-line)]/60 motion-safe:animate-ping" aria-hidden />
-                    <BarIcon className="relative size-4" strokeWidth={1.8} aria-hidden />
-                  </span>
+                  <BarIcon className="size-4 shrink-0 text-brand-strong" strokeWidth={1.8} aria-hidden />
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-strong">
-                      <span className="size-1.5 rounded-full bg-brand-strong" aria-hidden />
-                      {t("measuring")}
+                    <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em]">
+                      <span className="size-1 rounded-full bg-brand-strong motion-safe:animate-pulse" aria-hidden />
+                      <span className="text-brand-strong">{t("measuring")}</span>
                       <span className="text-txt3">/</span>
-                      {phaseLabel}
+                      <span className="text-txt2">{phaseLabel}</span>
                     </span>
-                    <span className="mt-1 block truncate text-xs text-txt2">{hint || t("speedTag")}</span>
+                    <span className="mt-0.5 block truncate text-[11px] leading-snug text-txt2">{hint || t("speedTag")}</span>
                   </span>
                   <button
                     type="button"
                     onClick={stop}
                     aria-label={t("stop")}
                     title={t("stop")}
-                    className="press group/stop relative grid size-11 shrink-0 place-items-center rounded-full border border-[var(--red-line)] bg-[var(--red-bg)] text-[var(--red)] transition-colors hover:border-[var(--red)] hover:bg-[var(--red-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--red-line)]"
+                    className="press group/stop relative flex h-9 shrink-0 items-center gap-2 overflow-hidden rounded-full border border-[var(--red-line)] bg-[var(--red-bg)] ps-2 pe-3.5 text-xs font-semibold text-[var(--red)] transition-[border-color,background-color] duration-200 hover:border-[var(--red)] hover:bg-[var(--red-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--red-line)]"
                   >
-                    <span className="absolute inset-0 rounded-full border border-[var(--red-line)] opacity-40 motion-safe:animate-ping" aria-hidden />
-                    <span className="relative size-3 rounded-[2px] bg-[var(--red)]" aria-hidden />
+                    <span className="grid size-6 place-items-center rounded-full bg-[var(--red)]/10">
+                      <span
+                        className="size-2 rounded-[1.5px] bg-[var(--red)] transition-transform duration-200 group-hover/stop:scale-90"
+                        aria-hidden
+                      />
+                    </span>
+                    {t("stop")}
+                    <span key={phase} className="qc-drain absolute inset-x-0 bottom-0 h-[2px] bg-[var(--red)]/55" aria-hidden />
                   </button>
+                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-line" />
                   {!calm ? (
                     <motion.span
                       aria-hidden
-                      className="absolute inset-x-0 bottom-0 h-[2px] w-1/3 bg-[var(--brand)]"
-                      animate={{ x: ["-100%", "300%"] }}
-                      transition={{ duration: 1.9, repeat: Infinity, ease: "linear" }}
+                      className="absolute bottom-0 left-0 h-px w-1/4 bg-gradient-to-r from-transparent via-[var(--brand)] to-transparent"
+                      animate={{ x: ["-100%", "500%"] }}
+                      transition={{ duration: 2.6, repeat: Infinity, ease: "linear" }}
                     />
                   ) : null}
                 </motion.div>
