@@ -1,5 +1,12 @@
 # QuotaVPN 0.7.6
 
+> **Withdrawn on 30 November 2026.** Windows Defender flags this installer as
+> `Trojan:Win32/Bearfoos.A!ml`. The build is signed with the local self-signed
+> certificate and the NSIS package carries the TAP-Windows6 kernel driver. The
+> release and its feed were removed; the stable feed is back on 0.7.5. Do not
+> distribute this setup or ask users to allow it. See `notes/defender.md` for the
+> required signing and TAP-driver packaging fix.
+
 Windows stable release. The phone remains on 0.7.5 until its own credential
 migration lands; this release does not publish a new APK.
 
