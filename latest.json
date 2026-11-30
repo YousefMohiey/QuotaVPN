@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.6",
-    "notes":  "QuotaVPN 0.7.6 stable on Windows. The desktop now uses the qv1 card store and HTTPS card API with no SSH control plane. It carries QuotaSpace spaces with graceful leave and owner promotion, the eight-palette interface with font and 90-150 scale pickers, the 0.7.5 Speed dial with GO hidden at rest, the neutral copy check and the steady Network roster. The phone stays on 0.7.5; no 0.7.6 APK is published.",
-    "pub_date":  "2026-11-30T06:28:39Z",
+    "version":  "0.7.5",
+    "build":  "72da9db",
+    "notes":  "Windows and Android 0.7.5. The phone gets the motion pass: sliding tab pill, page crossfade, desktop dial colours with a waiting arc, a real measuring state on Speed, press feedback and no startup Working state. Same layout as 0.7.4. Windows is unchanged. The standalone QuotaVPN.exe is not published. The Windows installer is unsigned.\n",
+    "pub_date":  "2026-11-25T03:11:11Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUtEU3dZd1ZZd3lRS1BiR1hIY3ZJbk5CMmxaanNNdjlIN1p3d2s1RU94dG5lS3lVd3NyM0szaDRSZFNtKzRSS0E0dFZTWE5wS3ZpQXAyQzArTktLTGdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDIwMDk1CWZpbGU6UXVvdGFWUE5fMC43LjZfeDY0LXNldHVwLmV4ZQpXU3hzTXFGOTQxVEI5V0d2a3BweUdsNFBxQlV2dk5FMEVNenMwY1Y2UUlFdzVOdUxmR3pobjJ5aWxocnNQSXBqNTBocmMxa2xCYnEwODFZKzN6MHVEQT09Cg==",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6/QuotaVPN_0.7.6_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSU9Mb2VZYVVwVGp0WG9Kd2FhdXVNNGh4UERGbTcwL2JDaTBGblpreU9kdGtENS9KVUJhS0tpSSsyZVMyVDVoZUw1ajZ1WWpzLy90TEc4Sit1eFlYTUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NTc2MjE2CWZpbGU6UXVvdGFWUE5fMC43LjVfeDY0LXNldHVwLmV4ZQpHZGtBMExnRmRLZkcrSXQ2ZkljMWN1b1hlbnFyYklOYTF4aFdYdEdsMzVnN0ZZL0ZmWW85VDBtcEF5NWJkeE05eTRaaHdRYUFWY3dtam56VXNNWTVCZz09Cg==",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN_0.7.5_x64-setup.exe"
                                          }
-                  },
-    "build":  "b292596"
+                  }
 }
