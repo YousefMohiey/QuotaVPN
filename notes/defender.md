@@ -65,8 +65,58 @@ was never approved, its steps never ran, and the configuration sat in the file
 pretending there was a path to a signature. All of it is removed: the steps, the
 presence flag, the artifact configuration, the notes, and the repository variables.
 
-Every release this project produces is unsigned. That is the honest state. SmartScreen
-warns on first run and heuristic engines may quarantine the installer, because an
-unsigned executable that self-updates and asks for Administrator looks like a dropper
-regardless of what it does. A certificate is the only thing that changes that verdict,
-and the workflow now says so in its header instead of carrying dead configuration.
+Every release before 0.7.6 was unsigned. From 0.7.6 the app, the bundled engine and the
+installer are signed with the local `CN=YousefMohiey` certificate. That certificate is
+trusted only on the build PC, so other machines still see an untrusted publisher:
+SmartScreen warns and Defender's behaviour model can still quarantine the installer.
+A trusted CA certificate remains the durable fix.
+
+## 0.7.6 stable: Bearfoos.A!ml
+
+The 0.7.6 installer is detected by Defender as `Trojan:Win32/Bearfoos.A!ml` on some
+machines. It is a false positive on the locally signed NSIS package, not a malicious
+file. The update fails because Defender quarantines the downloaded setup before it
+can run, and the updater then reports a generic failure.
+
+The release installer is:
+
+- Name: `QuotaVPN_0.7.6_x64-setup.exe`
+- SHA-256: `8C29BAF552C45269B910B8546512B60643BD4909B8F0AEA9ABD73BAF7512CA26`
+- Authenticode: Valid, `CN=YousefMohiey` (not trusted on the friend's PC)
+- Updater signature: valid for the same file
+
+Verify before allowing it:
+
+```powershell
+Get-FileHash .\QuotaVPN_0.7.6_x64-setup.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\QuotaVPN_0.7.6_x64-setup.exe |
+  Format-List Status,@{n='Subject';e={$_.SignerCertificate.Subject}}
+```
+
+If the hash matches, open Windows Security, Protection history, select the
+`Trojan:Win32/Bearfoos.A!ml` entry and choose **Allow on device**. If it was
+quarantined, restore it first. Then run the installer, or press Check for updates
+again. Do not disable Defender globally; allow the one file.
+
+The false-positive submission for this build:
+
+<https://www.microsoft.com/en-us/wdsi/filesubmission> then "I believe this file
+is incorrectly detected" (software developer).
+
+> QuotaVPN is a personal VPN client for Windows. The 0.7.6 installer is detected
+> as Trojan:Win32/Bearfoos.A!ml. The installer is signed with the project's local
+> code-signing certificate (CN=YousefMohiey), contains the app, the signed
+> QuotaSpace engine and the TAP-Windows6 adapter payload used by Spaces, and
+> fetches Npcap separately through its own signed installer. It registers no
+> scheduled task at install time and nothing runs hidden; the user starts the
+> tunnel and the space directly in the app. No third-party software is bundled.
+>
+> Version: 0.7.6, installer SHA256
+> 8C29BAF552C45269B910B8546512B60643BD4909B8F0AEA9ABD73BAF7512CA26
+>
+> Please re-evaluate: this is a false positive on a signed build of a legitimate
+> VPN client.
+
+The durable fix is a trusted code-signing certificate. Until then, every new
+installer can pick up the same heuristic and needs its own submission.
+
