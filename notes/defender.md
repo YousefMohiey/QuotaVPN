@@ -73,50 +73,44 @@ A trusted CA certificate remains the durable fix.
 
 ## 0.7.6 stable: Bearfoos.A!ml
 
-The 0.7.6 installer is detected by Defender as `Trojan:Win32/Bearfoos.A!ml` on some
-machines. It is a false positive on the locally signed NSIS package, not a malicious
-file. The update fails because Defender quarantines the downloaded setup before it
-can run, and the updater then reports a generic failure.
+The first 0.7.6 stable installer was detected by Defender as
+`Trojan:Win32/Bearfoos.A!ml` on some machines and withdrawn. It was a false
+positive, but the package shape was the problem: a kernel driver inside a
+locally signed NSIS installer. The update failed because Defender quarantined
+the downloaded setup before it could run.
 
-The release installer is:
+- Withdrawn first build SHA-256:
+  `8C29BAF552C45269B910B8546512B60643BD4909B8F0AEA9ABD73BAF7512CA26`
 
-- Name: `QuotaVPN_0.7.6_x64-setup.exe`
-- SHA-256: `8C29BAF552C45269B910B8546512B60643BD4909B8F0AEA9ABD73BAF7512CA26`
-- Authenticode: Valid, `CN=YousefMohiey` (not trusted on the friend's PC)
-- Updater signature: valid for the same file
+The rebuilt 0.7.6 removes the TAP-Windows6 payload from the installer. On the
+first Spaces connect the app downloads the package from the
+`tap-windows6-9.27.0` release and verifies:
 
-Verify before allowing it:
+- the zip SHA-256, pinned in `openrad.rs`;
+- `tap0901.sys`, `tap0901.cat` and `devcon.exe`, all valid and signed by
+  Microsoft.
 
-```powershell
-Get-FileHash .\QuotaVPN_0.7.6_x64-setup.exe -Algorithm SHA256
-Get-AuthenticodeSignature .\QuotaVPN_0.7.6_x64-setup.exe |
-  Format-List Status,@{n='Subject';e={$_.SignerCertificate.Subject}}
-```
+`MpCmdRun.exe -Scan -ScanType 3 -File QuotaVPN_0.7.6_x64-setup.exe` on the
+rebuilt setup reports **no threats**. The local self-signed certificate still
+means SmartScreen may warn, but the Trojan verdict pattern is gone.
 
-If the hash matches, open Windows Security, Protection history, select the
-`Trojan:Win32/Bearfoos.A!ml` entry and choose **Allow on device**. If it was
-quarantined, restore it first. Then run the installer, or press Check for updates
-again. Do not disable Defender globally; allow the one file.
-
-The false-positive submission for this build:
+Do not use the "Allow on device" workaround for the old build. Use the rebuilt
+setup. The old false-positive submission below is kept only as history:
 
 <https://www.microsoft.com/en-us/wdsi/filesubmission> then "I believe this file
 is incorrectly detected" (software developer).
 
-> QuotaVPN is a personal VPN client for Windows. The 0.7.6 installer is detected
-> as Trojan:Win32/Bearfoos.A!ml. The installer is signed with the project's local
-> code-signing certificate (CN=YousefMohiey), contains the app, the signed
-> QuotaSpace engine and the TAP-Windows6 adapter payload used by Spaces, and
-> fetches Npcap separately through its own signed installer. It registers no
-> scheduled task at install time and nothing runs hidden; the user starts the
-> tunnel and the space directly in the app. No third-party software is bundled.
+> QuotaVPN is a personal VPN client for Windows. The withdrawn 0.7.6 installer
+> was detected as Trojan:Win32/Bearfoos.A!ml. It carried the TAP-Windows6
+> adapter payload used by Spaces. The current 0.7.6 rebuild removes that
+> payload from the installer; the app downloads the Microsoft-attestation-signed
+> package on first Spaces use. It registers no scheduled task at install time
+> and nothing runs hidden. No third-party software is bundled.
 >
-> Version: 0.7.6, installer SHA256
+> Withdrawn build SHA256:
 > 8C29BAF552C45269B910B8546512B60643BD4909B8F0AEA9ABD73BAF7512CA26
->
-> Please re-evaluate: this is a false positive on a signed build of a legitimate
-> VPN client.
 
-The durable fix is a trusted code-signing certificate. Until then, every new
-installer can pick up the same heuristic and needs its own submission.
+The durable fix is still a trusted code-signing certificate. The rebuilt setup
+no longer trips the Bearfoos pattern, but SmartScreen trust needs a real
+certificate.
 

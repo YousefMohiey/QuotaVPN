@@ -92,10 +92,12 @@ Windows, run from git-bash. The toolchain this project was developed against:
   `android/tauri-app/src-tauri/{tauri.conf.json,Cargo.toml}`. A normal release bumps all four
   together. The desktop is 0.7.6; the phone is 0.7.5. The phone still compiles the legacy SSH
   control plane (`legacy-ssh`) until its own credential migration lands; do not bump the phone
-  to a version that has no tested APK behind it. The desktop code is 0.7.6 but its stable release has
-  been withdrawn: the installer is self-signed and carries the TAP kernel driver, and Defender's
-  Bearfoos heuristic flags it. The stable release stays 0.7.5 until the build is re-signed with a
-  trusted certificate and the TAP driver is moved out of the main installer. The phone stays on 0.7.5.
+  to a version that has no tested APK behind it. The desktop stable is 0.7.6, rebuilt without the
+  TAP driver in the installer: the first 0.7.6 setup carried the kernel driver and Defender's
+  Bearfoos heuristic deleted it, so the app now downloads the hash-pinned, Microsoft-attestation-
+  signed TAP package on the first Spaces connect. The certificate is still self-signed, so
+  SmartScreen may warn, but the driver-in-installer pattern that triggered the Trojan verdict is
+  gone. The phone stays on 0.7.5.
 - **Releases**: bump, build the installer and the APK, then publish the GitHub release with the
   updater feed. The feed asset must be named exactly `latest.json`; the app reads
   `releases/latest/download/latest.json`. Ship both platforms at the same version when both are
@@ -211,26 +213,23 @@ record carries `mode` (`l3` or `l2`) and the coordinator stores it, returns each
 accepts `POST /v1/spaces/{id}/mode`. Layer 3 is still the default, the phone is still 0.7.5, and
 `notes/SPACES-L2.md` holds the audit, the plan and the proofs.
 
-**The latest desktop stable release is v0.7.5. The 0.7.6 stable was withdrawn on 30 November
-2026; the phone stays on v0.7.5.** This tree
+**The latest desktop stable release is v0.7.6 (Windows, rebuilt). The phone stays on v0.7.5.** This tree
 carries the 0.7.0
 credential migration (`notes/HANDOFF-2026-11-22.md`): the desktop imports a server-issued `qv1:`
 secret into a DPAPI-sealed per-card store (`qc1:` is still accepted), talks to the card API over
 HTTPS, and no longer compiles the SSH control plane. The phone is 0.7.5 too; its
 `server.rs`/`ssh.rs` path is still behind `legacy-ssh`. The 0.7.6 setup
-`QuotaVPN_0.7.6_x64-setup.exe` is not published: Defender flags it, so the stable feed is back on
-0.7.5. The phone stable release carries the 0.7.5 APK
-`QuotaVPN-mobile-signed.apk` (the name the phone updater looks for). The standalone `QuotaVPN.exe`
-is not uploaded as a release asset.
+`QuotaVPN_0.7.6_x64-setup.exe` is the rebuilt package with no TAP driver inside. The phone stable
+release carries the 0.7.5 APK `QuotaVPN-mobile-signed.apk` (the name the phone updater looks for).
+The standalone `QuotaVPN.exe` is not uploaded as a release asset.
 
-**0.7.6 stable withdrawn (30 November 2026).** The experimental line was promoted to stable on
-Windows and then withdrawn the same day. Defender flags the installer as
-`Trojan:Win32/Bearfoos.A!ml`: the build is signed with the local self-signed certificate and the
-NSIS package carries the TAP-Windows6 kernel driver. The stable feed is back on 0.7.5 and the
-v0.7.6 release was deleted. The 0.7.6 setup is local only. To publish it safely the installer has
-to lose the TAP driver payload (install it on demand from a vendor-signed package when Spaces is
-used) and the app and installer have to be signed with a trusted certificate. See
-`notes/defender.md`. The phone stays on 0.7.5.
+**0.7.6 stable, rebuilt (30 November 2026).** The first 0.7.6 stable was withdrawn the same day:
+Defender flagged `Trojan:Win32/Bearfoos.A!ml` because the NSIS package carried the TAP-Windows6
+kernel driver. The rebuilt 0.7.6 removes the driver from the installer; on the first Spaces
+connect the app downloads the hash-pinned package from the `tap-windows6-9.27.0` release, verifies
+the zip hash and the Microsoft attestation signatures, then installs the adapter. The new setup
+was scanned clean by Defender. The certificate is still self-signed, so SmartScreen may warn; the
+Trojan deletion pattern is gone. The phone stays on 0.7.5.
 
 **Exp.12 appearance (28 November 2026).** The palette set is now Quota plus the most-used editor
 themes: Catppuccin, Tokyo Night, Nord, Dracula, Gruvbox, Rosé Pine and One Dark. Quota is the
