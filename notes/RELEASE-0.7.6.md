@@ -1,78 +1,67 @@
-# QuotaVPN 0.7.6 experimental
+# QuotaVPN 0.7.6
 
-Desktop-only test build. The phone remains on 0.7.5. The stable feed `latest.json`
-at the repository root is not changed and still points at 0.7.5. This is a
-GitHub pre-release with its own feed asset, not the normal update feed.
+Windows stable release. The phone remains on 0.7.5 until its own credential
+migration lands; this release does not publish a new APK.
+
+## Cards and credentials
+
+- The desktop imports a server-issued `qv1:` secret into a DPAPI-sealed,
+  per-card store. `qc1:` secrets are still accepted on import.
+- Card checks and traffic go through the HTTPS card API. The desktop no longer
+  compiles the SSH control plane.
+- Existing cards carry over; nothing needs to be re-entered.
 
 ## Spaces
 
-- A new Spaces place in the rail: create or join a private space, copy the
-  invite code, see the roster and addresses.
-- **Direct path** test: reports Direct or Relay with an RTT. It uses a Noise IK
-  session over UDP and an encrypted echo.
-- **Direct LAN**: starts a second Wintun adapter at `10.77.<space>.x/24` and
-  carries IPv4 packets over the direct Noise session. Stop removes the adapter.
-- The existing hub/relay path remains available. The direct LAN is independent
-  of the main QuotaVPN tunnel.
-- Start the direct LAN on both PCs at the same time. The lower member id is the
-  initiator.
+- QuotaSpace spaces with create, join, switch and leave. The bundled engine
+  starts the private network for the selected space and leaves it cleanly on
+  Disconnect or before a switch.
+- The space header and every peer row copy their address with the shared copy
+  control. The invite block copies with one click.
+- The owner dialog puts Leave space first and keeps Delete space as the
+  explicit destructive action. The patched server keeps the network after the
+  last member leaves and promotes the oldest remaining member when the owner
+  leaves, so the owner disconnecting does not drop everyone else.
 
-## Updating from 0.7.5
+## Interface
 
-The release carries a signed `latest.json` feed asset. On 0.7.5, choose
-**Settings -> Updates -> Experimental**, then **Check for updates**. The
-experimental channel lists pre-releases and will offer `0.7.6`. The stable
-channel remains 0.7.5 and is not offered this build.
+- Eight full palettes: Quota, Catppuccin, Tokyo Night, Nord, Dracula, Gruvbox,
+  Rosé Pine and One Dark. Quota remains the flat dark default.
+- Interface font picker with Inter as the default, Geist, Manrope, IBM Plex
+  Sans, Archivo, JetBrains Mono and the installed Windows faces.
+- Interface scale from 90% to 150%. The 125% and 150% layouts keep the dial,
+  connection types, address band and speed page readable.
+- Formal Arabic with RTL text direction only. No layout mirroring.
+- The Connection Type card fills its cell, the Gamerz/Streamerz switch changes
+  in one step, and whole-card targets stay.
 
-The installer can also be downloaded and run directly; the in-app update is the
-same signed installer.
+## Speed
 
-## Before testing
+- The 0.7.5 dial is back: 270 degree ring, nine stops, translucent needle and
+  the reading in the bottom opening. The arc uses the active theme accent.
+- GO is hidden at rest behind a large button and a slow halo. Pressing GO
+  brings the meter up; a finished run hides it again.
+- The measuring card is a compact borderless rail with a red Stop pill. The
+  pill's bottom line drains across the phase.
 
-The coordinator is not deployed on the public server. The build defaults to
-`https://quotavpn.duckdns.org:8445`, which is not live. Set `QC_SPACES_API` to a
-reachable coordinator before launching the app. A user environment variable
-survives the elevated launch better than a variable set only in one terminal:
+## Network
 
-```
-setx QC_SPACES_API "http://<coordinator-ip>:8445"
-```
+- The roster keeps its self row and router names, stays in IP order, and no
+  longer refreshes under the pointer. The two second status poll only runs
+  while a device is carried.
+- IP, MAC and device names use the same whole-value copy control as every
+  other copy point. The copied state is a neutral grey check, not a green box.
+- A device can be carried, rate limited and blocked one at a time through the
+  Npcap relay. All-device live rates are not part of this release: a switched
+  LAN only lets this PC see its own traffic and the device it carries.
 
-Close and reopen the app after `setx`. Both PCs must use the same coordinator.
+## Updating
 
-For two PCs on the same LAN, run the dev coordinator on one of them:
+The stable channel reads `releases/latest/download/latest.json`. Installed
+0.7.5 and later builds can check for updates from Settings. The installer is
+signed with the local YousefMohiey certificate and the updater key.
 
-```
-python embed/qc-spaces.py --dev --host 0.0.0.0 --port 8445 --db %TEMP%\spaces.db
-```
+## Phone
 
-Allow TCP 8445 through Windows Firewall on that PC and use its LAN address in
-`QC_SPACES_API`. No VPS is needed for this test. For two PCs on different
-networks, the coordinator must be reachable by both; a public host or tunnel is
-required. The direct data path is peer-to-peer; only signaling uses the
-coordinator.
-
-The dev coordinator is plain HTTP. Keep it on a trusted LAN or behind a TLS
-tunnel. Never expose the plain listener to the internet: the invite and bearer
-token travel over it.
-
-## Limits
-
-- Windows only. The phone has no Spaces screen yet.
-- One peer per direct LAN session.
-- The Wintun adapter path has not been exercised on a live machine yet. If
-  adapter creation fails, the error is shown in the Spaces screen.
-- Broadcast and multicast are not carried yet, so Minecraft must be joined by
-  the space address, not through the LAN list.
-- The direct path depends on NAT and ISP policy. Relay is the fallback.
-- The installer and the app are unsigned and will trigger SmartScreen.
-
-## Verify
-
-- Install over 0.7.5; the app version shows `0.7.6`.
-- Create a space on PC A, join from PC B.
-- Run **Test direct path** on both PCs at the same time.
-- Run **Start direct LAN** on both PCs at the same time.
-- Check `Get-NetAdapter` for the `QuotaSpace...` adapter and the `10.77.x.x`
-  address.
-- Ping the peer's space address.
+The phone stays at 0.7.5. Its credential migration is not in this release, and
+no untested APK is being published under 0.7.6.

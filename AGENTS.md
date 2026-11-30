@@ -90,13 +90,15 @@ Windows, run from git-bash. The toolchain this project was developed against:
   built exe for the dependency before it publishes.
 - **Version lives in four files**: `desktop/src-tauri/{tauri.conf.json,Cargo.toml}` and
   `android/tauri-app/src-tauri/{tauri.conf.json,Cargo.toml}`. A normal release bumps all four
-  together. The desktop is 0.7.6-exp.25; the phone is 0.7.5. The phone still compiles the legacy SSH
+  together. The desktop is 0.7.6; the phone is 0.7.5. The phone still compiles the legacy SSH
   control plane (`legacy-ssh`) until its own credential migration lands; do not bump the phone
-  to a version that has no tested APK behind it. Experimental desktop-only builds may move ahead
-  of the phone; stable releases still ship both at the same version.
+  to a version that has no tested APK behind it. 0.7.6 is a Windows-only stable release: the phone
+  stays on 0.7.5 and no 0.7.6 APK is published.
 - **Releases**: bump, build the installer and the APK, then publish the GitHub release with the
   updater feed. The feed asset must be named exactly `latest.json`; the app reads
-  `releases/latest/download/latest.json`. Ship both platforms at the same version. The feed also
+  `releases/latest/download/latest.json`. Ship both platforms at the same version when both are
+  being bumped; 0.7.6 is the Windows-only exception and carries no APK, so the phone stays 0.7.5.
+  The feed also
   carries a `build` stamp (short git hash, written by the publish scripts) so a re-release under
   the same version number still reaches installed apps; commit the bump before creating the
   release (the tag follows the remote default branch). Set `QC_BUILD` to the same short hash for
@@ -207,15 +209,21 @@ record carries `mode` (`l3` or `l2`) and the coordinator stores it, returns each
 accepts `POST /v1/spaces/{id}/mode`. Layer 3 is still the default, the phone is still 0.7.5, and
 `notes/SPACES-L2.md` holds the audit, the plan and the proofs.
 
-**The latest desktop release is v0.7.6-exp.25 (experimental, Windows); stable is v0.7.5, Windows
-and Android.** This tree carries the 0.7.0
+**The latest desktop release is v0.7.6 (stable, Windows). The phone stays on v0.7.5.** This tree
+carries the 0.7.0
 credential migration (`notes/HANDOFF-2026-11-22.md`): the desktop imports a server-issued `qv1:`
 secret into a DPAPI-sealed per-card store (`qc1:` is still accepted), talks to the card API over
 HTTPS, and no longer compiles the SSH control plane. The phone is 0.7.5 too; its
-`server.rs`/`ssh.rs` path is still behind `legacy-ssh`. The exp.25 release carries the Windows setup
-`QuotaVPN_0.7.6-exp.25_x64-setup.exe`; the stable 0.7.5 release carries the phone APK
+`server.rs`/`ssh.rs` path is still behind `legacy-ssh`. The 0.7.6 release carries the Windows setup
+`QuotaVPN_0.7.6_x64-setup.exe`; the phone stable release carries the 0.7.5 APK
 `QuotaVPN-mobile-signed.apk` (the name the phone updater looks for). The standalone `QuotaVPN.exe`
 is not uploaded as a release asset.
+
+**0.7.6 stable (30 November 2026).** The experimental line is promoted to stable on Windows. It
+carries the `qv1:` card migration and HTTPS card API, QuotaSpace spaces with graceful leave and
+owner promotion, the eight-palette interface with the font and 90-150 scale pickers, the 0.7.5
+Speed dial with GO hidden at rest, the neutral copy check, the steady Network roster and the whole
+line's spaces and scale fixes. The phone stays on 0.7.5; no 0.7.6 APK is published.
 
 **Exp.12 appearance (28 November 2026).** The palette set is now Quota plus the most-used editor
 themes: Catppuccin, Tokyo Night, Nord, Dracula, Gruvbox, Rosé Pine and One Dark. Quota is the
