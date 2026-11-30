@@ -43,7 +43,6 @@
     "createUpdaterArtifacts": true,
     "publisher": "YousefMohiey",
     "resources": [
-      "tap/**/*",
       "openrad/**/*"
     ],
     "windows": {

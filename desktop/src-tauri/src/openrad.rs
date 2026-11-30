@@ -7,6 +7,7 @@
 
 use quotacards::config::{AppConfig, LanSpace};
 use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::os::windows::process::CommandExt;
 use std::path::PathBuf;
@@ -15,6 +16,13 @@ use std::process::Command;
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 const SERVER: &str = "80.225.89.162";
 const PORT: &str = "17301";
+/// The TAP-Windows6 driver is no longer inside the NSIS package: a kernel
+/// driver in a self-signed installer is the shape Defender deletes. The app
+/// fetches this exact package on the first Spaces connect. The hash pins the
+/// bytes; the driver inside is Microsoft-attestation-signed.
+const TAP_URL: &str =
+    "https://github.com/YousefMohiey/QuotaVPN/releases/download/tap-windows6-9.27.0/tap-windows6-9.27.0.zip";
+const TAP_SHA256: &str = "160651E031D643B32FCC06EC9E2BF3690DB9E1D284993358C4568CB44B1155C3";
 
 fn install_dir() -> PathBuf {
     std::env::current_exe()
@@ -70,8 +78,127 @@ fn run_json(args: &[&str]) -> Result<Value, String> {
     Ok(value.get("data").cloned().unwrap_or(Value::Null))
 }
 
+fn ps(script: &str) -> Result<std::process::Output, String> {
+    Command::new("powershell")
+        .args([
+            "-NoProfile",
+            "-NonInteractive",
+            "-WindowStyle",
+            "Hidden",
+            "-Command",
+            script,
+        ])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .map_err(|e| format!("powershell: {e}"))
+}
+
+fn adapter_present() -> bool {
+    ps("if (Get-NetAdapter -Name 'QuotaSpace' -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }")
+        .map(|o| o.status.success())
+        .unwrap_or(false)
+}
+
+fn tap_payload_ready() -> bool {
+    let tap = install_dir().join("tap").join("amd64");
+    ["devcon.exe", "OemVista.inf", "tap0901.cat", "tap0901.sys"]
+        .iter()
+        .all(|f| tap.join(f).exists())
+}
+
+/// Fetch and unpack the TAP-Windows6 package. The zip is hash pinned; the
+/// driver and devcon inside are Microsoft-signed and checked again after
+/// extraction. A machine that already has a real QuotaSpace adapter never
+/// downloads anything.
+fn ensure_tap_payload() -> Result<(), String> {
+    if tap_payload_ready() {
+        return Ok(());
+    }
+    let zip = std::env::temp_dir().join("quotavpn-tap.zip");
+    let _ = std::fs::remove_file(&zip);
+    let z = zip.to_string_lossy().replace('\'', "''");
+    let download = format!(
+        "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; \
+         $ProgressPreference='SilentlyContinue'; \
+         Invoke-WebRequest -Uri '{TAP_URL}' -OutFile '{z}' -UseBasicParsing"
+    );
+    let out = ps(&download)?;
+    if !out.status.success() || !zip.exists() {
+        let _ = std::fs::remove_file(&zip);
+        return Err(
+            "the space adapter package could not be downloaded. Check the connection and try again."
+                .into(),
+        );
+    }
+
+    let bytes = std::fs::read(&zip).map_err(|e| format!("the space adapter package: {e}"))?;
+    let digest = Sha256::digest(&bytes);
+    let hash: String = digest.iter().map(|b| format!("{b:02X}")).collect();
+    if hash != TAP_SHA256 {
+        let _ = std::fs::remove_file(&zip);
+        return Err("the space adapter package did not match its pinned hash.".into());
+    }
+
+    let dest = install_dir();
+    let tap_dir = dest.join("tap");
+    if tap_dir.exists() {
+        let _ = std::fs::remove_dir_all(&tap_dir);
+    }
+    let d = dest.to_string_lossy().replace('\'', "''");
+    let extract = format!(
+        "$ErrorActionPreference='Stop'; \
+         Expand-Archive -LiteralPath '{z}' -DestinationPath '{d}' -Force"
+    );
+    let out = ps(&extract)?;
+    if !out.status.success() || !tap_payload_ready() {
+        let _ = std::fs::remove_file(&zip);
+        return Err("the space adapter package could not be unpacked.".into());
+    }
+
+    let tap = tap_dir.join("amd64");
+    let t = tap.to_string_lossy().replace('\'', "''");
+    let verify = format!(
+        "$ErrorActionPreference='Stop'; \
+         foreach ($f in 'tap0901.cat','tap0901.sys','devcon.exe') {{ \
+           $s = Get-AuthenticodeSignature (Join-Path '{t}' $f); \
+           if ($s.Status -ne 'Valid') {{ exit 2 }} \
+         }}"
+    );
+    let out = ps(&verify)?;
+    let _ = std::fs::remove_file(&zip);
+    if !out.status.success() {
+        let _ = std::fs::remove_dir_all(&tap_dir);
+        return Err("the space adapter package failed its signature check.".into());
+    }
+    crate::vpn::app_log("spaces: TAP-Windows6 package downloaded and verified");
+    Ok(())
+}
+
+/// Remove the layer-2 adapter this install created, if its package was ever
+/// downloaded. Called by the uninstaller before the files go.
+pub fn remove_tap() {
+    let script = install_dir().join("tap").join("remove.ps1");
+    if !script.exists() {
+        return;
+    }
+    let _ = Command::new("powershell")
+        .args([
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            &script.to_string_lossy(),
+        ])
+        .creation_flags(CREATE_NO_WINDOW)
+        .status();
+}
+
 /// The bundled engine looks for an adapter named exactly `QuotaSpace`.
 fn ensure_adapter() -> Result<(), String> {
+    if adapter_present() {
+        return Ok(());
+    }
+    ensure_tap_payload()?;
     let tap = install_dir().join("tap").join("amd64");
     let devcon = tap.join("devcon.exe");
     let inf = tap.join("OemVista.inf");
@@ -88,22 +215,11 @@ fn ensure_adapter() -> Result<(), String> {
         devcon.to_string_lossy().replace('\'', "''"),
         inf.to_string_lossy().replace('\'', "''")
     );
-    let output = Command::new("powershell")
-        .args([
-            "-NoProfile",
-            "-NonInteractive",
-            "-WindowStyle",
-            "Hidden",
-            "-Command",
-            &script,
-        ])
-        .creation_flags(CREATE_NO_WINDOW)
-        .output()
-        .map_err(|e| format!("the LAN adapter could not be prepared: {e}"))?;
+    let output = ps(&script)?;
     if !output.status.success() {
         return Err("the LAN adapter could not be prepared; reinstall QuotaVPN".into());
     }
-    if !install_dir().join("tap").join("amd64").exists() {
+    if !tap_payload_ready() {
         return Err("the LAN driver payload is missing; reinstall QuotaVPN".into());
     }
     Ok(())

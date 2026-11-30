@@ -4636,6 +4636,14 @@ pub fn run() {
         vpn::remove_task();
         return;
     }
+    // The TAP package is downloaded on first Spaces use, so the uninstaller
+    // cannot carry its removal script. Ask the app to remove the adapter while
+    // the exe is still in place; a machine that never used Spaces has no script
+    // and nothing to remove.
+    if std::env::args().any(|a| a == "--remove-tap") {
+        openrad::remove_tap();
+        return;
+    }
     // The helper task's own body: start the engine hidden and stay alive until
     // it is stopped. Runs as a GUI binary, so Windows draws no console window.
     // One shot, run elevated by the app: put the outbound block on or take it
