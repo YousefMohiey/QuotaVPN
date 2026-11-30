@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.6-exp.25",
-    "notes":  "Copy feedback is neutral grey now: the value keeps its normal colour and the glyph becomes a grey check, with no tinted box. Network uses the same whole-value control for IP, MAC and name; the icon-only copies are gone. The preset switch changes in one step. The Network roster merges the self row and router names, stays in IP order, polls only while a device is carried, and pauses the 20 second refresh during a session. All-device live rates are not possible from this PC on a switched LAN; the router or a mirrored port has to provide them. The selected device rates stay live. Windows experimental build; the phone stays at 0.7.5.",
-    "pub_date":  "2026-11-29T07:06:26Z",
+    "version":  "0.7.6",
+    "notes":  "QuotaVPN 0.7.6 stable on Windows. The desktop now uses the qv1 card store and HTTPS card API with no SSH control plane. It carries QuotaSpace spaces with graceful leave and owner promotion, the eight-palette interface with font and 90-150 scale pickers, the 0.7.5 Speed dial with GO hidden at rest, the neutral copy check and the steady Network roster. The phone stays on 0.7.5; no 0.7.6 APK is published.",
+    "pub_date":  "2026-11-30T06:28:39Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUVYVVUzcElXdmtaQ0xWcTJWMllmVmtIbTN1OEtxd2V5MGMyM1lVdWkzcGZSaW9ZWGdqTnJGUmVsUXF2VEdEdThNTmthelJGVUhEZ2FvS1N2OEZXdHdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTM1OTYwCWZpbGU6UXVvdGFWUE5fMC43LjYtZXhwLjI1X3g2NC1zZXR1cC5leGUKWXRxWSt0dmRMbEY3Qk41VW5BSE9iU0NiSklwMEtmeWxmUHpwcEJVRXNSL004UGowRzR1blpPVU9lckpKTHZDdWJJMmNPM3VHVEI4cTIwZVdId0dDRGc9PQo=",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6-exp.25/QuotaVPN_0.7.6-exp.25_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUtEU3dZd1ZZd3lRS1BiR1hIY3ZJbk5CMmxaanNNdjlIN1p3d2s1RU94dG5lS3lVd3NyM0szaDRSZFNtKzRSS0E0dFZTWE5wS3ZpQXAyQzArTktLTGdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDIwMDk1CWZpbGU6UXVvdGFWUE5fMC43LjZfeDY0LXNldHVwLmV4ZQpXU3hzTXFGOTQxVEI5V0d2a3BweUdsNFBxQlV2dk5FMEVNenMwY1Y2UUlFdzVOdUxmR3pobjJ5aWxocnNQSXBqNTBocmMxa2xCYnEwODFZKzN6MHVEQT09Cg==",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.6/QuotaVPN_0.7.6_x64-setup.exe"
                                          }
                   },
-    "build":  "7ced7ea"
+    "build":  "b292596"
 }
