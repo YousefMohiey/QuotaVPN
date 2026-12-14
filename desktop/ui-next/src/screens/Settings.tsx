@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { Check, ChevronDown, Download, ArrowsOutSimple, Languages, Loader2, MonitorPlay, Palette, PaintBrush, RefreshCw, ShieldOff, TextAa } from "@/components/icons"
+import { Check, ChevronDown, Download, ArrowsOutSimple, Languages, Loader2, MonitorPlay, Palette, PaintBrush, RefreshCw, ShieldCheck, ShieldOff, TextAa } from "@/components/icons"
+import { CardDialog } from "@/components/CardDialog"
+import type { CredentialState } from "@/lib/ipc"
 import { Toggle } from "@/components/Toggle"
 import { Segmented } from "@/components/Segmented"
 import { Tip } from "@/components/Tip"
@@ -165,8 +167,24 @@ export function Settings() {
     sub: entry.bundled ? t("fontBundled") : t("fontSystem"),
     style: { fontFamily: entry.stack },
   }))
-  const { update, updateState, updateError, checkUpdates, applyUpdate, updatePct, version, updateChannel, setUpdateChannel } =
+  const { update, updateState, updateError, checkUpdates, applyUpdate, updatePct, version, updateChannel, setUpdateChannel, card } =
     useApp()
+  const cardId = card?.uuid ?? ""
+  const [cred, setCred] = useState<CredentialState>("none")
+  const [cardOpen, setCardOpen] = useState(false)
+  const refreshCred = useCallback(() => {
+    if (!cardId) {
+      setCred("none")
+      return
+    }
+    void api
+      .credentialState(cardId)
+      .then(setCred)
+      .catch(() => setCred("unreadable"))
+  }, [cardId])
+  useEffect(() => {
+    refreshCred()
+  }, [refreshCred])
   const [startup, setStartup] = useState(() => {
     try {
       return localStorage.getItem(AUTOSTART_CACHE) === "1"
@@ -380,6 +398,38 @@ export function Settings() {
           body={t("startupBody")}
           note={startupMsg ? <span className="text-[var(--red)]">{startupMsg}</span> : null}
           control={<Toggle on={startup} busy={false} onFlip={() => void flipStartup(!startup)} label={t("startupTitle")} />}
+        />
+      </Section>
+
+      <Section label={t("setCardGroup")} gap>
+        <Row
+          icon={ShieldCheck}
+          title={card ? card.name : t("cardNoneTitle")}
+          body={
+            !card
+              ? t("cardNoneBody")
+              : cred === "present"
+                ? t("cardManagedBody")
+                : cred === "unreadable"
+                  ? t("cardUnreadableBody")
+                  : t("cardMissingBody")
+          }
+          control={
+            <button
+              type="button"
+              onClick={() => setCardOpen(true)}
+              className="press flex h-10 items-center whitespace-nowrap rounded-lg border border-line bg-white/[0.03] px-4 text-sm text-txt transition-colors hover:border-[var(--brand-line)]"
+            >
+              {!card ? t("cardAdd") : cred === "present" ? t("cardReplace") : t("cardRepair")}
+            </button>
+          }
+        />
+        <CardDialog
+          open={cardOpen}
+          onOpenChange={setCardOpen}
+          mode={card ? "repair" : "add"}
+          cardId={card?.uuid}
+          onSaved={refreshCred}
         />
       </Section>
 

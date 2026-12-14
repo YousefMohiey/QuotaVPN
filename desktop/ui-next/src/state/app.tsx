@@ -48,6 +48,9 @@ type Value = {
   updatePct: number | null
   ensurePresetCard: (p: PresetKind) => Promise<CmdResult>
   applyDomain: (sni: string) => Promise<CmdResult>
+  /** Add a card from the qv1 line or repair the stored secret of one card. */
+  importCard: (text: string) => Promise<CmdResult>
+  repairCard: (uuid: string, text: string) => Promise<CmdResult>
   pickCard: (uuid: string) => void
   preset: PresetKind
   setPreset: (p: PresetKind) => void
@@ -463,17 +466,23 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           }
           return true
         }
-        // A cold start can report failure a moment before the engine is
-        // actually routing: check once more and adopt it when it came up.
-        await new Promise((res) => window.setTimeout(res, 2500))
-        const st = await api.status().catch(() => null)
-        if (st?.running) {
-          if (voiceEpoch.current === ep) {
-            localStorage.setItem("qc-voice-active", "1")
-            localStorage.setItem("qc-voice-merged", merged ? "1" : "0")
-            setVoiceRunning(true)
+        // A cold start can report failure before the engine is actually
+        // routing. The backend waits up to ten seconds for the tun routes and
+        // retries a failed adapter; give it another fifteen here before
+        // calling the press dead. Adopt it the moment it carries.
+        for (let i = 0; i < 15; i++) {
+          await new Promise((res) => window.setTimeout(res, 1000))
+          if (voiceEpoch.current !== ep) return false
+          const st = await api.status().catch(() => null)
+          if (st?.running) {
+            if (voiceEpoch.current === ep) {
+              localStorage.setItem("qc-voice-active", "1")
+              localStorage.setItem("qc-voice-merged", merged ? "1" : "0")
+              setVoiceRunning(true)
+              setVoiceMsg("")
+            }
+            return true
           }
-          return true
         }
         if (voiceEpoch.current === ep) {
           setVoiceRunning(false)
@@ -695,6 +704,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       // below is the one message allowed to appear under it.
       setStatus("")
       setVpnOn(true)
+      // A Home connect that carries the voice rules must also light the
+      // Voice plate. The helper's state is separate from the dial, and the
+      // session started with qc-voice-active=1 used to run while the page
+      // still said Voice Chat Off.
+      if (voiceOn) setVoiceRunning(true)
       setSessionStart(Date.now())
       setRx(0)
       setTx(0)
@@ -959,6 +973,39 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  // The provider sends one qv1 line (and optionally the vless link). It is
+  // the only way a freshly installed app gets a card, and the same path
+  // replaces the management secret on a card that is already here.
+  const importCard = useCallback(
+    async (text: string): Promise<CmdResult> => {
+      try {
+        const r = await api.importCredential(text)
+        if (r.ok) {
+          await refresh()
+          if (r.uuid) pickCard(r.uuid)
+          setStatus("")
+        }
+        return { ok: r.ok, msg: r.msg }
+      } catch (e) {
+        return { ok: false, msg: e instanceof Error ? e.message : String(e) }
+      }
+    },
+    [pickCard, refresh],
+  )
+
+  const repairCard = useCallback(
+    async (uuid: string, text: string): Promise<CmdResult> => {
+      try {
+        const r = await api.repairCredential(uuid, text)
+        if (r.ok) await refresh()
+        return r
+      } catch (e) {
+        return { ok: false, msg: e instanceof Error ? e.message : String(e) }
+      }
+    },
+    [refresh],
+  )
+
   // The refresh button: pull state again, then re-sync the engine's own
   // view so a session that started or died outside the app lands in one tap.
   const hardRefresh = useCallback(async () => {
@@ -1085,6 +1132,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     updatePct,
     ensurePresetCard,
     applyDomain,
+    importCard,
+    repairCard,
     pickCard,
     preset,
     setPreset,

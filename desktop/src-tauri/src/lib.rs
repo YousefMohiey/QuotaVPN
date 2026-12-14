@@ -428,6 +428,53 @@ async fn import_credential(
     })
 }
 
+/// The management credential is local and DPAPI-bound. The UI needs the
+/// distinction between "never imported", "cannot be opened for this Windows
+/// user" and "present": reporting all three as missing sent people to import
+/// a credential that was already on the PC.
+#[tauri::command]
+fn credential_state(uuid: String) -> String {
+    match credentials::state(&uuid) {
+        credentials::State::Present => "present".into(),
+        credentials::State::Missing => "missing".into(),
+        credentials::State::Unreadable => "unreadable".into(),
+    }
+}
+
+/// Store the qv1 secret for a card already in the profile, without adding a
+/// second card or changing its domain. This is the recovery path behind the
+/// Voice failure message and Settings > Card.
+#[tauri::command]
+async fn repair_credential(
+    state: tauri::State<'_, State>,
+    uuid: String,
+    text: String,
+) -> Result<CmdResult, String> {
+    let parsed = quotacards::qvreg::parse_paste(&text)?;
+    let want = quotacards::qvreg::canonical_uuid(&uuid).ok_or("that card id is malformed")?;
+    if parsed.credential.uuid != want {
+        return Ok(CmdResult {
+            ok: false,
+            msg: "That credential belongs to a different card.".into(),
+        });
+    }
+    credentials::store(&want, &parsed.credential.secret)?;
+    {
+        let mut cfg = state.0.lock().unwrap();
+        if let Some(card) = cfg.cards.iter_mut().find(|card| card.uuid == want) {
+            // The next connect must ask the server whether this card is in
+            // Xray. A stale local "registered" flag is what hides a card the
+            // server no longer knows.
+            card.registered = false;
+            cfg.save();
+        }
+    }
+    Ok(CmdResult {
+        ok: true,
+        msg: "Credential saved. Press Connect again.".into(),
+    })
+}
+
 /// Remove the card from this PC only. The server entry stays until the owner
 /// revokes it with qv-provision, which is the deliberate two-step the card
 /// model needs.
@@ -637,6 +684,23 @@ fn pid_alive(pid: u32) -> bool {
             t.contains("sing-box") && t.contains(&pid.to_string())
         })
         .unwrap_or(false)
+}
+
+/// What the user can do when the tunnel failed and this Windows user has no
+/// usable management credential. The tunnel stays the subject of the sentence:
+/// the missing credential is why the app cannot repair the card, not why the
+/// tunnel failed. `Unreadable` is not "missing": the store is there, but this
+/// account cannot open it.
+fn credential_note(state: credentials::State) -> &'static str {
+    match state {
+        credentials::State::Missing => {
+            " This PC has no management credential for the card, so it could not check or re-register it. Press Connect again; if it keeps failing, import the card's qv1 line or contact your provider."
+        }
+        credentials::State::Unreadable => {
+            " The saved card credential could not be opened for this Windows user. Open the app as the user who imported the card, or import the qv1 line again."
+        }
+        credentials::State::Present => "",
+    }
 }
 
 /// Clear Windows' DNS resolver cache. Standard VPN hygiene, and the fix for
@@ -1136,7 +1200,10 @@ async fn tunnel_start(
     let mut up = false;
     let routes_started = std::time::Instant::now();
     for attempt in 0..2 {
-        for _ in 0..40 {
+        // A cold adapter on a slow machine can take longer than the old six
+        // seconds. Ten seconds is still bounded: a healthy engine shows its
+        // routes in milliseconds, and the press must not hang forever.
+        for _ in 0..125 {
             if *engine.0.lock().unwrap() != Some(pid) {
                 // A stop during settle clears the pid: drop our engine, report stopped.
                 vpn::request_graceful_stop(pid);
@@ -1160,13 +1227,35 @@ async fn tunnel_start(
             }
             tokio::time::sleep(std::time::Duration::from_millis(80)).await;
         }
-        if up || (pid != 0 && vpn::engine_alive(pid)) || attempt == 1 {
+        if up || attempt == 1 {
             break;
         }
-        // It died before its routes landed: the usual cause is the adapter
-        // the previous run left. Clean that up and give it one more go, so a
-        // wedged handover never costs the user a reboot.
-        vpn::app_log("engine died on start: clearing the adapter and retrying once");
+        let alive = pid != 0 && vpn::engine_alive(pid);
+        let err_text = std::fs::read_to_string(vpn::engine_dir().join("engine.err")).unwrap_or_default();
+        let tail = format!(
+            "{}\n{}",
+            vpn::engine_log_tail().to_lowercase(),
+            err_text.lines().rev().take(4).collect::<Vec<_>>().join("\n").to_lowercase()
+        );
+        // An engine can stay alive while its tun creation failed. That is the
+        // stale-adapter failure the reset was written for, so retry it even
+        // though the process is still there. A merely slow engine is left
+        // alone: the status poll adopts it once its routes land.
+        let adapter_failed = alive
+            && (tail.contains("create adapter")
+                || tail.contains("cannot create a file")
+                || (tail.contains("tun") && tail.contains("error")));
+        if alive && !adapter_failed {
+            break;
+        }
+        vpn::app_log(if alive {
+            "engine is alive but its tun failed: clearing the adapter and retrying once"
+        } else {
+            "engine died on start: clearing the adapter and retrying once"
+        });
+        // It died before its routes landed, or its tun never stood: the usual
+        // cause is the adapter the previous run left. Clean that up and give
+        // it one more go, so a wedged handover never costs the user a reboot.
         vpn::stop_engine();
         vpn::reset_tun_adapter();
         pid = vpn::start_engine().map_err(|e| e)?;
@@ -1200,12 +1289,24 @@ async fn tunnel_start(
         // The data plane is VLESS on TCP 443. The old call passed the SSH
         // port here, so "reachable" described a control port the tunnel never
         // used. This is the port the engine actually dials.
-        let stage = vpn::stage_of(&host, 443, &vpn::engine_log_tail());
+        let stage = vpn::stage_of(
+            &host,
+            443,
+            &format!(
+                "{}\n{}",
+                vpn::engine_log_tail(),
+                vpn::engine_error_tail()
+            ),
+        );
         if stage == vpn::Stage::Reachable {
-            if !credentials::has(&card.uuid) {
+            let cred = credentials::state(&card.uuid);
+            if cred != credentials::State::Present {
                 return Ok(CmdResult {
                     ok: false,
-                    msg: "The tunnel came up but carried nothing. This card is not provisioned for management on this PC; contact your provider.".into(),
+                    msg: format!(
+                        "The tunnel came up but carried nothing.{}",
+                        credential_note(cred)
+                    ),
                 });
             }
             let repaired = cardapi::call("register", &card.uuid).await;
@@ -1256,12 +1357,21 @@ async fn tunnel_start(
         // The data plane is VLESS on TCP 443. The old call passed the SSH
         // port here, so "reachable" described a control port the tunnel never
         // used. This is the port the engine actually dials.
-        let stage = vpn::stage_of(&host, 443, &vpn::engine_log_tail());
+        let stage = vpn::stage_of(
+            &host,
+            443,
+            &format!(
+                "{}\n{}",
+                vpn::engine_log_tail(),
+                vpn::engine_error_tail()
+            ),
+        );
         if stage == vpn::Stage::Reachable {
-            if !credentials::has(&card.uuid) {
+            let cred = credentials::state(&card.uuid);
+            if cred != credentials::State::Present {
                 return Ok(CmdResult {
                     ok: false,
-                    msg: "The tunnel did not come up. This card is not provisioned for management on this PC; contact your provider.".into(),
+                    msg: format!("The tunnel did not come up.{}", credential_note(cred)),
                 });
             }
             let repaired = cardapi::call("register", &card.uuid).await;
@@ -3934,6 +4044,8 @@ fn handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Send + Sync +
         get_state,
         platform,
         import_credential,
+        credential_state,
+        repair_credential,
         card_status,
         forget_card,
         copy_card,
@@ -4041,6 +4153,8 @@ fn handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Send + Sync +
         get_state,
         platform,
         import_credential,
+        credential_state,
+        repair_credential,
         card_status,
         forget_card,
         copy_card,

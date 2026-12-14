@@ -130,6 +130,10 @@ export type CardStatus = {
 /** An import stores the credential locally and returns the card it belongs to. */
 export type CardImportResult = CmdResult & { uuid: string }
 
+/// Local management credential state for a card. `unreadable` means the
+/// sealed store is present but this Windows user cannot open it.
+export type CredentialState = "present" | "missing" | "unreadable" | "none"
+
 export type TunnelState = { running: boolean; error: string }
 export type TrafficState = { rx: number; tx: number }
 export type UpdateInfo = { current: string; latest: string; available: boolean; url: string; notes: string }
@@ -409,6 +413,9 @@ export const api = {
   lanDevices: (): Promise<LanDevice[]> => call<LanDevice[]>("lan_devices"),
   importCredential: (text: string, kind?: string) =>
     call<CardImportResult>("import_credential", { text, kind: kind ?? null }),
+  credentialState: (uuid: string) => call<CredentialState>("credential_state", { uuid }),
+  repairCredential: (uuid: string, text: string) =>
+    call<CmdResult>("repair_credential", { uuid, text }),
   cardStatus: (uuid?: string) => call<CardStatus>("card_status", { uuid: uuid ?? null }),
   forgetCard: (uuid: string) => call<CmdResult>("forget_card", { uuid }),
   setCardSni: (uuid: string, sni: string) => call<CmdResult>("set_card_sni", { uuid, sni }),

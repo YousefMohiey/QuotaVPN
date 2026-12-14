@@ -1,60 +1,39 @@
-# QuotaVPN 0.7.7 experimental
+# QuotaVPN 0.7.7
 
-Desktop-only test build. The phone remains on 0.7.5. The stable feed at the
-repository root still points at 0.7.5; this pre-release carries its own
-`latest.json`.
+Windows-only update. The phone stays on 0.7.5; no APK is published with this
+release.
 
-## Fixed in this build
+## Card setup and repair
 
-- The device name now defaults to the Windows computer name, so **Create** works
-  the first time instead of failing on an empty device field that only showed a
-  placeholder.
-- Validation now names the field that is missing, and the message clears as soon
-  as you type.
-- An unreachable coordinator is named in the error, with the URL it tried, so a
-  wrong `QC_SPACES_API` is obvious.
-- The device placeholder no longer shows a personal machine name.
+- A freshly installed PC now has an **Add card** button on Home. It opens the
+  same dialog as Settings > Card and accepts the `qv1:` line (with or without
+  the `vless://` link). The secret is sealed to the Windows user; the card
+  appears and Connect works without editing files by hand.
+- Settings > Card shows the active card and whether this Windows user has its
+  management credential: present, missing, or unreadable. **Repair** / **Replace
+  credential** stores a fresh `qv1:` line for that card and marks it for a
+  server check on the next connect.
+- A missing credential is no longer reported as if the card itself were bad.
+  The tunnel failure stays first; the message says whether the credential is
+  missing or cannot be opened for this Windows user.
 
-## Spaces
+## Tunnel reliability
 
-- Create or join a private space, copy the invite code, see the roster and
-  addresses.
-- **Direct path** test: Direct or Relay with an RTT, over a Noise IK session and
-  an encrypted UDP echo.
-- **Direct LAN**: a second Wintun adapter at `10.77.<space>.x/24` carries IPv4
-  packets over the direct Noise session. Stop removes the adapter.
-- The hub/relay path remains the fallback and is independent of the main
-  QuotaVPN tunnel.
+- The connect path waits up to ten seconds for the TUN routes instead of six,
+  and retries once when the engine is alive with a failed adapter.
+- The Voice helper polls for fifteen seconds after a slow start and adopts the
+  session when the routes land instead of leaving a stale error under an off
+  plate.
+- The VLESS outbound now dials the server's resolved IPv4 address, the same as
+  Hysteria2 and WireGuard. The engine no longer depends on its own direct DNS
+  lookup for the data plane.
+- A failed engine DNS lookup is reported as its own stage instead of reading
+  as a reachable server or a TLS fault.
 
-## Coordinator
+## Verification
 
-The public coordinator is not deployed. Point the app at a reachable one before
-launching it:
-
-```
-setx QC_SPACES_API "http://<coordinator-ip>:8445"
-```
-
-Close and reopen the app after `setx`; sign out and back in if the app does not
-pick it up. For two PCs on one LAN, run the dev coordinator on one of them:
-
-```
-python embed/qc-spaces.py --dev --host 0.0.0.0 --port 8445 --db %TEMP%\spaces.db
-```
-
-Allow TCP 8445 through Windows Firewall on that PC and use its LAN address as
-`<coordinator-ip>` on both. The dev coordinator is plain HTTP: keep it on a
-trusted LAN or behind a TLS tunnel.
-
-## Updating
-
-On 0.7.6, **Settings -> Updates -> Experimental -> Check for updates** offers
-0.7.7. The installer is unsigned and will trigger SmartScreen.
-
-## Limits
-
-- Windows only. One peer per direct LAN session.
-- Broadcast and multicast are not carried yet; join Minecraft by the space
-  address.
-- The Wintun adapter path is still unexercised on a live machine.
-- The direct path depends on NAT and ISP policy.
+- `cargo test`: all tests pass, including the engine-DNS stage test.
+- `npm run build` in `desktop/ui-next`: clean.
+- Installer scanned with Defender `MpCmdRun.exe -Scan -ScanType 3`: no threats.
+- Feed and release: `v0.7.7`, build stamp in `QuotaVPN.exe`, signature in
+  `latest.json`.

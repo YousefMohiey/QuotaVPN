@@ -7,6 +7,7 @@ import { WeQuotaCard } from "@/components/WeQuotaCard"
 import { PickerDialog, type PickerItem } from "@/components/PickerDialog"
 import { Segmented } from "@/components/Segmented"
 import { CopyValue } from "@/components/CopyValue"
+import { CardDialog } from "@/components/CardDialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { flagFor } from "@/lib/flags"
@@ -44,6 +45,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
   const calm = useReducedMotion()
   const {
     card,
+    cards,
     preset,
     ensurePresetCard,
     applyDomain,
@@ -61,6 +63,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
     setStatus,
   } = useApp()
   const [settingUp, setSettingUp] = useState(false)
+  const [cardOpen, setCardOpen] = useState(false)
 
   const state: DialState = phase === "on" ? "on" : phase === "connecting" ? "connecting" : "idle"
   const working = phase === "connecting"
@@ -185,6 +188,15 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
               </span>
             ) : status ? (
               <span className="mt-0.5 line-clamp-2 max-w-[280px] text-xs leading-snug text-txt2" role="status">{status}</span>
+            ) : null}
+            {cards.length === 0 ? (
+              <button
+                type="button"
+                onClick={() => setCardOpen(true)}
+                className="press mt-1 flex h-8 items-center rounded-lg bg-[var(--brand)] px-3 text-xs font-medium text-[var(--on-brand)] transition-[filter] hover:brightness-110"
+              >
+                {t("cardAdd")}
+              </button>
             ) : null}
           </div>
 
@@ -375,6 +387,7 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
           })
         }}
       />
+      <CardDialog open={cardOpen} onOpenChange={setCardOpen} mode="add" />
     </div>
   )
 }

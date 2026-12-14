@@ -90,18 +90,18 @@ Windows, run from git-bash. The toolchain this project was developed against:
   built exe for the dependency before it publishes.
 - **Version lives in four files**: `desktop/src-tauri/{tauri.conf.json,Cargo.toml}` and
   `android/tauri-app/src-tauri/{tauri.conf.json,Cargo.toml}`. A normal release bumps all four
-  together. The desktop is 0.7.6; the phone is 0.7.5. The phone still compiles the legacy SSH
+  together. The desktop is 0.7.7; the phone is 0.7.5. The phone still compiles the legacy SSH
   control plane (`legacy-ssh`) until its own credential migration lands; do not bump the phone
-  to a version that has no tested APK behind it. The desktop stable is 0.7.6, rebuilt without the
-  TAP driver in the installer: the first 0.7.6 setup carried the kernel driver and Defender's
-  Bearfoos heuristic deleted it, so the app now downloads the hash-pinned, Microsoft-attestation-
-  signed TAP package on the first Spaces connect. The certificate is still self-signed, so
-  SmartScreen may warn, but the driver-in-installer pattern that triggered the Trojan verdict is
-  gone. The phone stays on 0.7.5.
+  to a version that has no tested APK behind it. The desktop stable is 0.7.7, built on the 0.7.6
+  packaging without the TAP driver in the installer: the first 0.7.6 setup carried the kernel
+  driver and Defender's Bearfoos heuristic deleted it, so the app now downloads the hash-pinned,
+  Microsoft-attestation-signed TAP package on the first Spaces connect. The certificate is still
+  self-signed, so SmartScreen may warn, but the driver-in-installer pattern that triggered the
+  Trojan verdict is gone. The phone stays on 0.7.5.
 - **Releases**: bump, build the installer and the APK, then publish the GitHub release with the
   updater feed. The feed asset must be named exactly `latest.json`; the app reads
   `releases/latest/download/latest.json`. Ship both platforms at the same version when both are
-  being bumped; 0.7.6 is the Windows-only exception and carries no APK, so the phone stays 0.7.5.
+  being bumped; 0.7.6 and 0.7.7 are Windows-only and carry no APK, so the phone stays 0.7.5.
   The feed also
   carries a `build` stamp (short git hash, written by the publish scripts) so a re-release under
   the same version number still reaches installed apps; commit the bump before creating the
@@ -213,15 +213,24 @@ record carries `mode` (`l3` or `l2`) and the coordinator stores it, returns each
 accepts `POST /v1/spaces/{id}/mode`. Layer 3 is still the default, the phone is still 0.7.5, and
 `notes/SPACES-L2.md` holds the audit, the plan and the proofs.
 
-**The latest desktop stable release is v0.7.6 (Windows, rebuilt). The phone stays on v0.7.5.** This tree
+**The latest desktop stable release is v0.7.7 (Windows). The phone stays on v0.7.5.** This tree
 carries the 0.7.0
 credential migration (`notes/HANDOFF-2026-11-22.md`): the desktop imports a server-issued `qv1:`
 secret into a DPAPI-sealed per-card store (`qc1:` is still accepted), talks to the card API over
 HTTPS, and no longer compiles the SSH control plane. The phone is 0.7.5 too; its
-`server.rs`/`ssh.rs` path is still behind `legacy-ssh`. The 0.7.6 setup
-`QuotaVPN_0.7.6_x64-setup.exe` is the rebuilt package with no TAP driver inside. The phone stable
+`server.rs`/`ssh.rs` path is still behind `legacy-ssh`. The 0.7.7 setup
+`QuotaVPN_0.7.7_x64-setup.exe` adds the in-app Add card / Repair card dialog, a longer route wait,
+the VLESS resolved-IP dial and the credential state distinction. The phone stable
 release carries the 0.7.5 APK `QuotaVPN-mobile-signed.apk` (the name the phone updater looks for).
 The standalone `QuotaVPN.exe` is not uploaded as a release asset.
+
+**0.7.7 card setup and tunnel fix (15 December 2026).** A fresh install now has an Add card
+button on Home that accepts the `qv1:` line; Settings > Card shows whether the current Windows
+user has the management credential and offers Repair / Replace. The connect path waits ten
+seconds for TUN routes and retries an alive engine whose adapter failed; Voice polls fifteen
+seconds after a slow start. VLESS dials the resolved server IPv4 address instead of the hostname,
+the same as Hysteria2 and WireGuard. The old "not provisioned for management" sentence no longer
+covers a missing or unreadable credential. See `notes/RELEASE-0.7.7.md`.
 
 **0.7.6 stable, rebuilt (30 November 2026).** The first 0.7.6 stable was withdrawn the same day:
 Defender flagged `Trojan:Win32/Bearfoos.A!ml` because the NSIS package carried the TAP-Windows6

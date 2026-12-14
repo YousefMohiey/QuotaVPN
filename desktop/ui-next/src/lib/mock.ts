@@ -466,7 +466,7 @@ export async function mockCall<T>(cmd: string, args?: Record<string, unknown>): 
       } as CardStatus as T
     case "import_credential": {
       const text = String(args?.text || "")
-      const match = text.match(/qc1:([0-9a-fA-F-]{36}):/)
+      const match = text.match(/(?:qv1|qc1):([0-9a-fA-F-]{36}):/)
       const uuid = match ? match[1].toLowerCase() : crypto.randomUUID()
       const kind = String(args?.kind || "Gamerz")
       if (!cards.some((c) => c.uuid === uuid)) {
@@ -474,6 +474,12 @@ export async function mockCall<T>(cmd: string, args?: Record<string, unknown>): 
       }
       return { ok: true, msg: "Credential imported.", uuid } as T
     }
+    case "credential_state": {
+      const uuid = String(args?.uuid || "")
+      return (uuid && cards.some((c) => c.uuid === uuid) ? "present" : "none") as T
+    }
+    case "repair_credential":
+      return ok("Credential saved. Press Connect again.") as T
     case "forget_card": {
       const i = cards.findIndex((c) => c.uuid === args?.uuid)
       if (i >= 0) cards.splice(i, 1)

@@ -218,6 +218,27 @@ fn load() -> Result<Map, String> {
     Ok(map)
 }
 
+/// What this Windows user has for one card. `Unreadable` is its own answer:
+/// a sealed store that cannot be opened must not be reported as "no card",
+/// because that sends the user to import a credential that is already there.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum State {
+    Present,
+    Missing,
+    Unreadable,
+}
+
+pub fn state(uuid: &str) -> State {
+    let Some(uuid) = qvreg::canonical_uuid(uuid) else {
+        return State::Missing;
+    };
+    match load() {
+        Ok(map) if map.contains_key(&uuid) => State::Present,
+        Ok(_) => State::Missing,
+        Err(_) => State::Unreadable,
+    }
+}
+
 /// Every card that has a management credential on this PC.
 pub fn uuids() -> Vec<String> {
     load()
@@ -226,10 +247,7 @@ pub fn uuids() -> Vec<String> {
 }
 
 pub fn has(uuid: &str) -> bool {
-    let Some(uuid) = qvreg::canonical_uuid(uuid) else {
-        return false;
-    };
-    load().map(|map| map.contains_key(&uuid)).unwrap_or(false)
+    state(uuid) == State::Present
 }
 
 /// Seal arbitrary text for this Windows user. The QuotaSpace network password

@@ -1016,7 +1016,7 @@ where
                 {
                     "type": "vless",
                     "tag": "proxy",
-                    "server": host,
+                    "server": server_v4,
                     "server_port": 443,
                     "uuid": uuid,
                     "tls": {
@@ -1340,10 +1340,31 @@ pub fn restart_for_intent() -> Result<(), String> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Stage {
     Dns,
+    /// The app resolved the name but the engine's own lookup failed. The two
+    /// use different resolvers on purpose, so this must not be read as a
+    /// reachable server or as a card problem.
+    EngineDns,
     TcpTimeout,
     TcpRefused,
     Tls,
     Reachable,
+}
+
+fn log_stage(log: &str) -> Option<Stage> {
+    let l = log.to_lowercase();
+    if (l.contains("lookup ") && (l.contains("deadline exceeded") || l.contains("no such host")))
+        || l.contains("could not resolve")
+    {
+        return Some(Stage::EngineDns);
+    }
+    if l.contains("certificate")
+        || l.contains("handshake")
+        || l.contains("tls:")
+        || l.contains("unexpected eof")
+    {
+        return Some(Stage::Tls);
+    }
+    None
 }
 
 pub fn stage_of(host: &str, port: u16, log: &str) -> Stage {
@@ -1359,15 +1380,7 @@ pub fn stage_of(host: &str, port: u16, log: &str) -> Stage {
     for a in &addrs {
         match std::net::TcpStream::connect_timeout(a, std::time::Duration::from_secs(4)) {
             Ok(_) => {
-                let l = log.to_lowercase();
-                if l.contains("certificate")
-                    || l.contains("handshake")
-                    || l.contains("tls:")
-                    || l.contains("unexpected eof")
-                {
-                    return Stage::Tls;
-                }
-                return Stage::Reachable;
+                return log_stage(log).unwrap_or(Stage::Reachable);
             }
             Err(e) => {
                 if e.kind() == std::io::ErrorKind::ConnectionRefused {
@@ -1387,6 +1400,7 @@ pub fn stage_of(host: &str, port: u16, log: &str) -> Stage {
 pub fn stage_words(stage: Stage) -> &'static str {
     match stage {
         Stage::Dns => "This network cannot look up the server name. Your internet or DNS is the problem, not your card.",
+        Stage::EngineDns => "The tunnel engine could not look up the server name. The network's DNS is failing; try Connect again, or change the DNS server.",
         Stage::TcpRefused => "The server refused the connection on port 443. It may be restarting; try again in a moment.",
         Stage::TcpTimeout => "Nothing answered on port 443. Your network or ISP is probably blocking it.",
         Stage::Tls => "The secure handshake failed. A network filter is intercepting port 443.",
@@ -1464,16 +1478,7 @@ pub fn engine_log_path() -> PathBuf {
     engine_dir().join("singbox.log")
 }
 
-/// Last few engine log lines, color codes stripped - for failure messages.
-/// Reads only the last 16KB so a big log can't stall the UI.
-pub fn engine_log_tail() -> String {
-    use std::io::{Read, Seek, SeekFrom};
-    let mut t = String::new();
-    if let Ok(mut f) = std::fs::File::open(engine_log_path()) {
-        let len = f.metadata().map(|m| m.len()).unwrap_or(0);
-        let _ = f.seek(SeekFrom::Start(len.saturating_sub(16 * 1024)));
-        let _ = f.read_to_string(&mut t);
-    }
+fn strip_ansi(t: &str) -> String {
     let mut plain = String::with_capacity(t.len());
     let mut it = t.chars().peekable();
     while let Some(c) = it.next() {
@@ -1487,9 +1492,41 @@ pub fn engine_log_tail() -> String {
             plain.push(c);
         }
     }
+    plain
+}
+
+/// Last few engine log lines, color codes stripped - for failure messages.
+/// Reads only the last 16KB so a big log can't stall the UI.
+pub fn engine_log_tail() -> String {
+    use std::io::{Read, Seek, SeekFrom};
+    let mut t = String::new();
+    if let Ok(mut f) = std::fs::File::open(engine_log_path()) {
+        let len = f.metadata().map(|m| m.len()).unwrap_or(0);
+        let _ = f.seek(SeekFrom::Start(len.saturating_sub(16 * 1024)));
+        let _ = f.read_to_string(&mut t);
+    }
+    let plain = strip_ansi(&t);
     let lines: Vec<&str> = plain.lines().filter(|l| !l.trim().is_empty()).collect();
     let tail = &lines[lines.len().saturating_sub(3)..];
     tail.join(" | ").chars().take(300).collect()
+}
+
+/// The engine's stderr tail. sing-box writes its warnings and fatal errors
+/// here, while `singbox.log` carries the app's own progress lines. A stage
+/// check that only read the stdout file could never see an engine DNS or TLS
+/// failure.
+pub fn engine_error_tail() -> String {
+    use std::io::{Read, Seek, SeekFrom};
+    let mut t = String::new();
+    if let Ok(mut f) = std::fs::File::open(engine_dir().join("engine.err")) {
+        let len = f.metadata().map(|m| m.len()).unwrap_or(0);
+        let _ = f.seek(SeekFrom::Start(len.saturating_sub(8 * 1024)));
+        let _ = f.read_to_string(&mut t);
+    }
+    let plain = strip_ansi(&t);
+    let lines: Vec<&str> = plain.lines().filter(|l| !l.trim().is_empty()).collect();
+    let tail = &lines[lines.len().saturating_sub(4)..];
+    tail.join(" | ").chars().take(500).collect()
 }
 
 /// Ask the engine to exit on its own (lets it delete its TUN adapter -
@@ -4081,3 +4118,21 @@ pub fn engine_ps_path() -> PathBuf {
 
 #[cfg(target_os = "linux")]
 pub fn write_engine_cmd() {}
+
+#[cfg(test)]
+mod stage_tests {
+    use super::{log_stage, Stage};
+
+    #[test]
+    fn engine_dns_failures_are_not_read_as_tls_or_reachable() {
+        assert_eq!(
+            log_stage("ERROR connection: lookup quotavpn.duckdns.org: context deadline exceeded"),
+            Some(Stage::EngineDns)
+        );
+        assert_eq!(
+            log_stage("ERROR tls: failed to verify certificate"),
+            Some(Stage::Tls)
+        );
+        assert_eq!(log_stage("listener started"), None);
+    }
+}
