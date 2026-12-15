@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { Check, ChevronDown, Download, ArrowsOutSimple, Languages, Loader2, MonitorPlay, Palette, PaintBrush, RefreshCw, ShieldCheck, ShieldOff, TextAa } from "@/components/icons"
+import { Check, ChevronDown, Download, ArrowsOutSimple, Globe, Languages, Link2, Loader2, MonitorPlay, Palette, PaintBrush, RefreshCw, ShieldCheck, ShieldOff, TextAa } from "@/components/icons"
 import { CardDialog } from "@/components/CardDialog"
 import type { CredentialState } from "@/lib/ipc"
 import { Toggle } from "@/components/Toggle"
@@ -133,7 +133,7 @@ function WeQuotaRows() {
   )
 }
 
-export function Settings() {
+export function Settings({ onHome }: { onHome?: () => void }) {
   const calm = useReducedMotion()
   const [killArmed, setKillArmed] = useState(false)
   const [killBlocked, setKillBlocked] = useState(false)
@@ -429,7 +429,13 @@ export function Settings() {
           onOpenChange={setCardOpen}
           mode={card ? "repair" : "add"}
           cardId={card?.uuid}
-          onSaved={refreshCred}
+          onSaved={async () => {
+            await refreshCred()
+            // A freshly added or replaced card should land the user on the
+            // main Quota screen, ready to connect, not leave them parked in
+            // Settings after the dialog closes.
+            onHome?.()
+          }}
         />
       </Section>
 
@@ -566,6 +572,37 @@ export function Settings() {
                 if (v !== updateChannel) void setUpdateChannel(v)
               }}
             />
+          }
+        />
+      </Section>
+
+      <Section label={t("setLinksGroup")} gap>
+        <Row
+          icon={Link2}
+          title={t("githubTitle")}
+          body={<span className="font-mono text-xs" dir="ltr">github.com/YousefMohiey</span>}
+          control={
+            <button
+              type="button"
+              onClick={() => void api.openPage("https://github.com/YousefMohiey")}
+              className="press flex h-10 items-center whitespace-nowrap rounded-lg border border-line bg-white/[0.03] px-4 text-sm text-txt transition-colors hover:border-[var(--brand-line)]"
+            >
+              {t("githubOpen")}
+            </button>
+          }
+        />
+        <Row
+          icon={Globe}
+          title={t("websiteTitle")}
+          body={<span className="font-mono text-xs" dir="ltr">quotavpn.app</span>}
+          control={
+            <button
+              type="button"
+              onClick={() => void api.openPage("https://quotavpn.app/")}
+              className="press flex h-10 items-center whitespace-nowrap rounded-lg border border-line bg-white/[0.03] px-4 text-sm text-txt transition-colors hover:border-[var(--brand-line)]"
+            >
+              {t("websiteOpen")}
+            </button>
           }
         />
       </Section>

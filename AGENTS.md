@@ -226,11 +226,13 @@ The standalone `QuotaVPN.exe` is not uploaded as a release asset.
 
 **0.7.7 card setup and tunnel fix (15 December 2026).** A fresh install now has an Add card
 button on Home that accepts the `qv1:` line; Settings > Card shows whether the current Windows
-user has the management credential and offers Repair / Replace. The connect path waits ten
-seconds for TUN routes and retries an alive engine whose adapter failed; Voice polls fifteen
-seconds after a slow start. VLESS dials the resolved server IPv4 address instead of the hostname,
-the same as Hysteria2 and WireGuard. The old "not provisioned for management" sentence no longer
-covers a missing or unreadable credential. See `notes/RELEASE-0.7.7.md`.
+user has the management credential and offers Repair / Replace. Settings > Links shows GitHub
+(github.com/YousefMohiey) and the Quota website (quotavpn.app); a successful card save returns to
+Home. The connect path waits ten seconds for TUN routes and retries an alive engine whose adapter
+failed; Voice polls fifteen seconds after a slow start. VLESS dials the resolved server IPv4
+address instead of the hostname, the same as Hysteria2 and WireGuard. The old "not provisioned for
+management" sentence no longer covers a missing or unreadable credential. See
+`notes/RELEASE-0.7.7.md`.
 
 **0.7.6 stable, rebuilt (30 November 2026).** The first 0.7.6 stable was withdrawn the same day:
 Defender flagged `Trojan:Win32/Bearfoos.A!ml` because the NSIS package carried the TAP-Windows6

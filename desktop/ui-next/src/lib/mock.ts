@@ -457,6 +457,8 @@ export async function mockCall<T>(cmd: string, args?: Record<string, unknown>): 
       return true as T
     case "copy_text":
       return true as T
+    case "open_page":
+      return true as T
     case "card_status":
       return {
         imported: true,

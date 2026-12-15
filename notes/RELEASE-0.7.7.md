@@ -1,7 +1,15 @@
 # QuotaVPN 0.7.7
 
 Windows-only update. The phone stays on 0.7.5; no APK is published with this
-release.
+release. Re-published with a new build stamp after the first 0.7.7 upload was
+withdrawn.
+
+## Links and return to Home
+
+- Settings > Links shows **GitHub** (`github.com/YousefMohiey`) and the
+  **Quota website** (`quotavpn.app`). Both open in the default browser.
+- A successful Add card or Repair card action returns the app to Home, ready
+  to connect, instead of leaving the user in Settings.
 
 ## Card setup and repair
 
