@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { ValorantMark } from "@/components/ValorantMark"
 import { useI18n } from "@/lib/i18n"
 import { useApp } from "@/state/app"
-import { cn } from "@/lib/utils"
+import { cn, blockSpaceKey } from "@/lib/utils"
 
 // The Valorant page, laid out the way the game lays out a HUD: nothing centred,
 // a wordmark pinned to the top left, the control on the right, the state in a
@@ -188,6 +188,7 @@ export function Voice() {
                   ))}
                 <motion.button
                   type="button"
+                  onKeyDown={blockSpaceKey}
                   onClick={() => {
                     // Still coming up? A press takes it straight back down
                     // instead of stacking another engine run behind it.

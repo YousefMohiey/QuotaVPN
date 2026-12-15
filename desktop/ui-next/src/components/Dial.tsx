@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Power } from "@/components/icons"
 import { WaitingRing } from "@/components/Waiting"
-import { cn } from "@/lib/utils"
+import { cn, blockSpaceKey } from "@/lib/utils"
 import { useI18n } from "@/lib/i18n"
 
 export type DialState = "idle" | "connecting" | "on"
@@ -48,6 +48,7 @@ export function Dial({
       <motion.button
         type="button"
         onClick={onClick}
+        onKeyDown={blockSpaceKey}
         disabled={disabled}
         aria-label={label}
         // The press answer is feedback, not decoration: it stays even when

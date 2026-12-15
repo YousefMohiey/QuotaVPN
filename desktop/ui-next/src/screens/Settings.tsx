@@ -87,16 +87,16 @@ function Row({
   control: React.ReactNode
 }) {
   return (
-    <div className="group flex h-20 items-center gap-4 border-b border-line px-6 transition-colors duration-150 last:border-b-0 hover:bg-white/[0.018] max-[760px]:h-auto max-[760px]:flex-wrap max-[760px]:gap-y-3 max-[760px]:py-4">
+    <div className="group flex min-h-20 flex-wrap items-center gap-x-4 gap-y-3 border-b border-line px-6 py-4 transition-colors duration-150 last:border-b-0 hover:bg-white/[0.018]">
       <span className="grid size-10 shrink-0 place-items-center text-txt2">
         <Icon className="size-6" strokeWidth={1.7} aria-hidden />
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-[200px] flex-1">
         <h3 className="text-base font-medium text-txt">{title}</h3>
         {body ? <p className="mt-1 break-words text-sm leading-relaxed text-txt2">{body}</p> : null}
         {note ? <div className="mt-1 text-xs leading-snug text-txt3">{note}</div> : null}
       </div>
-      <div className="flex shrink-0 items-center gap-2 max-[760px]:w-full max-[760px]:justify-start">{control}</div>
+      <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{control}</div>
     </div>
   )
 }
@@ -333,14 +333,14 @@ export function Settings({ onHome }: { onHome?: () => void }) {
 
   const appearance = (
     <>
-      <div className="flex items-start gap-4 border-b border-line px-6 py-5 max-[760px]:flex-col max-[760px]:gap-y-3">
+      <div className="flex flex-wrap items-start gap-4 border-b border-line px-6 py-5">
         <span className="grid size-10 shrink-0 place-items-center text-txt2">
           <Palette className="size-6" strokeWidth={1.7} aria-hidden />
         </span>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-[240px] flex-1">
           <h3 className="text-base font-medium text-txt">{t("themeTitle")}</h3>
           <p className="mt-1 text-sm leading-relaxed text-txt2">{t("themeBody")}</p>
-          <div className="mt-4 grid grid-cols-4 gap-x-2 gap-y-4 lg:grid-cols-8">
+          <div className="mt-4 grid grid-cols-4 gap-x-2 gap-y-4 xl:grid-cols-8">
             {themes.map((option) => {
               const active = option.id === theme
               return (
@@ -512,14 +512,14 @@ export function Settings({ onHome }: { onHome?: () => void }) {
             <div
               key={c.uuid}
               className={cn(
-                "flex items-center gap-4 px-6 py-4 transition-colors",
+                "flex flex-wrap items-center gap-x-4 gap-y-3 px-6 py-4 transition-colors",
                 active ? "bg-white/[0.028]" : "hover:bg-white/[0.012]",
               )}
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-[var(--surface-2)] text-txt2">
                 <CreditCard className="size-5" aria-hidden />
               </span>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-[180px] flex-1">
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <span className="truncate text-sm font-medium text-txt">{c.name}</span>
                   {active ? (
@@ -540,7 +540,7 @@ export function Settings({ onHome }: { onHome?: () => void }) {
                   <p className="mt-1 text-xs leading-snug text-[var(--red)]">{t("cardUnreadableShort")}</p>
                 ) : null}
               </div>
-              <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+              <div className="flex max-w-full shrink-0 flex-wrap items-center gap-1.5">
                 {!active ? (
                   <button
                     type="button"
@@ -761,71 +761,72 @@ export function Settings({ onHome }: { onHome?: () => void }) {
 
   return (
     <div className="w-full pb-6">
-      <div className="grid gap-5 lg:grid-cols-[218px_minmax(0,1fr)] lg:gap-6">
-        <nav aria-label={t("settingsSections")} className="min-w-0 lg:sticky lg:top-14 lg:self-start">
-          <div className="grid grid-cols-3 gap-1.5 lg:flex lg:flex-col lg:gap-1">
-            {CATS.map((c) => {
-              const active = c.id === cat
-              const Icon = c.icon
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => setCat(c.id)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "press flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-colors lg:w-full",
-                    active
-                      ? "bg-white/[0.065] text-txt"
-                      : "text-txt2 hover:bg-white/[0.03] hover:text-txt",
-                  )}
-                >
-                  <Icon
-                    className={cn("size-[18px] shrink-0", active ? "text-[var(--brand)]" : "text-txt3")}
-                    aria-hidden
-                  />
-                  <span className="whitespace-nowrap">{t(c.labelKey)}</span>
-                </button>
-              )
-            })}
-          </div>
-        </nav>
-
-        <section
-          aria-label={t(currentCat.labelKey)}
-          className="min-w-0 overflow-hidden rounded-[var(--r-card)] border border-line bg-[var(--panel)] shadow-[inset_0_1px_0_var(--line)]"
-        >
-          <header className="flex items-start justify-between gap-4 border-b border-line px-6 pb-5 pt-5">
-            <div className="min-w-0">
-              <h2 className="text-base font-semibold text-txt">{t(currentCat.labelKey)}</h2>
-              <p className="mt-1 max-w-[560px] text-sm leading-relaxed text-txt2">{t(currentCat.descKey)}</p>
-            </div>
-            {cat === "cards" ? (
-              <button
-                type="button"
-                onClick={() => setCardDialog({ mode: "add" })}
-                className="press flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-[var(--on-brand)] transition-[filter] hover:brightness-110"
-              >
-                <Plus className="size-3.5" aria-hidden />
-                {t("cardAdd")}
-              </button>
-            ) : null}
-          </header>
-          <div>
-            {cat === "appearance"
-              ? appearance
-              : cat === "app"
-                ? app
-                : cat === "cards"
-                  ? cardsPanel
-                  : cat === "connection"
-                    ? connection
-                    : cat === "updates"
-                      ? updates
-                      : links}
-          </div>
-        </section>
+      <div
+        role="tablist"
+        aria-label={t("settingsSections")}
+        className="mb-4 flex flex-wrap items-center gap-1.5"
+      >
+        {CATS.map((c) => {
+          const active = c.id === cat
+          const Icon = c.icon
+          return (
+            <button
+              key={c.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setCat(c.id)}
+              className={cn(
+                "press flex h-10 items-center gap-2 rounded-lg border px-3 text-sm transition-colors",
+                active
+                  ? "border-[var(--brand-line)] bg-white/[0.06] text-txt"
+                  : "border-line bg-white/[0.02] text-txt2 hover:border-[var(--brand-line)] hover:text-txt",
+              )}
+            >
+              <Icon
+                className={cn("size-4 shrink-0", active ? "text-[var(--brand)]" : "text-txt3")}
+                aria-hidden
+              />
+              <span className="whitespace-nowrap">{t(c.labelKey)}</span>
+            </button>
+          )
+        })}
       </div>
+
+      <section
+        aria-label={t(currentCat.labelKey)}
+        className="min-w-0 overflow-hidden rounded-[var(--r-card)] border border-line bg-[var(--panel)] shadow-[inset_0_1px_0_var(--line)]"
+      >
+        <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-6 pb-5 pt-5">
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-txt">{t(currentCat.labelKey)}</h2>
+            <p className="mt-1 max-w-[560px] text-sm leading-relaxed text-txt2">{t(currentCat.descKey)}</p>
+          </div>
+          {cat === "cards" ? (
+            <button
+              type="button"
+              onClick={() => setCardDialog({ mode: "add" })}
+              className="press flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-[var(--on-brand)] transition-[filter] hover:brightness-110"
+            >
+              <Plus className="size-3.5" aria-hidden />
+              {t("cardAdd")}
+            </button>
+          ) : null}
+        </header>
+        <div>
+          {cat === "appearance"
+            ? appearance
+            : cat === "app"
+              ? app
+              : cat === "cards"
+                ? cardsPanel
+                : cat === "connection"
+                  ? connection
+                  : cat === "updates"
+                    ? updates
+                    : links}
+        </div>
+      </section>
 
       <CardDialog
         open={!!cardDialog}

@@ -13,7 +13,7 @@ import {
 import { useI18n } from "@/lib/i18n"
 import { CopyValue } from "@/components/CopyValue"
 import type { LanSpace, OpenRadPeer, OpenRadStatus } from "@/lib/ipc"
-import { cn } from "@/lib/utils"
+import { cn, blockSpaceKey } from "@/lib/utils"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 
@@ -206,6 +206,7 @@ function LanPanel({
               <button
                 type="button"
                 onClick={onStop}
+                onKeyDown={blockSpaceKey}
                 disabled={busy}
                 className="press flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-[var(--surface-2)] px-4 text-sm font-medium text-txt transition-colors duration-200 hover:border-[var(--red-line)] hover:text-[var(--red)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-line)] disabled:opacity-50"
               >
@@ -216,6 +217,7 @@ function LanPanel({
               <button
                 type="button"
                 onClick={onConnect}
+                onKeyDown={blockSpaceKey}
                 disabled={busy || !space}
                 className="press flex h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-[var(--brand)] px-4 text-sm font-semibold text-[var(--on-brand)] transition-colors duration-200 hover:bg-[var(--brand-vivid)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-line)] disabled:opacity-50"
               >

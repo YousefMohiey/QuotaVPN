@@ -24,7 +24,7 @@ const NO_WINDOW: u32 = 0;
 /// primitive for whoever can serve it, and the signed installer is irrelevant to
 /// it because none of this travels through the updater. Pinning the hash here is
 /// what makes the fetch safe; bumping a pin is a deliberate, reviewable act.
-const ENGINE_SHA256: &str = "78a2b82806ab37ae3a2763eab981e01de54c3432d7e4fd7a9ed309b34d2275ee";
+const ENGINE_SHA256: &str = "42b57bdbab94b5b97f4ac1268617556cb98d394d705589d7ad7abaf24098da8f";
 const WINTUN_SHA256: &str = "07c256185d6ee3652e09fa55c0b673e2624b565e02c4b9091c79ca7d2f24ef51";
 
 pub fn sha256_of(path: &std::path::Path) -> Option<String> {
