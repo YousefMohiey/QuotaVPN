@@ -78,4 +78,4 @@ QuotaVPN is free and open source under the MIT license. No account, no tracking 
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Built by Yousef Mohiey.
+MIT, see [LICENSE](LICENSE). Built by [Yousef Mohiey](https://github.com/YousefMohiey). Credits and third-party notes are in [NOTICE](NOTICE).

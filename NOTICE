@@ -1,0 +1,17 @@
+QuotaVPN
+Copyright (c) 2026 Yousef Mohamed Mohiey
+
+Project: https://github.com/YousefMohiey/QuotaVPN
+Website: https://quotavpn.app/
+Author:  https://github.com/YousefMohiey
+
+QuotaVPN is free and open source under the MIT License. See LICENSE.
+
+If you copy, fork or redistribute QuotaVPN or a substantial part of it, keep
+the LICENSE and this NOTICE with their copyright and credit lines, and link
+back to the project or website where practical.
+
+Third-party components that QuotaVPN uses or downloads keep their own
+licenses. Their license files live in this repository (for example
+desktop/src-tauri/tap/COPYING and res/windivert/LICENSE) or in the vendor
+package.
