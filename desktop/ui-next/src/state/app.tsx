@@ -51,6 +51,10 @@ type Value = {
   /** Add a card from the qv1 line or repair the stored secret of one card. */
   importCard: (text: string) => Promise<CmdResult>
   repairCard: (uuid: string, text: string) => Promise<CmdResult>
+  removeCard: (uuid: string) => Promise<CmdResult>
+  /** True while the first-run included card is being fetched from the server. */
+  provisioning: boolean
+  provisionIncluded: () => Promise<boolean>
   pickCard: (uuid: string) => void
   preset: PresetKind
   setPreset: (p: PresetKind) => void
@@ -97,6 +101,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
   const [serverIp, setServerIp] = useState("")
   const [cards, setCards] = useState<Card[]>([])
+  const [provisioning, setProvisioning] = useState(false)
   const [cardUuid, setCardUuid] = useState<string>(() => read("qc-card", ""))
   const [preset, setPresetState] = useState<PresetKind>(() => read<PresetKind>("qc-preset", "Gamerz"))
   const [appsMode, setAppsModeState] = useState<AppsMode>(() => read<AppsMode>("qc-apps-mode", "all"))
@@ -645,13 +650,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setPhase("connecting")
     if (mode === appsMode) setStatus("")
     try {
-      // One-tap connect: use the card of the selected kind when the customer
-      // has one. A one-card customer uses the same card for both Gamerz and
-      // Streamerz; the preset buttons set its domain. The app never mints or
-      // imports a card here.
-      const matching = cards.find((c) => c.card_type === preset)
+      // The card selected in Settings is the one Connect uses. The Home
+      // preset changes that card's SNI instead of silently picking another
+      // card; a two-card customer picks the card on the Cards panel first.
       const current = cards.find((c) => c.uuid === cardUuid)
-      const target = matching ?? current ?? cards[0]
+      const matching = cards.find((c) => c.card_type === preset)
+      const target = current ?? matching ?? cards[0]
       if (!target) {
         setStatus(t("notProvisioned"))
         setPhase("idle")
@@ -1006,6 +1010,53 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [refresh],
   )
 
+  // First launch on a clean PC: the server issues this install its own card.
+  // No card secret is in the binary; the returned secret is sealed local.
+  const provisionIncluded = useCallback(async (): Promise<boolean> => {
+    if (provisioning) return false
+    setProvisioning(true)
+    try {
+      const r = await api.provisionCard()
+      if (!r.ok) {
+        setStatus(r.msg)
+        return false
+      }
+      await refresh()
+      if (r.uuid) pickCard(r.uuid)
+      setStatus("")
+      return true
+    } catch (e) {
+      setStatus(typeof e === "string" ? e : e instanceof Error ? e.message : String(e))
+      return false
+    } finally {
+      setProvisioning(false)
+    }
+  }, [pickCard, provisioning, refresh])
+
+  const removeCard = useCallback(
+    async (uuid: string): Promise<CmdResult> => {
+      try {
+        const r = await api.forgetCard(uuid)
+        if (r.ok) await refresh()
+        return r
+      } catch (e) {
+        return { ok: false, msg: e instanceof Error ? e.message : String(e) }
+      }
+    },
+    [refresh],
+  )
+
+  // A clean install gets its included card from the server on the first
+  // boot. Once consumed, removing every card later does not silently mint
+  // another: the Cards panel offers the included card explicitly.
+  const autoProvisioned = useRef(false)
+  useEffect(() => {
+    if (!ready || autoProvisioned.current) return
+    autoProvisioned.current = true
+    if (cards.length > 0) return
+    void provisionIncluded()
+  }, [ready, cards.length, provisionIncluded])
+
   // The refresh button: pull state again, then re-sync the engine's own
   // view so a session that started or died outside the app lands in one tap.
   const hardRefresh = useCallback(async () => {
@@ -1034,32 +1085,26 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     }
   }, [refresh])
 
-  // One-tap preset support. A customer with one card uses it for both kinds;
-  // the preset only changes the domain. A customer with two cards keeps the
-  // matching card for each kind. No card is ever created here.
+  // One-tap preset support. The active card is the one the user picked in
+  // Settings; the preset changes its SNI (ea.com / youtube.com). No card is
+  // ever created here.
   const ensurePresetCard = useCallback(
     async (p: PresetKind) => {
       setPresetState(p)
       write("qc-preset", p)
       const cards = cardsRef.current
-      if (cards.length === 0) {
+      const target = cards.find((c) => c.uuid === cardUuidRef.current) ?? cards[0]
+      if (!target) {
         const msg = t("notProvisioned")
         setStatus(msg)
         return { ok: false, msg }
       }
-      const matching = cards.find((c) => c.card_type === p)
-      const target = matching ?? cards[0]
-      // One card: every preset click is a domain switch. Gamerz sets ea.com,
-      // Streamerz sets youtube.com; the UUID never changes. With two cards,
-      // the matching card keeps its own domain and only the selection moves.
-      if (cards.length === 1 || !matching) {
-        const result = await api.setCardSni(target.uuid, DEFAULT_SNI[p])
-        if (!result.ok) {
-          setStatus(result.msg)
-          return result
-        }
-        await refresh()
+      const result = await api.setCardSni(target.uuid, DEFAULT_SNI[p])
+      if (!result.ok) {
+        setStatus(result.msg)
+        return result
       }
+      await refresh()
       setCardUuid(target.uuid)
       write("qc-card", target.uuid)
       return { ok: true, msg: "" }
@@ -1134,6 +1179,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     applyDomain,
     importCard,
     repairCard,
+    removeCard,
+    provisioning,
+    provisionIncluded,
     pickCard,
     preset,
     setPreset,

@@ -90,9 +90,9 @@ Windows, run from git-bash. The toolchain this project was developed against:
   built exe for the dependency before it publishes.
 - **Version lives in four files**: `desktop/src-tauri/{tauri.conf.json,Cargo.toml}` and
   `android/tauri-app/src-tauri/{tauri.conf.json,Cargo.toml}`. A normal release bumps all four
-  together. The desktop is 0.7.7; the phone is 0.7.5. The phone still compiles the legacy SSH
+  together. The desktop is 0.7.8; the phone is 0.7.5. The phone still compiles the legacy SSH
   control plane (`legacy-ssh`) until its own credential migration lands; do not bump the phone
-  to a version that has no tested APK behind it. The desktop stable is 0.7.7, built on the 0.7.6
+  to a version that has no tested APK behind it. The desktop stable is 0.7.8, built on the 0.7.6
   packaging without the TAP driver in the installer: the first 0.7.6 setup carried the kernel
   driver and Defender's Bearfoos heuristic deleted it, so the app now downloads the hash-pinned,
   Microsoft-attestation-signed TAP package on the first Spaces connect. The certificate is still
@@ -101,7 +101,7 @@ Windows, run from git-bash. The toolchain this project was developed against:
 - **Releases**: bump, build the installer and the APK, then publish the GitHub release with the
   updater feed. The feed asset must be named exactly `latest.json`; the app reads
   `releases/latest/download/latest.json`. Ship both platforms at the same version when both are
-  being bumped; 0.7.6 and 0.7.7 are Windows-only and carry no APK, so the phone stays 0.7.5.
+  being bumped; 0.7.6, 0.7.7 and 0.7.8 are Windows-only and carry no APK, so the phone stays 0.7.5.
   The feed also
   carries a `build` stamp (short git hash, written by the publish scripts) so a re-release under
   the same version number still reaches installed apps; commit the bump before creating the
@@ -213,16 +213,24 @@ record carries `mode` (`l3` or `l2`) and the coordinator stores it, returns each
 accepts `POST /v1/spaces/{id}/mode`. Layer 3 is still the default, the phone is still 0.7.5, and
 `notes/SPACES-L2.md` holds the audit, the plan and the proofs.
 
-**The latest desktop stable release is v0.7.7 (Windows). The phone stays on v0.7.5.** This tree
+**The latest desktop stable release is v0.7.8 (Windows). The phone stays on v0.7.5.** This tree
 carries the 0.7.0
 credential migration (`notes/HANDOFF-2026-11-22.md`): the desktop imports a server-issued `qv1:`
 secret into a DPAPI-sealed per-card store (`qc1:` is still accepted), talks to the card API over
 HTTPS, and no longer compiles the SSH control plane. The phone is 0.7.5 too; its
-`server.rs`/`ssh.rs` path is still behind `legacy-ssh`. The 0.7.7 setup
-`QuotaVPN_0.7.7_x64-setup.exe` adds the in-app Add card / Repair card dialog, a longer route wait,
-the VLESS resolved-IP dial and the credential state distinction. The phone stable
+`server.rs`/`ssh.rs` path is still behind `legacy-ssh`. The 0.7.8 setup
+`QuotaVPN_0.7.8_x64-setup.exe` adds the included card provisioned on first launch, the Cards
+panel with Add card and active selection, and the category-based Settings layout. The phone stable
 release carries the 0.7.5 APK `QuotaVPN-mobile-signed.apk` (the name the phone updater looks for).
 The standalone `QuotaVPN.exe` is not uploaded as a release asset.
+
+**0.7.8 included card and Settings layout (15 December 2026).** A clean PC gets a ready card
+automatically on first launch through the card server's `/v1/provision` endpoint: the server
+creates a unique card per install (idempotent by SHA-256 device hash), adds it to Xray and returns
+the management secret over HTTPS; no card secret is compiled into the app. Settings is split into
+Appearance, App, Cards, Connection, Updates and Links categories, and the Cards panel lists every
+card with an active selection, Add card, Replace / Repair and Remove. See
+`notes/RELEASE-0.7.8.md`.
 
 **0.7.7 card setup and tunnel fix (15 December 2026).** A fresh install now has an Add card
 button on Home that accepts the `qv1:` line; Settings > Card shows whether the current Windows

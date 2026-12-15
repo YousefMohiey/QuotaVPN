@@ -61,6 +61,8 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
     serverIp,
     status,
     setStatus,
+    provisioning,
+    provisionIncluded,
   } = useApp()
   const [settingUp, setSettingUp] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
@@ -162,7 +164,12 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
             <span className="max-w-[260px] truncate font-mono text-xs text-txt2" dir="auto">
               {displayHost(card?.sni) || "-"}
             </span>
-            {needsSetup ? (
+            {provisioning ? (
+              <span className="mt-0.5 flex items-center gap-2 text-xs leading-snug text-txt2" role="status">
+                <Loader2 className="size-3 animate-spin" aria-hidden />
+                {t("provisioningCard")}
+              </span>
+            ) : needsSetup ? (
               <span className="mt-1 flex max-w-[300px] flex-col items-center gap-2 text-center">
                 <span className="text-xs leading-snug text-txt2">{t("tunnelSetupBody")}</span>
                 <Button
@@ -189,14 +196,23 @@ export function Home({ onOpenApps }: { onOpenApps: () => void }) {
             ) : status ? (
               <span className="mt-0.5 line-clamp-2 max-w-[280px] text-xs leading-snug text-txt2" role="status">{status}</span>
             ) : null}
-            {cards.length === 0 ? (
-              <button
-                type="button"
-                onClick={() => setCardOpen(true)}
-                className="press mt-1 flex h-8 items-center rounded-lg bg-[var(--brand)] px-3 text-xs font-medium text-[var(--on-brand)] transition-[filter] hover:brightness-110"
-              >
-                {t("cardAdd")}
-              </button>
+            {cards.length === 0 && !provisioning ? (
+              <span className="mt-1 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => void provisionIncluded()}
+                  className="press flex h-8 items-center rounded-lg bg-[var(--brand)] px-3 text-xs font-medium text-[var(--on-brand)] transition-[filter] hover:brightness-110"
+                >
+                  {t("provisionGet")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCardOpen(true)}
+                  className="press flex h-8 items-center rounded-lg border border-line bg-white/[0.03] px-3 text-xs text-txt transition-colors hover:border-[var(--brand-line)]"
+                >
+                  {t("cardAdd")}
+                </button>
+              </span>
             ) : null}
           </div>
 

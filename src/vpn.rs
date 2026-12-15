@@ -24,7 +24,7 @@ const NO_WINDOW: u32 = 0;
 /// primitive for whoever can serve it, and the signed installer is irrelevant to
 /// it because none of this travels through the updater. Pinning the hash here is
 /// what makes the fetch safe; bumping a pin is a deliberate, reviewable act.
-const ENGINE_SHA256: &str = "cc9e23f47cccdeb581085f56c3f71cca26ec14b5aef063b2bfcf49ee45fc45d7";
+const ENGINE_SHA256: &str = "78a2b82806ab37ae3a2763eab981e01de54c3432d7e4fd7a9ed309b34d2275ee";
 const WINTUN_SHA256: &str = "07c256185d6ee3652e09fa55c0b673e2624b565e02c4b9091c79ca7d2f24ef51";
 
 pub fn sha256_of(path: &std::path::Path) -> Option<String> {
@@ -343,7 +343,7 @@ pub fn ensure_engine() -> Result<String, String> {
     let dl = run_hidden(
         "curl",
         &[
-            "-L", "--max-time", "180", "-A", "QuotaVPN", "-o",
+            "-fL", "--max-time", "180", "-A", "QuotaVPN", "-o",
             &zip.to_string_lossy(), ENGINE_URL,
         ],
     )
@@ -374,7 +374,7 @@ pub fn ensure_engine() -> Result<String, String> {
     let dl = run_hidden(
         "curl",
         &[
-            "-L", "--max-time", "120", "-A", "QuotaVPN", "-o",
+            "-fL", "--max-time", "120", "-A", "QuotaVPN", "-o",
             &wzip.to_string_lossy(), WINTUN_URL,
         ],
     )

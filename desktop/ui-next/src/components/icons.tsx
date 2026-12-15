@@ -18,6 +18,7 @@ import { CircleNotch as PhCircleNotch } from "@phosphor-icons/react/dist/csr/Cir
 import { ClockCounterClockwise as PhClockCounterClockwise } from "@phosphor-icons/react/dist/csr/ClockCounterClockwise"
 import { Cloud as PhCloud } from "@phosphor-icons/react/dist/csr/Cloud"
 import { Copy as PhCopy } from "@phosphor-icons/react/dist/csr/Copy"
+import { CreditCard as PhCreditCard } from "@phosphor-icons/react/dist/csr/CreditCard"
 import { Crown as PhCrown } from "@phosphor-icons/react/dist/csr/Crown"
 import { Crosshair as PhCrosshair } from "@phosphor-icons/react/dist/csr/Crosshair"
 import { Desktop as PhDesktop } from "@phosphor-icons/react/dist/csr/Desktop"
@@ -98,6 +99,7 @@ export const ChevronRightIcon = ChevronRight
 export const ChevronUpIcon = icon(PhCaretUp)
 export const Cloud = icon(PhCloud)
 export const Copy = icon(PhCopy)
+export const CreditCard = icon(PhCreditCard)
 export const Crown = icon(PhCrown)
 export const Download = icon(PhDownloadSimple)
 export const Gamepad2 = icon(PhGameController)

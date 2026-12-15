@@ -475,6 +475,61 @@ async fn repair_credential(
     })
 }
 
+/// Provision this install's included card from the card server. The server
+/// creates a unique UUID, adds it to Xray and returns the management secret
+/// over HTTPS; nothing card-shaped is compiled into the binary. A reinstall
+/// on the same machine receives the same card from the server.
+#[tauri::command]
+async fn provision_card(state: tauri::State<'_, State>) -> Result<ImportResult, String> {
+    {
+        let cfg = state.0.lock().unwrap();
+        if !cfg.cards.is_empty() {
+            return Ok(ImportResult {
+                ok: false,
+                msg: "A card is already set up on this PC.".into(),
+                uuid: String::new(),
+            });
+        }
+    }
+    let (uuid, secret) = cardapi::provision().await?;
+    credentials::store(&uuid, &secret)?;
+    let mut cfg = state.0.lock().unwrap();
+    if let Some(existing) = cfg.cards.iter_mut().find(|c| c.uuid == uuid) {
+        existing.registered = true;
+        cfg.save();
+        return Ok(ImportResult {
+            ok: true,
+            msg: "Included card ready.".into(),
+            uuid,
+        });
+    }
+    if !cfg.cards.is_empty() {
+        return Ok(ImportResult {
+            ok: false,
+            msg: "A card is already set up on this PC.".into(),
+            uuid: String::new(),
+        });
+    }
+    if cfg.server_ip.is_empty() {
+        cfg.server_ip = DEFAULT_HOST.to_string();
+    }
+    cfg.cards.push(Card {
+        name: "Quota".into(),
+        uuid: uuid.clone(),
+        card_type: "Gamerz".into(),
+        sni: "ea.com".into(),
+        wg_private: String::new(),
+        wg_addr: String::new(),
+        registered: true,
+    });
+    cfg.save();
+    Ok(ImportResult {
+        ok: true,
+        msg: "Included card ready.".into(),
+        uuid,
+    })
+}
+
 /// Remove the card from this PC only. The server entry stays until the owner
 /// revokes it with qv-provision, which is the deliberate two-step the card
 /// model needs.
@@ -4046,6 +4101,7 @@ fn handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Send + Sync +
         import_credential,
         credential_state,
         repair_credential,
+        provision_card,
         card_status,
         forget_card,
         copy_card,
@@ -4155,6 +4211,7 @@ fn handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Send + Sync +
         import_credential,
         credential_state,
         repair_credential,
+        provision_card,
         card_status,
         forget_card,
         copy_card,

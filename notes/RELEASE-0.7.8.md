@@ -1,46 +1,63 @@
-# QuotaVPN 0.7.8 experimental
+# QuotaVPN 0.7.8
 
-Desktop-only test build. The phone remains on 0.7.5. Stable stays on 0.7.5.
+Windows-only update. The phone stays on 0.7.5; no APK is published with this
+release.
 
-## The space is the LAN now
+## Included card on a fresh PC
 
-This build removes the main VPN from the Spaces flow. It no longer asks you to
-connect the main QuotaVPN VPN to reach a space.
+- A clean install now gets a ready card automatically on first launch. The app
+  shows "Setting up your card..." while it asks the card server for this PC's
+  included card, then Home is ready to Connect.
+- No card UUID or management secret is compiled into the app. The server
+  creates a unique card per install, adds the UUID to Xray, and returns the
+  management secret once over HTTPS. The secret is sealed with DPAPI for the
+  current Windows user.
+- The request carries a SHA-256 device hash derived from the Windows Machine
+  GUID. A reinstall on the same PC receives the same card instead of consuming
+  another slot. The raw machine GUID never leaves the PC.
+- Server side: a new `/v1/provision` endpoint, rate-limited per IP and globally
+  with a 280 active-card cap. Existing `/v1/register`, `/v1/status` and
+  `/v1/revoke` stay unchanged.
 
-- **Use this space** only makes the space active. It does not turn on the main
-  VPN.
-- The space card now shows **Connect directly** when another member is online,
-  or **Waiting for a member** when nobody else is. The button starts the direct
-  path over UDP, with the second Wintun adapter at `10.77.<space>.x/24`.
-- When the direct path is up, the card shows the address and **Connected
-  directly**. The main VPN is not involved.
-- The relay path still exists. It is used only if you turn on the main VPN
-  yourself; nothing in the space flow requires it.
-- The Direct path test and the Direct LAN card are unchanged.
+## Cards and Add card
 
-This is the same direction as Radmin: launch, join the network, get an address,
-play. The remaining difference is that the direct connection is one click on
-each PC and still pairs one peer at a time. Automatic pairing and multiple
-members are the next step.
+- Settings > Cards lists every card on this PC: the included card and any card
+  added from a `qv1:` line. The active card is the one Connect uses.
+- Add card opens the qv1 paste dialog; Replace / Repair updates a card's
+  management credential; Remove uses a two-step confirmation.
+- Home shows Get included card and Add card when no card is present (for
+  example after removing every card), and a successful add or repair returns
+  to Home.
+- The Home preset switch changes the active card's SNI; it no longer swaps to
+  another card behind the user's back.
 
-## Connect
+## Settings layout
 
-1. Both PCs install this build and open the same space.
-2. Both must have a reachable coordinator in `QC_SPACES_API`.
-3. When the other member shows online, press **Connect directly** on both PCs
-   within a few seconds. The lower member id initiates the handshake.
-4. The card shows the `10.77.x.x` address. Ping it, then use it for Minecraft.
+- Settings is split into six categories: Appearance, App, Cards, Connection,
+  Updates and Links. Wide windows show a category index beside one surface;
+  narrow windows show a 3 by 2 category grid above the surface.
+- No more one long scroll of unequal sections. Each category has a short
+  description and its own rows; links to GitHub and the Quota website live under
+  Links. Arabic changes text direction only, the layout stays unmirrored.
 
-## Fixed from 0.7.7
+## Engine asset restored
 
-- The device name defaults to the Windows computer name.
-- Validation names the missing field and clears while you type.
-- An unreachable coordinator is reported with its URL.
+- The `engine-awg-1141` release asset had been deleted while its tag remained,
+  so a clean PC could not download the tunnel engine: the app got a 404 page
+  and reported a hash mismatch. Rebuilt sing-box 1.14.1 with AmneziaWG from
+  `hoaxisr/amnezia-box` tag `1.14.1-awgm.17` for Windows amd64 using the
+  project's `DEFAULT_BUILD_TAGS_WINDOWS`, packaged it as
+  `engine-awg-1141.zip`, and re-uploaded it to the `engine-awg-1141`
+  pre-release.
+- `ENGINE_SHA256` is now
+  `78a2b82806ab37ae3a2763eab981e01de54c3432d7e4fd7a9ed309b34d2275ee`. The
+  engine and Wintun `curl` calls use `-f`, so a missing asset reports a failed
+  download instead of hashing a 404 page.
 
-## Limits
+## Verification
 
-- Windows only, one peer per direct session.
-- Broadcast and multicast are not carried yet; join Minecraft by address.
-- The Wintun adapter path is still unexercised on a live machine.
-- The direct path depends on NAT and ISP policy. The relay is the fallback for
-  networks where UDP cannot pass.
+- `cargo test` in the workspace: 140 passed.
+- Installer scanned with Defender `MpCmdRun.exe -Scan -ScanType 3`: no threats.
+- Included-card provision tested against the live API (first call creates,
+  second call with the same device returns the same card, revoke removes it).
+- Real app tested on a clean profile: included card appears and connects.

@@ -476,6 +476,12 @@ export async function mockCall<T>(cmd: string, args?: Record<string, unknown>): 
       }
       return { ok: true, msg: "Credential imported.", uuid } as T
     }
+    case "provision_card": {
+      if (cards.length > 0) return { ok: false, msg: "A card is already set up on this PC.", uuid: "" } as T
+      const uuid = crypto.randomUUID()
+      cards.push({ name: "Quota", uuid, card_type: "Gamerz", sni: "ea.com", wg_private: "", wg_addr: "", registered: true })
+      return { ok: true, msg: "Included card ready.", uuid } as T
+    }
     case "credential_state": {
       const uuid = String(args?.uuid || "")
       return (uuid && cards.some((c) => c.uuid === uuid) ? "present" : "none") as T

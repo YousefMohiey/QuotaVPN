@@ -413,6 +413,7 @@ export const api = {
   lanDevices: (): Promise<LanDevice[]> => call<LanDevice[]>("lan_devices"),
   importCredential: (text: string, kind?: string) =>
     call<CardImportResult>("import_credential", { text, kind: kind ?? null }),
+  provisionCard: () => call<CardImportResult>("provision_card"),
   credentialState: (uuid: string) => call<CredentialState>("credential_state", { uuid }),
   repairCredential: (uuid: string, text: string) =>
     call<CmdResult>("repair_credential", { uuid, text }),
