@@ -9,6 +9,7 @@ import type {
   CardStatus,
   CmdResult,
   DirectStatus,
+  LanSpace,
   LanStatus,
   OpenRadPeer,
   OpenRadStatus,
@@ -89,14 +90,33 @@ const demoLanPeers: OpenRadPeer[] = LAN_SOLO ? [] : [
     rtt_ms: 48.6,
   },
 ]
-const demoLanStatus = (): OpenRadStatus | null =>
-  demoLanOn
-    ? {
-        node_name: "VERHAFTER-PC",
-        phase: "connected",
-        snapshot: { vip: "26.106.109.37", interface_ready: true },
-      }
-    : null
+const demoLanSpaces: LanSpace[] = [
+  {
+    id: "K7M2Q9X4",
+    name: "Gaming",
+    network: "QuotaSpace-Gaming",
+    owner: true,
+    default: true,
+    invite: "qvs1:K7M2Q9X4:6f1a2b3c4d5e6f708192a3b4c5d6e7f8",
+  },
+  {
+    id: "R3T8W2P5",
+    name: "Study",
+    network: "QuotaSpace-Study",
+    owner: false,
+    default: false,
+    invite: "",
+  },
+]
+const demoLanStatus = (): OpenRadStatus => ({
+  node_name: "VERHAFTER-PC",
+  phase: demoLanOn ? "connected" : "idle",
+  snapshot: {
+    vip: demoLanOn ? "26.106.109.37" : "",
+    interface_ready: demoLanOn,
+    networks: demoLanOn ? [{ name: "QuotaSpace-Gaming", network_id: "K7M2Q9X4" }] : [],
+  },
+})
 let demoDirect: DirectStatus = {
   running: true,
   starting: false,
@@ -218,15 +238,52 @@ export async function mockCall<T>(cmd: string, args?: Record<string, unknown>): 
       return demoLanStatus() as T
     case "openrad_peers":
       return (demoLanOn ? demoLanPeers : []) as T
+    case "openrad_spaces":
+      return demoLanSpaces.map((s) => ({ ...s })) as T
+    case "openrad_create_space": {
+      const name = String(args?.name ?? "Space").trim() || "Space"
+      const id = "NEW" + String(Date.now()).slice(-5)
+      const space: LanSpace = {
+        id,
+        name,
+        network: "QuotaSpace-" + name.replace(/\s+/g, "-"),
+        owner: true,
+        default: false,
+        invite: "qvs1:" + id + ":9a8b7c6d5e4f30211234567890abcdef",
+      }
+      demoLanSpaces.push(space)
+      return { ...space } as T
+    }
+    case "openrad_join_space": {
+      const invite = String(args?.invite ?? "")
+      const id = "JOIN" + String(Date.now()).slice(-4)
+      const space: LanSpace = {
+        id,
+        name: "Joined space",
+        network: "QuotaSpace-Joined",
+        owner: false,
+        default: false,
+        invite,
+      }
+      demoLanSpaces.push(space)
+      return { ...space } as T
+    }
     case "openrad_connect":
+      demoLanOn = true
+      return demoLanStatus() as T
+    case "openrad_switch":
       demoLanOn = true
       return demoLanStatus() as T
     case "openrad_disconnect":
       demoLanOn = false
       return undefined as T
     case "openrad_leave_space":
-    case "openrad_delete_space":
+    case "openrad_delete_space": {
+      const id = String(args?.id ?? "")
+      const i = demoLanSpaces.findIndex((s) => s.id === id)
+      if (i >= 0) demoLanSpaces.splice(i, 1)
       return undefined as T
+    }
     case "spaces_api":
       return "https://quotavpn.duckdns.org/spaces" as T
     case "set_spaces_api":
