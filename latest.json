@@ -1,12 +1,12 @@
 {
-    "version":  "0.7.8",
-    "notes":  "QuotaVPN 0.7.8 for Windows. A fresh PC gets a ready Quota card from the card server, with no card secret compiled into the app, and can still add cards from a qv1 line. Settings is reorganized into Appearance, App, Cards, Connection, Updates and Links, with active card selection, repair and remove. The tunnel engine asset is restored (amnezia-box 1.14.1 + AmneziaWG). The phone stays on 0.7.5.",
-    "pub_date":  "2026-12-15T01:27:02Z",
+    "version":  "0.7.7",
+    "notes":  "QuotaVPN 0.7.7 for Windows. A fresh PC gets a ready Quota card from the card server, with no card secret compiled into the app, and can still add cards from a qv1 line. Settings keeps one rail with top tabs, and rows wrap cleanly at every scale. Space no longer toggles Connect or Disconnect. The tunnel engine is rebuilt with AmneziaWG support. The phone stays on 0.7.5.",
+    "pub_date":  "2026-12-15T01:53:59Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUxlMnZoYzBNTEFFMnZybFdYSzliTGRabjJRYVFOOXQ4UlZlR2xSejBoSTMrWGJjaThVcVpjVFgxdzFEb0tlTURQNjAraGRTbFc5N0t5a3BaM3dmRkE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mjk3OTM2CWZpbGU6UXVvdGFWUE5fMC43LjhfeDY0LXNldHVwLmV4ZQpQSEx0eks1NjZwQ1RzTnpqdGlLYStHSVliNzFveWdSN0tKcEt2R1FMejh1NU16RWxCdy9ydnlRekRGQjc2Q1Ird28wdnF0REEzQXVVY241c0YxTnFEUT09Cg==",
-                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.8/QuotaVPN_0.7.8_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTK0Z6RStkSjZGSUFmYkpmVU4vY0REQTRoM0dxWm9tNDVCYU0vdlRXaFhtWlNrb3VXTCtUYUtzbFpoZm5VemhteXpJK1pTblhRcFlOMy9QaGVWUzE2NFFVd1lkQkx6RWcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mjk5NDc2CWZpbGU6UXVvdGFWUE5fMC43LjdfeDY0LXNldHVwLmV4ZQpVYkdoMUxvekdHcVFNWWRFSkFFSkRZbDEvcWIveVptdVU0RnpVVG5ZTWord25EN2hKdVdPYjRCQ2gwb0xURXNzSzAyUVRhUEt0U09LRkpSbW9CZW1DUT09Cg==",
+                                             "url":  "https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe"
                                          }
                   },
-    "build":  "d534484"
+    "build":  "14997bc"
 }
