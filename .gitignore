@@ -39,3 +39,7 @@ docs/preview/
 # A pnpm install ran on this host; the repo is npm (package-lock.json, npm run build).
 # Untracked so a lockfile from the wrong manager cannot enter the tree.
 desktop/ui-next/pnpm-lock.yaml
+
+# Impeccable local consent and cache stay on this machine
+.impeccable/config.local.json
+.impeccable/hook.cache.json
