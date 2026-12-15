@@ -21,8 +21,8 @@ import type {
 } from "./ipc"
 
 const cards: Card[] = [
-  { name: "Gamerz (playvalorant.com)", uuid: "11111111-1111-4111-8111-111111111111", card_type: "Gamerz", sni: "playvalorant.com", wg_private: "", wg_addr: "", registered: true },
-  { name: "Streamerz (youtube.com)", uuid: "22222222-2222-4222-8222-222222222222", card_type: "Streamerz", sni: "youtube.com", wg_private: "", wg_addr: "", registered: true },
+  { name: "Quota", uuid: "11111111-1111-4111-8111-111111111111", card_type: "Gamerz", sni: "ea.com", wg_private: "", wg_addr: "", registered: true },
+  { name: "Streamerz", uuid: "22222222-2222-4222-8222-222222222222", card_type: "Streamerz", sni: "youtube.com", wg_private: "", wg_addr: "", registered: true },
 ]
 
 let running = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("vpn") === "1"
@@ -209,7 +209,7 @@ export async function mockCall<T>(cmd: string, args?: Record<string, unknown>): 
       return {
         server_ip: "qv-speed.example.com",
         cards,
-        version: "0.4.15",
+        version: "0.7.7",
         update_channel: "normal",
       } as T
     case "spaces_state":
@@ -552,7 +552,7 @@ export async function mockCall<T>(cmd: string, args?: Record<string, unknown>): 
       // The "update ready" reminder appears only when asked for (?upd=1);
       // the real check reports available only when GitHub says so.
       const wantUpd = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("upd") === "1"
-      return { current: "0.4.15", latest: wantUpd ? "0.5.0" : "0.4.15", available: wantUpd, url: "#", notes: "" } as UpdateInfo as T
+      return { current: "0.7.7", latest: wantUpd ? "0.7.8" : "0.7.7", available: wantUpd, url: "#", notes: "" } as UpdateInfo as T
     }
     case "apply_update":
       return "Up to date." as T

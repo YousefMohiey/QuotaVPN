@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuotaVPN demo</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0e14}</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}</style>
 </head>
 <body>
 <script>
@@ -40,7 +40,7 @@
     'n=n.parentElement;}' +
     'if(mine){e.preventDefault();try{parent.scrollBy(0,e.deltaMode===1?e.deltaY*16:e.deltaY);}catch(err){}}' +
     '},{passive:false});})();';
-  fetch(src).then(function(r){ return r.text(); }).then(function(html){
+  fetch(src, { cache: "no-cache" }).then(function(r){ return r.text(); }).then(function(html){
     var head = '<base href="' + base + '"><scr' + 'ipt>' + shim + wheel + '</scr' + 'ipt>';
     html = /<head([^>]*)>/i.test(html) ? html.replace(/<head([^>]*)>/i, '<head$1>' + head) : head + html;
     document.open();

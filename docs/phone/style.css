@@ -23,6 +23,27 @@
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* The desktop's display voice. Numbers and screen titles use it; body copy
+   stays on the system/Cairo mix. Arabic has no Archivo glyphs, so it falls
+   through to Cairo one character at a time. */
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 :root {
   color-scheme: dark;
@@ -54,12 +75,17 @@
   --r-card: 16px;
   --r-md: 12px;
   --r-in: 8px;
-  --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 320ms;
+  --duration-quick: 220ms;
+  --duration-medium: 350ms;
+  --font-display: "Archivo", "Cairo", system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
   --tab-h: 54px;
   /* The bottom strip is reserved even when the platform reports no inset: a
      bar drawn under the gesture pill is worse than an empty strip. */
   --inset-b: max(34px, env(safe-area-inset-bottom, 0px));
-  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-b: max(18px, env(safe-area-inset-bottom, 0px));
   --safe-t: max(env(safe-area-inset-top, 0px), 26px);
 }
 
@@ -79,6 +105,14 @@ body {
   overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
   touch-action: manipulation;
+  /* A product surface, not a document: no selection caret on tap. Fields
+     opt back in below. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
 }
 /* Arabic: the text reads right to left, the layout does not mirror. */
 [lang="ar"] body, [lang="ar"] button, [lang="ar"] input { text-align: right; }
@@ -110,7 +144,11 @@ main {
 
 /* ---------------------------------------------------------------- views */
 .view { display: none; flex: 1; min-height: 0; flex-direction: column; }
-.view.on { display: flex; }
+.view.on { display: flex; animation: view-in 320ms var(--ease-smooth-out) both; }
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .body {
   flex: 1;
   min-height: 0;
@@ -118,7 +156,12 @@ main {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding: 4px 16px calc(24px + var(--safe-b));
+  scrollbar-width: none;
 }
+.body::-webkit-scrollbar, .sheet-list::-webkit-scrollbar { width: 0; height: 0; }
+/* A column of cards must scroll, never compress: shrinking is what put the
+   settings rows on top of each other on short screens. */
+.sp-body > *, .apps-body > *, .set-body > * { flex-shrink: 0; }
 .head {
   flex: 0 0 auto;
   display: flex;
@@ -127,7 +170,7 @@ main {
   min-height: 56px;
   padding: calc(8px + var(--safe-t)) 16px 8px;
 }
-.head .title { font-size: 21px; font-weight: 650; letter-spacing: -0.01em; }
+.head .title { font-family: var(--font-display); font-size: 23px; font-weight: 650; letter-spacing: -0.02em; }
 .head .sub {
   flex: 1;
   min-width: 0;
@@ -142,8 +185,8 @@ main {
 .head .title + .sub { flex: 1; }
 .head .title:first-child { flex: 1; }
 .mark { width: 26px; height: 26px; border-radius: 7px; }
-.wordmark { font-size: 14px; font-weight: 650; letter-spacing: -0.01em; }
-.ver { font-size: 12px; color: var(--txt3); margin-inline-start: auto; }
+.wordmark { font-family: var(--font-display); font-size: 15px; font-weight: 650; letter-spacing: -0.02em; }
+.ver { font-family: var(--font-display); font-size: 12px; color: var(--txt3); margin-inline-start: auto; }
 .icon-btn {
   flex: 0 0 auto;
   width: 46px;
@@ -152,10 +195,10 @@ main {
   place-items: center;
   border-radius: 12px;
   color: var(--txt2);
-  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 140ms var(--ease);
 }
 .icon-btn svg { width: 20px; height: 20px; }
-.icon-btn:active { background: rgb(255 255 255 / 0.06); }
+.icon-btn:active { background: rgb(255 255 255 / 0.06); transform: scale(0.96); }
 .icon-btn.spin svg { animation: spin 900ms linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .text-btn {
@@ -165,6 +208,7 @@ main {
   color: var(--accent-strong);
 }
 .text-btn.armed { color: var(--red); }
+.text-btn:active { opacity: 0.65; }
 .chev { width: 16px; height: 16px; flex: 0 0 auto; color: var(--txt3); }
 
 /* ---------------------------------------------------------------- home */
@@ -179,20 +223,26 @@ main {
      reading under it. The air divides evenly above and below, so the stage
      reads as placed rather than stretched. */
   justify-content: center;
+  justify-content: safe center;
   padding: 8px 24px calc(12px + var(--safe-b));
   text-align: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
+.stage::-webkit-scrollbar { width: 0; height: 0; }
 .stage-top { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 100%; margin-bottom: 26px; }
 .state {
+  font-family: var(--font-display);
   font-size: 26px;
   font-weight: 650;
   letter-spacing: -0.02em;
   color: var(--txt);
-  transition: color 180ms var(--ease);
+  transition: color 240ms var(--ease);
 }
 /* Green only while a session is actually live. */
 .stage.live .state { color: var(--green); }
-.stage.busy .state { color: var(--amber); }
+.stage.busy .state { color: var(--accent-strong); }
 .stage.fail .state { color: var(--red); }
 .route {
   display: inline-flex;
@@ -206,9 +256,9 @@ main {
   box-shadow: inset 0 0 0 1px var(--line);
   font-size: 13px;
   color: var(--txt2);
-  transition: box-shadow 140ms var(--ease);
+  transition: background-color 140ms var(--ease), box-shadow 140ms var(--ease), transform 120ms var(--ease);
 }
-.route:active { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.route:active { background: var(--panel-hi); box-shadow: inset 0 0 0 1px var(--line-strong); transform: scale(0.99); }
 .route .r-pkg { color: var(--txt); font-weight: 600; }
 .route .r-dom { color: var(--txt2); max-width: 42vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .route .r-tr { color: var(--txt3); }
@@ -217,7 +267,10 @@ main {
 .session {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  max-width: 100%;
   font-size: 13px;
   color: var(--txt2);
 }
@@ -227,7 +280,27 @@ main {
 .session .s-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
 .note { font-size: 12px; color: var(--txt3); max-width: 78vw; }
 
-.dial { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.dial { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+/* The PM waiting ring: one thin arc on the control's own rim while the
+   tunnel is negotiated. No glow, no second spinner. */
+.dial::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 184px;
+  height: 184px;
+  margin-left: -92px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 60%, var(--accent) 80%, var(--accent-strong) 90%, transparent 96%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1px));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease);
+}
+@keyframes dial-trace { to { transform: rotate(360deg); } }
+.stage.busy .dial::before { opacity: 1; animation: dial-trace 1.8s linear infinite; }
 .dial-btn {
   position: relative;
   width: 168px;
@@ -235,22 +308,38 @@ main {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--txt2);
-  background: var(--panel);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  transition: color 200ms var(--ease), box-shadow 220ms var(--ease), background-color 200ms var(--ease), transform 120ms var(--ease);
+  color: var(--txt);
+  background: #13161a;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 22px 48px rgb(0 0 0 / 0.5),
+    0 2px 6px rgb(0 0 0 / 0.4);
+  transition:
+    color 240ms var(--ease),
+    border-color 260ms var(--ease),
+    background-color 260ms var(--ease),
+    box-shadow 260ms var(--ease),
+    transform 140ms var(--ease);
 }
-.dial-btn svg { width: 64px; height: 64px; }
-.dial-btn:active { transform: scale(0.975); }
-.dial-btn:disabled { opacity: 0.7; }
+.dial-btn svg { width: 64px; height: 64px; color: var(--accent-strong); transition: color 240ms var(--ease), transform 180ms var(--ease); }
+.dial-btn:active { transform: scale(0.95); background: #151a20; border-color: var(--accent-line); }
+.dial-btn:active svg { transform: scale(0.92); }
+.dial-btn:disabled { opacity: 0.8; }
+.stage.busy .dial-btn { color: var(--accent-strong); border-color: var(--accent-line); }
+.stage.busy .dial-btn svg { opacity: 0.45; }
 .stage.live .dial-btn {
   color: var(--green);
-  background: var(--green-bg);
-  box-shadow: inset 0 0 0 1px var(--green-line), 0 0 0 8px rgb(95 176 140 / 0.06);
+  background: #101713;
+  border-color: var(--green-line);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    inset 0 0 48px rgb(40 160 110 / 0.16),
+    0 22px 48px rgb(0 0 0 / 0.5);
 }
-.stage.busy .dial-btn { color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
-.stage.fail .dial-btn { color: var(--red); box-shadow: inset 0 0 0 1px var(--red-line); }
-.dial-cap { font-size: 14px; font-weight: 600; color: var(--txt); }
+.stage.live .dial-btn svg { color: var(--green); }
+.stage.fail .dial-btn { color: var(--red); border-color: var(--red-line); }
+.dial-cap { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--txt); }
 .stage.live .dial-cap { color: var(--green); }
 
 .exit {
@@ -282,7 +371,27 @@ main {
   background: var(--bg1);
   border-top: 1px solid var(--line);
 }
+.tabbar .tab-ind {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: calc(var(--inset-b) + 4px);
+  left: 0;
+  width: 0;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 340ms var(--ease-smooth-out),
+    width 340ms var(--ease-smooth-out),
+    opacity 200ms var(--ease);
+}
+.tabbar.ind-ready .tab-ind { opacity: 1; }
 .tabbar button {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
   min-height: 44px;
@@ -293,8 +402,9 @@ main {
   gap: 3px;
   color: var(--txt3);
   font-size: 12px;
-  transition: color 140ms var(--ease);
+  transition: color 220ms var(--ease), transform 140ms var(--ease);
 }
+.tabbar button:active { transform: scale(0.96); }
 .tabbar button svg { width: 22px; height: 22px; }
 .tabbar button.on { color: var(--txt); }
 .tabbar button.on svg { color: var(--accent-strong); }
@@ -310,12 +420,13 @@ main {
   border-radius: var(--r-md);
   font-size: 15px;
   font-weight: 650;
-  transition: transform 120ms var(--ease), background-color 140ms var(--ease), opacity 140ms var(--ease);
+  transition: transform 160ms var(--ease), background-color 200ms var(--ease), opacity 200ms var(--ease);
 }
-.primary { background: var(--accent); color: #fff; }
-.primary:active { transform: scale(0.985); }
+.primary { background: var(--accent); color: #08111f; box-shadow: 0 1px 2px rgb(0 0 0 / 0.3); }
+.primary:active { transform: scale(0.985); background: var(--accent-hi); }
 .primary:disabled { opacity: 0.55; }
 .second { background: var(--panel); color: var(--txt); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.second:active { background: var(--panel-hi); transform: scale(0.985); }
 .chip {
   flex: 0 0 auto;
   min-height: 44px;
@@ -324,9 +435,9 @@ main {
   font-size: 13px;
   color: var(--txt2);
   box-shadow: inset 0 0 0 1px var(--line-strong);
-  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 140ms var(--ease);
 }
-.chip:active { background: rgb(255 255 255 / 0.05); }
+.chip:active { background: rgb(255 255 255 / 0.05); transform: scale(0.97); }
 .chip.brand { color: var(--accent-strong); box-shadow: inset 0 0 0 1px var(--accent-line); }
 .seg {
   display: flex;
@@ -380,7 +491,7 @@ main {
 .sp-body { display: flex; flex-direction: column; gap: 16px; }
 .read { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 0 2px; }
 .read-num { display: flex; align-items: baseline; gap: 8px; }
-.read-num b { font-size: 56px; font-weight: 650; letter-spacing: -0.035em; color: var(--txt); }
+.read-num b { font-family: var(--font-display); font-size: 56px; font-weight: 650; letter-spacing: -0.04em; color: var(--txt); }
 .read-num span { font-size: 16px; color: var(--txt2); }
 .read-cap { font-size: 13px; color: var(--txt2); }
 .read-peak { font-size: 12px; color: var(--txt3); }
@@ -400,6 +511,8 @@ main {
   min-height: 64px;
 }
 .dest.flat { min-height: 56px; }
+.dest { transition: background-color 180ms var(--ease), transform 160ms var(--ease); }
+.dest:active { background: var(--panel-hi); transform: scale(0.995); }
 .dest .k { grid-column: 1; font-size: 12px; line-height: 1.3; color: var(--txt3); }
 .dest .v { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; min-width: 0; }
 .dest .v .chev { margin-inline-start: auto; }
@@ -425,16 +538,40 @@ main {
   padding: 8px 2px;
   line-height: 1.25;
   background: var(--panel);
-  transition: background-color 140ms var(--ease);
+  transition: background-color 180ms var(--ease);
 }
 .sstat:active { background: var(--panel-hi); }
 .sstat i { font-style: normal; font-size: 12px; line-height: 1.25; color: var(--txt3); }
-.sstat b { font-size: 16px; font-weight: 650; color: var(--txt); }
+.sstat b { font-family: var(--font-display); font-size: 16px; font-weight: 650; color: var(--txt); }
 .sstat span { font-size: 12px; line-height: 1.25; color: var(--txt3); }
 .sstat:disabled { opacity: 0.55; }
 .hint { min-height: 18px; font-size: 12px; color: var(--txt3); text-align: center; }
 .run { display: flex; flex-direction: column; gap: 8px; }
 .run .primary { height: auto; min-height: 52px; padding: 12px 16px; line-height: 1.2; }
+.run.measuring .primary {
+  position: relative;
+  overflow: hidden;
+  opacity: 1;
+  background: var(--accent-bg);
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.run.measuring .primary:disabled { opacity: 1; }
+.run.measuring .primary::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34%;
+  height: 2px;
+  background: var(--accent-strong);
+  animation: run-sweep 2s var(--ease) infinite;
+}
+@keyframes run-sweep {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(390%); }
+}
+.run .second { animation: toast-in 220ms var(--ease-smooth-out) both; }
 .rowlink {
   display: flex;
   align-items: center;
@@ -447,6 +584,8 @@ main {
   box-shadow: inset 0 0 0 1px var(--line);
   text-align: start;
 }
+.rowlink { transition: background-color 180ms var(--ease), transform 160ms var(--ease); }
+.rowlink:active { background: var(--panel-hi); transform: scale(0.995); }
 .rowlink .rl-t { font-size: 14px; font-weight: 600; color: var(--txt); }
 .rowlink .rl-s { flex: 1; min-width: 0; font-size: 12px; color: var(--txt3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -470,7 +609,7 @@ main {
   background: var(--panel);
 }
 .best .b span { font-size: 12px; color: var(--txt3); }
-.best .b b { font-size: 16px; font-weight: 650; color: var(--txt); }
+.best .b b { font-family: var(--font-display); font-size: 16px; font-weight: 650; color: var(--txt); }
 .best .b i { font-style: normal; font-size: 12px; color: var(--txt3); }
 .hist-day { padding: 14px 2px 8px; font-size: 12px; color: var(--txt3); }
 .hist-list { display: flex; flex-direction: column; }
@@ -488,7 +627,7 @@ main {
 .hrow .h-time { font-size: 13px; font-weight: 600; color: var(--txt); }
 .hrow .h-tgt { font-size: 12px; color: var(--txt3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hrow .h-fig { display: flex; align-items: baseline; gap: 4px; }
-.hrow .h-fig b { font-size: 16px; font-weight: 650; color: var(--txt); }
+.hrow .h-fig b { font-family: var(--font-display); font-size: 16px; font-weight: 650; color: var(--txt); }
 .hrow .h-fig i { font-style: normal; font-size: 12px; color: var(--txt3); }
 .hrow .h-sub { font-size: 12px; color: var(--txt3); }
 .hrow .h-del {
@@ -530,9 +669,14 @@ main {
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px var(--line-strong);
   color: transparent;
+  transition: background-color 200ms var(--ease), box-shadow 200ms var(--ease), color 200ms var(--ease);
 }
 .opt .check svg { width: 13px; height: 13px; }
 .opt[aria-selected="true"] .check { background: var(--accent-bg); box-shadow: inset 0 0 0 1px var(--accent-line); color: var(--accent-strong); }
+.opt[aria-selected="true"] .check svg { animation: check-in 220ms var(--ease-smooth-out) both; }
+@keyframes check-in { from { transform: scale(0.7); } to { transform: scale(1); } }
+.opt { transition: background-color 180ms var(--ease); }
+.opt:active { background: var(--panel-hi); }
 .apps-list.mode-all .opt .check { opacity: 0.35; }
 
 /* ---------------------------------------------------------------- settings */
@@ -579,7 +723,9 @@ main {
   border-radius: var(--r-md);
   background: var(--panel-hi);
   box-shadow: 0 14px 34px rgb(0 0 0 / 0.55), inset 0 0 0 1px var(--line-strong);
+  animation: toast-in 240ms var(--ease-smooth-out) both;
 }
+@keyframes toast-in { from { opacity: 0; } to { opacity: 1; } }
 .toast.err { box-shadow: 0 14px 34px rgb(0 0 0 / 0.55), inset 0 0 0 1px var(--red-line); }
 .toast.updb { box-shadow: 0 14px 34px rgb(0 0 0 / 0.55), inset 0 0 0 1px var(--accent-line); }
 .toast-i { flex: 0 0 auto; font-size: 14px; color: var(--red); }
@@ -598,7 +744,8 @@ main {
 }
 
 /* ---------------------------------------------------------------- sheet */
-.sheet-back { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.55); }
+.sheet-back { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.55); animation: veil-in 220ms ease both; }
+@keyframes veil-in { from { opacity: 0; } to { opacity: 1; } }
 .sheet {
   position: fixed;
   left: 0;
@@ -614,18 +761,19 @@ main {
   border-radius: var(--r-lg) var(--r-lg) 0 0;
   box-shadow: 0 -1px 0 var(--line-strong), 0 -24px 60px rgb(0 0 0 / 0.6);
   transform: translateY(102%);
-  transition: transform 240ms var(--ease);
+  transition: transform var(--duration-quick) var(--ease-smooth-out);
 }
-.sheet.open { transform: translateY(0); }
+.sheet.open { transform: translateY(0); transition-duration: var(--duration-fast); }
 .sheet-grip { width: 36px; height: 4px; border-radius: 999px; background: var(--line-strong); margin: 8px auto 0; flex: 0 0 auto; }
 .sheet-head { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 16px; flex: 0 0 auto; }
-.sheet-title { flex: 1; min-width: 0; font-size: 16px; font-weight: 650; color: var(--txt); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet-title { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 18px; font-weight: 650; letter-spacing: -0.02em; color: var(--txt); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sheet-search { margin: 0 16px 8px; flex: 0 0 auto; }
 .sheet-list {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   padding: 0 16px calc(16px + var(--safe-b));
+  scrollbar-width: none;
 }
 .sheet-list .grp { padding: 14px 2px 4px; font-size: 12px; color: var(--txt3); }
 .sheet-list .grp:first-child { padding-top: 4px; }
@@ -644,8 +792,20 @@ main {
 }
 .sheet-form input:focus { box-shadow: inset 0 0 0 1px var(--accent-line); }
 
+/* Very narrow phones: the four readings become a 2x2 grid instead of four
+   squeezed columns, and the route pill gives the domain less room. */
+@media (max-width: 350px) {
+  .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .head .title { font-size: 21px; }
+  .route { gap: 6px; padding-inline: 10px; font-size: 12px; }
+  .route .r-dom { max-width: 30vw; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .view.on, .toast, .sheet-back, .run .second { animation: none; }
   .sheet { transition: none; }
-  .icon-btn.spin svg { animation: none; }
-  .dial-btn, .primary { transition: none; }
+  .tabbar .tab-ind { transition: none; }
+  .stage.busy .dial::before, .run.measuring .primary::after, .icon-btn.spin svg { animation: none; }
+  .opt[aria-selected="true"] .check svg { animation: none; }
+  .dial-btn, .primary, .second, .chip, .dest, .rowlink, .route { transition: none; }
 }
