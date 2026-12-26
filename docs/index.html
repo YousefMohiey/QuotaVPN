@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuotaVPN: your gaming and streaming packages, used on purpose</title>
-<meta name="description" content="QuotaVPN is a personal VPN for Windows and Android that makes your traffic ride the data package you pick: gaming, streaming, or general quota. A fresh Windows install sets up its own card, and the interface runs live in your browser.">
+<meta name="description" content="QuotaVPN is a VPN for Windows and Android that writes the server name of the data package you pick into the handshake. Pick Gamerz or Streamerz, connect, and the session counts against that package. Free and open source.">
 <link rel="canonical" href="https://quotavpn.app/">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#06080c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuotaVPN">
 <meta property="og:title" content="QuotaVPN: your gaming and streaming packages, used on purpose">
-<meta property="og:description" content="A personal VPN for Windows and Android that puts the package you pick on the wire. Ready card on first launch, three transports, live demo in your browser.">
+<meta property="og:description" content="Play on the quota you picked. Free, open source, Windows and Android.">
 <meta property="og:url" content="https://quotavpn.app/">
 <meta property="og:image" content="https://quotavpn.app/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="QuotaVPN on Windows 0.7.7: the dark Home screen connected on the Gamerz package with the WE quota panel">
+<meta property="og:image:alt" content="QuotaVPN on Windows 0.7.7: the Home screen connected on the Gamerz package with the WE quota panel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="QuotaVPN">
-<meta name="twitter:description" content="Your gaming and streaming packages, used on purpose. Windows and Android, live demo in the browser.">
+<meta name="twitter:description" content="Your gaming and streaming packages, used on purpose. Windows and Android.">
 <meta name="twitter:image" content="https://quotavpn.app/assets/og.png">
-<meta name="twitter:image:alt" content="QuotaVPN for Windows and Android">
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.github.com">
 <link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json" id="app-schema">
 {
   "@context": "https://schema.org",
@@ -45,547 +45,884 @@
 </script>
 <style>
   @font-face {
-    font-family: "Manrope";
-    src: url("assets/fonts/manrope-latin.woff2") format("woff2");
-    font-weight: 400 800;
+    font-family: "Switzer";
+    src: url("assets/fonts/switzer-400.woff2") format("woff2");
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
-    font-family: "Manrope";
-    src: url("assets/fonts/manrope-latin-ext.woff2") format("woff2");
-    font-weight: 400 800;
+    font-family: "Switzer";
+    src: url("assets/fonts/switzer-500.woff2") format("woff2");
+    font-weight: 500;
     font-style: normal;
     font-display: swap;
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
   }
   @font-face {
-    font-family: "Geist Mono";
-    src: url("assets/fonts/geist-mono-latin.woff2") format("woff2");
-    font-weight: 400 600;
+    font-family: "Switzer";
+    src: url("assets/fonts/switzer-600.woff2") format("woff2");
+    font-weight: 600;
     font-style: normal;
     font-display: swap;
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face {
-    font-family: "Geist Mono";
-    src: url("assets/fonts/geist-mono-latin-ext.woff2") format("woff2");
-    font-weight: 400 600;
-    font-style: normal;
-    font-display: swap;
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
   }
 
-  /* QuotaVPN site. One system: the app's flat dark surfaces, one accent for
-     action, Manrope for text, Geist Mono for data. Simple on purpose. */
-  :root{
-    color-scheme: dark;
-    --bg:#000000; --panel:#181818; --panel-hover:#1f1f1f; --field:#1f1f1f;
-    --line:rgb(255 255 255 / .09); --line-strong:rgb(255 255 255 / .15);
-    --txt:#fafafa; --txt2:#b3b3b3; --txt3:#8a8a8a;
-    --brand:#1a72e8; --brand-strong:#8fb6f4;
-    --brand-bg:color-mix(in srgb, var(--brand) 14%, transparent);
-    --brand-line:color-mix(in srgb, var(--brand) 38%, transparent);
-    --on-brand:#ffffff;
-    --ease:cubic-bezier(.22, 1, .36, 1);
-    --shell:1200px;
-    --font-ui:"Manrope", "Inter", "Segoe UI", system-ui, sans-serif;
-    --font-mono:"Geist Mono", ui-monospace, Consolas, monospace;
+  :root {
+    --bg: #06080c;
+    --bg2: #0b1018;
+    --surface: #101620;
+    --field: #04060a;
+    --ink: #f3f6fb;
+    --muted: #93a0b4;
+    --line: #1e2836;
+    --accent: #2f6fe6;
+    --accent-deep: #255bd0;
+    --mint: #45d59b;
+    --amber: #e9b25c;
+    --r: 4px;
+    --m: 32px;
+    --fs-s: 0.9375rem;
+    --fs-b: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --fs-l: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+    --fs-h: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
+    --fs-xl: clamp(2.5rem, 1.4rem + 4.2vw, 5rem);
   }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%; scroll-padding-top:78px}
-  @media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
-  body{margin:0; background:var(--bg); color:var(--txt); font:16px/1.6 var(--font-ui);
-    font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; caret-color:var(--brand-strong); overflow-x:hidden}
-  ::selection{background:var(--brand); color:#fff}
-  ::-webkit-scrollbar{width:12px; height:12px}
-  ::-webkit-scrollbar-track{background:var(--bg)}
-  ::-webkit-scrollbar-thumb{background:#272727; border:3px solid var(--bg); border-radius:8px}
-  ::-webkit-scrollbar-thumb:hover{background:#363636}
-  :focus-visible{outline:2px solid var(--brand-strong); outline-offset:3px; border-radius:6px}
-  a{color:inherit; text-decoration:none}
-  img{max-width:100%; height:auto; display:block}
-  h1,h2,h3,p,ul,figure{margin:0}
-  ul{padding:0; list-style:none}
-  .shell{max-width:var(--shell); margin:0 auto; padding:0 clamp(20px, 3.4vw, 40px)}
-  .mono{font-family:var(--font-mono)}
-  .ic{display:inline-grid; place-items:center; flex:none}
-  .ic svg{width:18px; height:18px; fill:currentColor; display:block}
-  .skip{position:absolute; left:-9999px; top:12px; z-index:60; padding:10px 16px;
-    border-radius:12px; background:var(--brand); color:#fff; font-weight:600; font-size:14px}
-  .skip:focus{left:16px}
-  .sent{position:absolute; top:0; left:0; width:1px; height:9px; pointer-events:none}
+  @media (max-width: 720px) { :root { --m: 16px; } }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Switzer", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: var(--fs-b);
+    line-height: 1.5;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 3px solid #7aa7ff; outline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; left: -9999px; top: 0; z-index: 99; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r); font-size: 15px; }
+  .skip:focus { left: 16px; top: 12px; }
+  .sent { position: absolute; top: 0; left: 0; width: 1px; height: 9px; pointer-events: none; }
+  .shell { width: 100%; max-width: 1440px; margin: 0 auto; padding-left: var(--m); padding-right: var(--m); }
+
+  /* motion layer */
+  html.js .rv { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+  html.js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
 
   /* header */
-  .hdr{position:sticky; top:0; z-index:40; background:rgb(0 0 0 / .86); backdrop-filter:blur(16px) saturate(140%);
-    border-bottom:1px solid transparent; transition:border-color .25s var(--ease), background .25s var(--ease)}
-  .hdr.stuck{border-bottom-color:var(--line); background:rgb(0 0 0 / .95)}
-  .hdr-in{display:flex; align-items:center; gap:clamp(14px, 2vw, 30px); height:66px; transition:height .25s var(--ease)}
-  .hdr.stuck .hdr-in{height:58px}
-  .brand{display:flex; align-items:center; gap:10px; flex:none}
-  .brand img{width:28px; height:28px; border-radius:8px}
-  .brand .name{font-size:15px; font-weight:700; letter-spacing:-.015em}
-  .hdr nav{display:flex; align-items:center; gap:clamp(16px, 2vw, 28px); font-size:13.5px; color:var(--txt2); margin-left:auto}
-  .hdr nav a{padding:6px 0; transition:color .18s var(--ease)}
-  .hdr nav a:hover{color:var(--txt)}
-  .hdr .cta{flex:none}
-  .hdr .ico-apk{display:none}
-  .hdr .cta[data-mode="apk"] .ico-win{display:none}
-  .hdr .cta[data-mode="apk"] .ico-apk{display:block}
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 64px; transition: background .25s ease; }
+  .hdr.stuck { background: var(--bg); }
+  .hdr-in { display: flex; align-items: center; gap: 24px; height: 64px; max-width: 1440px; margin: 0 auto; padding: 0 var(--m); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand img { width: 30px; height: 30px; border-radius: 6px; }
+  .hdr nav { margin-left: auto; display: flex; gap: 26px; }
+  .hdr nav a { font-size: 15px; color: var(--muted); text-decoration: none; transition: color .2s ease; }
+  .hdr nav a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: var(--r); font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .btn.solid { background: var(--accent); color: #fff; transition: background .2s ease, transform .15s ease; }
+  .btn.solid:hover { background: var(--accent-deep); }
+  .btn.solid:active { transform: translateY(1px); }
+  @media (max-width: 980px) { .hdr nav { display: none; } .hdr .btn { margin-left: auto; } }
 
-  /* buttons */
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 20px;
-    border-radius:12px; font:inherit; font-size:14.5px; font-weight:600; border:1px solid transparent; cursor:pointer;
-    white-space:nowrap; letter-spacing:-.005em;
-    transition:transform 160ms var(--ease), background 180ms var(--ease), border-color 180ms var(--ease), filter 180ms var(--ease)}
-  .btn:active{transform:scale(.97)}
-  .btn.fill{background:var(--brand); color:var(--on-brand)}
-  .btn.fill:hover{filter:brightness(1.1)}
-  .btn.line{background:rgb(255 255 255 / .03); border-color:var(--line); color:var(--txt)}
-  .btn.line:hover{background:rgb(255 255 255 / .055); border-color:var(--line-strong)}
-  .btn.sm{height:36px; padding:0 13px; font-size:13px; border-radius:10px}
-  .btn .brand-ico{width:16px; height:16px; fill:currentColor; flex:none}
-  @media (prefers-reduced-motion: reduce){ .btn:active{transform:none} }
-
-  /* hero */
-  .hero{padding-top:clamp(44px, 6vw, 84px); padding-bottom:clamp(54px, 7vw, 92px)}
-  .hero h1{font-size:clamp(44px, 5.8vw, 86px); line-height:.98; letter-spacing:-.04em; font-weight:700;
-    margin:0; text-wrap:balance; max-width:16ch}
-  .hero h1 span{display:block; color:var(--txt3)}
-  .hero-sub{display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(0, .88fr);
-    gap:24px clamp(32px, 5vw, 72px); align-items:end; margin-top:clamp(24px, 3vw, 38px)}
-  .hero .lead{color:var(--txt2); font-size:clamp(15.5px, 1.15vw, 17px); line-height:1.62; max-width:46ch; text-wrap:pretty}
-  .hero-act{display:flex; flex-direction:column; align-items:flex-start; gap:14px}
-  .hero-btns{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-  .hero .meta{color:var(--txt3); font-size:12.5px; line-height:1.6}
-  .hero .meta b{color:var(--txt2); font-weight:600}
-  .hero .meta .mono{font-size:11.5px; color:var(--txt2)}
-  .hero .meta [data-win-size], .hero .meta [data-apk-size], .hero .meta .mono{white-space:nowrap}
-  .hero-shot{margin-top:clamp(34px, 4.4vw, 54px)}
-
-  /* window */
-  .frame{border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--panel)}
-  .frame .chrome{height:38px; display:flex; align-items:center; gap:8px; padding:0 0 0 12px;
-    border-bottom:1px solid var(--line); background:var(--panel)}
-  .frame .chrome .cap-ico{width:16px; height:16px; border-radius:4px; flex:none}
-  .frame .chrome .title{font-size:12px; color:var(--txt2)}
-  .frame .chrome .cap-btns{margin-left:auto; display:flex; align-items:stretch; align-self:stretch; color:var(--txt2)}
-  .frame .chrome .cap-btns span{width:42px; display:grid; place-items:center}
-  .frame .chrome .cap-btns svg{display:block; opacity:.7}
-  .frame.shot > img{width:100%; height:auto; display:block}
-
-  /* how it works */
-  .band{background:var(--panel); border-block:1px solid var(--line); padding-block:clamp(50px, 6vw, 84px)}
-  .how-head{display:flex; align-items:baseline; justify-content:space-between; gap:14px 36px; flex-wrap:wrap; margin-bottom:clamp(24px, 2.8vw, 34px)}
-  .how-head h2{font-size:clamp(28px, 3.2vw, 42px); line-height:1.08; letter-spacing:-.032em; font-weight:700; text-wrap:balance}
-  .how-head p{color:var(--txt2); font-size:14.5px; line-height:1.6; max-width:44ch}
-  .steps{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border-top:1px solid var(--line)}
-  .step{padding:24px 26px 2px 0}
-  .step + .step{border-left:1px solid var(--line); padding-left:26px}
-  .step:last-child{padding-right:0}
-  .step-head{display:flex; align-items:center; gap:10px}
-  .step-head .ic{color:var(--brand-strong)}
-  .step h3{font-size:15.5px; font-weight:700; letter-spacing:-.012em}
-  .step p{margin-top:8px; color:var(--txt2); font-size:13.5px; line-height:1.6; max-width:35ch}
-  .under-row{margin-top:26px; padding-top:18px; border-top:1px solid var(--line); color:var(--txt2); font-size:13px; line-height:1.62; max-width:84ch}
-
-  /* sections */
-  .sec{padding-block:clamp(64px, 8vw, 106px)}
-  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px 44px; flex-wrap:wrap; margin-bottom:clamp(22px, 2.6vw, 32px)}
-  .sec-head h2{font-size:clamp(30px, 3.6vw, 50px); line-height:1.06; letter-spacing:-.034em; font-weight:700; text-wrap:balance}
-  .sec-head p{max-width:38ch; color:var(--txt2); font-size:14.5px; line-height:1.6; padding-bottom:4px}
-  .stage-win{position:relative; width:100%; aspect-ratio:1280 / 800; background:var(--bg); overflow:hidden}
-  .stage-win iframe{position:absolute; top:0; left:0; width:1280px; height:800px; border:0;
-    transform-origin:top left; transform:scale(var(--s, 1)); opacity:0; transition:opacity .45s var(--ease)}
-  .stage-win.ready iframe{opacity:1}
-  .stage-win .still{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
-  .stage-win.ready .still, .stage-win.solid .still{display:none}
-  .touch-note{display:none; margin-top:10px; font-size:12.5px; color:var(--txt3)}
-  .frame-foot{display:flex; align-items:center; gap:14px; margin-top:14px; flex-wrap:wrap}
-  .open{display:inline-flex; align-items:center; gap:5px; font-size:13px; color:var(--txt2);
-    border-bottom:1px solid var(--line-strong); padding-bottom:2px; width:max-content;
-    transition:color .18s var(--ease), border-color .18s var(--ease)}
-  .open:hover{color:var(--txt); border-color:var(--brand-strong)}
-  .open svg{width:12px; height:12px; fill:currentColor}
-
-  /* download */
-  .dl-sec{padding-block:clamp(64px, 8vw, 104px) clamp(46px, 5.4vw, 70px); border-top:1px solid var(--line)}
-  .dl-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px 44px; flex-wrap:wrap; margin-bottom:clamp(24px, 3vw, 36px)}
-  .dl-head h2{font-size:clamp(32px, 4vw, 56px); line-height:1.05; letter-spacing:-.035em; font-weight:700; text-wrap:balance}
-  .dl-head p{max-width:40ch; color:var(--txt2); font-size:14.5px; line-height:1.62; padding-bottom:4px}
-  .dl-head p a{color:var(--txt); border-bottom:1px solid var(--line-strong); padding-bottom:1px}
-  .dl-head p a:hover{border-color:var(--brand-strong)}
-  .dl-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden}
-  .dl-tile{position:relative; display:flex; flex-direction:column; gap:8px; padding:clamp(24px, 3vw, 36px); background:var(--panel); min-height:196px; transition:background .22s var(--ease)}
-  .dl-tile:hover{background:var(--panel-hover)}
-  .dl-tile:active{transform:scale(.995)}
-  .tile-top{display:flex; align-items:center; gap:9px; color:var(--txt2); margin-bottom:14px}
-  .tile-top svg{width:22px; height:22px; fill:currentColor}
-  .tile-os{font:500 11px/1.3 var(--font-mono); letter-spacing:.09em; text-transform:uppercase; color:var(--txt3)}
-  .tile-title{font-size:clamp(20px, 2.2vw, 26px); font-weight:700; letter-spacing:-.02em; line-height:1.2}
-  .tile-meta{font-size:12.5px; color:var(--txt2); line-height:1.5}
-  .tile-meta .mono{font-size:11.5px}
-  .tile-arrow{position:absolute; right:clamp(22px, 2.8vw, 34px); bottom:clamp(22px, 2.8vw, 34px); width:34px; height:34px;
-    display:grid; place-items:center; border-radius:10px; border:1px solid var(--line); color:var(--txt2);
-    transition:border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease)}
-  .tile-arrow svg{width:16px; height:16px; fill:currentColor}
-  .dl-tile:hover .tile-arrow{border-color:var(--brand-line); background:var(--brand-bg); color:var(--brand-strong)}
-
-  /* footer */
-  footer{border-top:1px solid var(--line); background:var(--bg)}
-  footer .in{display:flex; align-items:center; gap:10px 22px; padding-block:24px; flex-wrap:wrap; font-size:12.5px; color:var(--txt3)}
-  footer .brand{display:flex; align-items:center; gap:9px; color:var(--txt2)}
-  footer .brand img{width:20px; height:20px; border-radius:6px}
-  footer .sp{flex:1}
-  footer a{transition:color .18s var(--ease)}
-  footer a:hover{color:var(--txt)}
-
-  /* entrance once, reduced motion respected */
-  @keyframes heroIn{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
-  @media (prefers-reduced-motion: no-preference){
-    .rise{animation:heroIn .75s var(--ease) both}
-    .rise.d1{animation-delay:.03s}
-    .rise.d2{animation-delay:.09s}
-    .rise.d3{animation-delay:.15s}
-    .rise.d4{animation-delay:.22s}
+  /* hero: sentence split by a reel */
+  .hero-reel { position: relative; }
+  .reel-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 35vw) minmax(0, 1fr);
+    align-items: center;
+    min-height: 100svh;
+    padding: 92px var(--m) 36px;
   }
-  @media (prefers-reduced-motion: reduce){
-    .rise{animation:none}
-    .btn, .dl-tile, .open{transition:none}
-    html{scroll-behavior:auto}
+  .reel-h1 { display: contents; margin: 0; }
+  .hl { font-size: var(--fs-h); font-weight: 600; letter-spacing: -0.035em; line-height: 0.98; color: var(--ink); }
+  .hl.left { grid-column: 1; justify-self: start; text-align: left; }
+  .hl.right { grid-column: 3; justify-self: end; text-align: right; }
+  .reel-window { grid-column: 2; width: 100%; position: relative; overflow: hidden; }
+  .reel-track { display: grid; gap: 24px; }
+  .rframe { aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: var(--surface); position: relative; }
+  .rframe.ui { display: flex; flex-direction: column; justify-content: center; }
+  .rframe:not(:first-child) { display: none; }
+  .rframe img { width: 100%; height: 100%; object-fit: cover; }
+  .reel-foot { position: absolute; left: var(--m); bottom: 32px; margin: 0; max-width: 32ch; font-size: 17px; line-height: 1.45; color: var(--muted); }
+
+  .hero-reel.pinned { height: calc(100svh + 260vh); }
+  .hero-reel.pinned .reel-stage { position: sticky; top: 0; height: 100svh; }
+  .hero-reel.pinned .reel-window { height: calc(35vw * 0.5625 + 168px); overflow: hidden; }
+  .hero-reel.pinned .reel-track { display: flex; flex-direction: column; gap: 24px; position: absolute; left: 0; right: 0; top: 0; will-change: transform; transition: transform .55s cubic-bezier(.22, .61, .36, 1); }
+  .hero-reel.pinned .rframe:not(:first-child) { display: block; }
+  @media (prefers-reduced-motion: reduce) { .hero-reel.pinned .reel-track { transition: none; } }
+
+  @media (max-width: 980px), (prefers-reduced-motion: reduce) {
+    .hero-reel, .hero-reel.pinned { height: auto; }
+    .reel-stage, .hero-reel.pinned .reel-stage {
+      display: flex; flex-direction: column; align-items: stretch; gap: 16px;
+      min-height: 0; position: static; height: auto; padding: 84px var(--m) 28px;
+    }
+    .hl { font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1; }
+    .hl.left { order: 1; align-self: flex-start; }
+    .reel-window, .hero-reel.pinned .reel-window { order: 2; height: auto; width: 100%; overflow: visible; }
+    .reel-track, .hero-reel.pinned .reel-track { display: block; position: static; transform: none !important; }
+    .rframe { aspect-ratio: 16 / 9; }
+    .rframe:not(:first-child), .hero-reel.pinned .rframe:not(:first-child) { display: none; }
+    .hl.right { order: 3; align-self: flex-end; text-align: right; }
+    .reel-foot { position: static; order: 4; max-width: 42ch; font-size: 16px; }
   }
 
-  @media (max-width:1000px){
-    .hero-sub{grid-template-columns:1fr; align-items:start; gap:22px}
+  /* data-ui fragments: the product's own conventions live inside */
+  .ui {
+    background: #0c1118; border: 1px solid #1f2a39; /* taste-skill-ignore: product fragment */ border-radius: 12px; color: var(--ink);
+    font-size: 14px; line-height: 1.35; padding: 18px 20px; width: 100%;
   }
-  @media (max-width:900px){
-    .hdr nav{display:none}
-    .hdr .cta{margin-left:auto}
-    .steps{grid-template-columns:1fr}
-    .step{padding:20px 0 4px}
-    .step + .step{border-left:0; border-top:1px solid var(--line); padding-left:0; padding-top:20px}
-    .step p{max-width:56ch}
+  .ui .frow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; }
+  .ui .fhead { font-size: 13px; color: var(--muted); }
+  .ui .fright { color: var(--muted); }
+  .ui b { font-weight: 500; }
+  .ui .chip { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: #182233; color: var(--muted); }
+  .ui .chip.ok { background: rgba(69, 213, 155, .14); color: var(--mint); }
+  .ui .fnote { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.4; }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+  .picks.v { grid-template-columns: 1fr; }
+  .pick { border: 1px solid #243042; /* taste-skill-ignore: product fragment */ border-radius: 9px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; background: #0f151e; }
+  .pick.on { border-color: #3d6fd6; background: #12213c; }
+  .pname { font-size: 15px; font-weight: 600; }
+  .psub { font-size: 13px; color: var(--muted); }
+  .plist { font-size: 13px; color: var(--muted); }
+  .qbig { display: flex; align-items: baseline; gap: 8px; padding: 4px 0 2px; }
+  .qbig b { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+  .qbig span { font-size: 13px; color: var(--muted); }
+  .qline { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 9px; }
+  .qline em { font-style: normal; }
+  .qtrack { height: 6px; background: #18222f; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+  .qtrack i { display: block; height: 100%; background: #4b86f5; }
+  .dialbtn {
+    align-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; width: 132px; height: 132px; border-radius: 50%; border: 2px solid #2c665b;
+    background: #0a1411; color: var(--mint); font-size: 14px; font-weight: 500; cursor: pointer;
+    user-select: none; margin: 8px auto 14px; transition: background .2s ease, border-color .2s ease, transform .15s ease;
   }
-  @media (max-width:760px){
-    .hero{padding-top:32px}
-    .hero h1{font-size:clamp(39px, 10.4vw, 52px); max-width:none}
-    .hero-btns{flex-direction:column; align-items:stretch; width:100%}
-    .hero-btns .btn{width:100%}
-    .hero-shot .chrome{display:none}
-    .stage-win{aspect-ratio:auto; height:auto}
-    .stage-win iframe{display:none}
-    .stage-win .still, .stage-win.ready .still, .stage-win.solid .still{display:block; position:static; width:100%; height:auto}
-    .touch-note{display:block}
-    .sec-head h2, .dl-head h2{font-size:clamp(28px, 7.6vw, 38px)}
-    .dl-grid{grid-template-columns:1fr}
-    .dl-tile{min-height:176px}
+  .dialbtn:hover { background: #0d1d18; }
+  .dialbtn:active { transform: scale(.98); }
+  .dialbtn svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; }
+  .dialbtn.on { background: #0f2a22; border-color: var(--mint); }
+  .seg { display: flex; border: 1px solid #243042; /* taste-skill-ignore: product fragment */ border-radius: 8px; overflow: hidden; margin-top: 8px; }
+  .seg span { flex: 1; text-align: center; font-size: 13px; padding: 7px 0; color: var(--muted); }
+  .seg span.on { background: #182a4a; color: var(--ink); }
+
+  /* how it works: drag through the stages */
+  .stages { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 78svh; }
+  .stage-left { background: var(--bg); padding: clamp(48px, 7vw, 110px) var(--m) 130px; display: flex; flex-direction: column; }
+  .stage-right { background: var(--bg2); padding: clamp(40px, 5vw, 80px) var(--m) 140px; display: flex; align-items: center; justify-content: center; }
+  .stage-clause { margin: 0; font-size: var(--fs-h); font-weight: 600; letter-spacing: -0.035em; line-height: 1; max-width: 11ch; }
+  .stage-clause .cl { display: none; }
+  .stage-clause .cl.on { display: block; }
+  .stage-sub { margin: 24px 0 0; max-width: 36ch; font-size: 17px; line-height: 1.5; color: var(--muted); }
+  .stage-sub .cl { display: none; }
+  .stage-sub .cl.on { display: block; }
+  .frag-stage { display: grid; place-items: center; width: 100%; max-width: 440px; min-height: 330px; }
+  .sfrag { grid-area: 1 / 1; width: 100%; max-width: 440px; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
+  .sfrag.on { opacity: 1; visibility: visible; }
+  .stage-ctrl { position: absolute; left: var(--m); right: var(--m); bottom: 26px; z-index: 5; }
+  .slider { position: relative; height: 32px; }
+  .strack { position: absolute; left: 16px; right: 16px; top: 50%; transform: translateY(-50%); height: 8px; background: #1c2534; border-radius: 2px; overflow: hidden; }
+  .sfill { height: 100%; background: var(--ink); width: 0%; }
+  input.srange { position: absolute; inset: 0; width: 100%; height: 32px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+  input.srange::-webkit-slider-runnable-track { height: 32px; background: transparent; }
+  input.srange::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 32px; height: 32px; border-radius: var(--r); background: var(--accent); border: 0; cursor: grab; }
+  input.srange::-moz-range-track { height: 32px; background: transparent; }
+  input.srange::-moz-range-thumb { width: 32px; height: 32px; border-radius: var(--r); background: var(--accent); border: 0; cursor: grab; }
+  input.srange:active::-webkit-slider-thumb { cursor: grabbing; }
+  .snames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .sname { background: none; border: 0; padding: 6px 0; font: inherit; font-size: 16px; color: var(--muted); text-align: left; cursor: pointer; transition: color .2s ease; }
+  .sname:hover { color: var(--ink); }
+  .sname[aria-current="true"] { color: var(--ink); font-weight: 500; }
+  @media (max-width: 820px) {
+    .stages { display: flex; flex-direction: column; min-height: 0; }
+    .stage-left { order: 3; padding: 32px var(--m) 36px; }
+    .stage-right { order: 1; min-height: 46svh; padding: 48px var(--m) 104px; }
+    .stage-ctrl { order: 2; position: static; padding: 0 var(--m); margin-top: -44px; }
+    .snames { grid-template-columns: 1fr 1fr; gap: 4px 16px; }
   }
-  .btn, .dl-tile, .hdr nav a, footer a, .open{touch-action:manipulation}
+
+  /* features: panel with margin notes */
+  .features { padding: clamp(110px, 12vw, 180px) 0; }
+  .feat-stage { position: relative; max-width: 1440px; margin: 0 auto; padding: 0 var(--m); height: 660px; }
+  .feat-h { position: absolute; top: 0; right: calc(50% + 214px); width: min(38%, 420px); margin: 0; text-align: right; font-size: var(--fs-h); font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+  .feat-panel { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 380px; height: auto; }
+  .feat-panel.ui { padding: 26px 20px 28px; }
+  .side-top { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+  .side-top img { width: 30px; height: 30px; border-radius: 7px; }
+  .side-top b { font-size: 17px; font-weight: 600; }
+  .side-top em { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+  .side { list-style: none; margin: 30px 0 0; padding: 0; }
+  .side li { display: flex; align-items: center; gap: 12px; height: 68px; padding: 0 14px; border-radius: 10px; font-size: 17px; font-weight: 500; color: var(--ink); transition: background .2s ease, color .2s ease; }
+  .side li.def { background: #1a2230; }
+  .side svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--muted); stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .side li.def svg { color: #7aa7ff; }
+  .feat-notes { display: contents; }
+  .note { position: absolute; width: 24ch; margin: 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+  .note b { display: block; font-size: 18px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+  .note.nl { right: calc(50% + 214px); text-align: right; }
+  .note.nr { left: calc(50% + 214px); text-align: left; }
+  .note:focus-visible { outline: 3px solid #7aa7ff; outline-offset: 4px; border-radius: 2px; }
+  .feat-stage.focused .side li { color: var(--muted); }
+  .feat-stage.focused .side li.lit { color: var(--ink); background: #1c2637; }
+  .feat-stage.focused .side li.lit svg { color: #7aa7ff; }
+  @media (max-width: 1000px) {
+    .feat-stage { position: static; height: auto; display: flex; flex-direction: column; gap: 28px; }
+    .feat-h { position: static; width: auto; max-width: none; text-align: left; }
+    .feat-panel { position: static; transform: none; width: min(100%, 380px); margin: 0 auto; }
+    .feat-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .note { position: static !important; width: auto; text-align: left !important; }
+    .note b { font-size: 17px; }
+  }
+  @media (max-width: 620px) {
+    .feat-notes { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  /* showcase: input half, output half */
+  .io { display: grid; grid-template-columns: 1fr 1fr; }
+  .io-left { background: var(--field); min-height: 90svh; padding: 30svh var(--m) 32px; display: flex; flex-direction: column; }
+  .io-right { background: var(--bg2); min-height: 90svh; padding: 30svh var(--m) 32px; display: flex; flex-direction: column; }
+  .io-copy { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
+  .io-input {
+    width: min(100%, 34ch); background: var(--surface); border: 0; border-radius: var(--r); color: var(--ink);
+    font: inherit; font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.625rem); font-weight: 500; letter-spacing: -0.01em;
+    padding: 14px 16px; transition: background .2s ease;
+  }
+  .io-input:hover { background: #161e2b; }
+  .io-hint { margin: 12px 0 0; font-size: 15px; color: var(--muted); max-width: 30ch; }
+  .io-out { width: min(100%, 520px); }
+  .io-out .out-k { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.01em; }
+  .io-out .out-pkg { display: block; font-size: var(--fs-h); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; color: var(--mint); margin: 2px 0 14px; }
+  .io-out.is-none .out-pkg { color: var(--amber); }
+  .io-out .out-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; font-size: 14px; color: var(--muted); }
+  .io-out .out-row b { color: var(--ink); font-weight: 500; }
+  .io-out .out-row b.mono { font-size: 13px; }
+  .io-out .out-note { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+  .io-h { margin: auto 0 0; padding-top: 40px; font-size: var(--fs-h); font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; }
+  .io-hl { text-align: left; }
+  .io-hr { text-align: right; }
+  @media (max-width: 820px) {
+    .io { grid-template-columns: 1fr; }
+    .io-left, .io-right { min-height: 0; padding: 44px var(--m) 30px; }
+    .io-h { margin-top: 56px; padding-top: 0; }
+    .io-input { font-size: 1.375rem; }
+  }
+
+  /* included names: one quiet row */
+  .names { padding: 120px 0; }
+  .names-in { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+  .names-lead { margin: 0; font-size: 18px; color: var(--ink); max-width: 20ch; flex: 0 0 auto; }
+  .names-row { list-style: none; margin: 0; padding: 0; display: flex; flex: 1; justify-content: space-between; gap: 24px; align-items: baseline; }
+  .names-row li { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  @media (max-width: 820px) {
+    .names { padding: 72px 0; }
+    .names-in { display: block; }
+    .names-lead { margin-bottom: 28px; }
+    .names-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; }
+  }
+
+  /* faq */
+  .faq { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: clamp(110px, 12vw, 170px) var(--m); max-width: 1440px; margin: 0 auto; }
+  .faq-h { grid-column: 1 / 5; margin: 0; align-self: start; position: sticky; top: 96px; font-size: var(--fs-h); font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+  .faq-list { grid-column: 5 / 13; display: flex; flex-direction: column; gap: 8px; }
+  .fq { background: var(--surface); border-radius: var(--r); transition: background .2s ease; }
+  .fq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; padding: 16px 24px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
+  .fq summary::-webkit-details-marker { display: none; }
+  .fq summary::marker { content: ""; }
+  .fq summary:hover { background: rgba(255, 255, 255, .03); border-radius: var(--r); }
+  .fx { position: relative; width: 16px; height: 16px; flex: 0 0 auto; }
+  .fx::before, .fx::after { content: ""; position: absolute; background: currentColor; border-radius: 1px; }
+  .fx::before { left: 0; top: 6.5px; width: 16px; height: 3px; }
+  .fx::after { left: 6.5px; top: 0; width: 3px; height: 16px; transition: transform .2s ease; }
+  .fq[open] .fx::after { transform: rotate(90deg); }
+  .fq[open] { background: var(--accent); }
+  .fq[open] summary { color: #fff; }
+  .fq[open] summary:hover { background: transparent; }
+  .fq p { margin: 0; padding: 0 24px 22px; font-size: 17px; line-height: 1.5; max-width: 52ch; color: #fff; }
+  @media (max-width: 860px) {
+    .faq { display: block; }
+    .faq-h { position: static; margin-bottom: 28px; }
+    .fq summary { min-height: 64px; padding: 14px 20px; font-size: 18px; }
+    .fq p { padding: 0 20px 20px; font-size: 16px; }
+  }
+
+  /* closing sentence with the action in it */
+  .close { padding: clamp(120px, 14vw, 200px) 0 clamp(90px, 10vw, 130px); }
+  .close-h { margin: 0; font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.04em; line-height: 0.98; }
+  .close-btn { display: inline-block; margin-left: 0.14em; background: var(--accent); color: #fff; padding: 0.02em 0.16em 0.08em; border-radius: var(--r); text-decoration: none; transition: background .2s ease, transform .15s ease; }
+  .close-btn:hover { background: var(--accent-deep); }
+  .close-btn:active { transform: translateY(2px); }
+  .close-p { margin: 28px 0 0; font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 78ch; }
+  .close-p b { color: var(--ink); font-weight: 500; }
+  .close-p a { color: var(--ink); text-underline-offset: 3px; }
+  @media (max-width: 520px) {
+    .close-h { font-size: clamp(2.125rem, 9.6vw, 2.75rem); }
+  }
+
+  /* footer: the name at full width */
+  .foot { background: var(--bg2); padding-top: 56px; overflow: hidden; }
+  .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; }
+  .foot-nav a { color: var(--muted); text-decoration: none; transition: color .2s ease; }
+  .foot-nav a:hover { color: var(--ink); }
+  .foot-name { margin: 44px 0 0; font-size: clamp(3.5rem, 17.4vw, 15rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.78; color: var(--ink); white-space: nowrap; }
+  .foot-by { margin: 0; padding: 22px 0 26px; font-size: 15px; color: var(--muted); }
+  .foot-by a { color: var(--ink); text-underline-offset: 3px; }
 </style>
 </head>
 <body>
-<a class="skip" href="#demo">Skip to the live demo and downloads</a>
+<a class="skip" href="#how">Skip to content</a>
 <div class="sent" id="sent" aria-hidden="true"></div>
 
 <header class="hdr" id="hdr">
-  <div class="shell hdr-in">
+  <div class="hdr-in">
     <a class="brand" href="#top">
-      <img src="assets/icon.png" alt="" width="28" height="28">
-      <span class="name">QuotaVPN</span>
+      <img src="assets/icon.png" alt="" width="30" height="30">
+      <span>QuotaVPN</span>
     </a>
     <nav aria-label="Page">
       <a href="#how">How it works</a>
-      <a href="#demo">Live demo</a>
-      <a href="#download">Download</a>
+      <a href="#features">Inside</a>
+      <a href="app/index.html?v=7" target="_blank" rel="noopener">Live demo</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/YousefMohiey/QuotaVPN">GitHub</a>
     </nav>
-    <a class="btn line sm cta dl-win" id="hdrCta" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe" data-mode="win">
-      <svg class="ico-win" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.2 4.5v7.1H3V5.5Zm0 13 7.2 1v-7H3v6Zm8.4 1.2L21 21V12.6h-9.6v7.1ZM11.4 4.3 21 3v8.6h-9.6V4.3Z"/></svg>
-      <svg class="ico-apk" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.6 9.2h8.8c.3 0 .5.2.5.5v6.5c0 .8-.6 1.4-1.4 1.4h-.4v2.2a1.1 1.1 0 0 1-2.2 0v-2.2h-2.1v2.2a1.1 1.1 0 0 1-2.2 0v-2.2h-.4c-.8 0-1.4-.6-1.4-1.4v-6.5c0-.3.2-.5.5-.5Zm-2.3.1c.6 0 1.1.5 1.1 1.1v4.2a1.1 1.1 0 0 1-2.2 0V10.4c0-.6.5-1.1 1.1-1.1Zm13.4 0c.6 0 1.1.5 1.1 1.1v4.2a1.1 1.1 0 0 1-2.2 0V10.4c0-.6.5-1.1 1.1-1.1ZM15.1 4.3l.9-1.6a.3.3 0 0 0-.5-.3l-.9 1.6a5.6 5.6 0 0 0-5.2 0L8.5 2.4a.3.3 0 0 0-.5.3l.9 1.6A4.6 4.6 0 0 0 6.5 8h11a4.6 4.6 0 0 0-2.4-3.7Z"/></svg>
+    <a class="btn solid dl-win" id="hdrCta" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe" data-mode="win">
       <span class="lbl">Download</span>
     </a>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero shell">
-    <h1 class="rise d1">Play on the quota you picked.<span>Not the general one.</span></h1>
-    <div class="hero-sub">
-      <p class="lead rise d2">QuotaVPN puts your games and streams on the Gamerz or Streamerz package you pick instead of the general pool. A fresh Windows install sets up its own ready card on first launch, no account or approval.</p>
-      <div class="hero-act rise d3">
-        <div class="hero-btns">
-          <a class="btn fill dl-win" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe">
-            <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.2 4.5v7.1H3V5.5Zm0 13 7.2 1v-7H3v6Zm8.4 1.2L21 21V12.6h-9.6v7.1ZM11.4 4.3 21 3v8.6h-9.6V4.3Z"/></svg>
-            Download for Windows
-          </a>
-          <a class="btn line dl-apk" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN-mobile-signed.apk" title="Android APK direct download">
-            <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 9.2h8.8c.3 0 .5.2.5.5v6.5c0 .8-.6 1.4-1.4 1.4h-.4v2.2a1.1 1.1 0 0 1-2.2 0v-2.2h-2.1v2.2a1.1 1.1 0 0 1-2.2 0v-2.2h-.4c-.8 0-1.4-.6-1.4-1.4v-6.5c0-.3.2-.5.5-.5Zm-2.3.1c.6 0 1.1.5 1.1 1.1v4.2a1.1 1.1 0 0 1-2.2 0V10.4c0-.6.5-1.1 1.1-1.1Zm13.4 0c.6 0 1.1.5 1.1 1.1v4.2a1.1 1.1 0 0 1-2.2 0V10.4c0-.6.5-1.1 1.1-1.1ZM15.1 4.3l.9-1.6a.3.3 0 0 0-.5-.3l-.9 1.6a5.6 5.6 0 0 0-5.2 0L8.5 2.4a.3.3 0 0 0-.5.3l.9 1.6A4.6 4.6 0 0 0 6.5 8h11a4.6 4.6 0 0 0-2.4-3.7Z"/></svg>
-            Get the Android APK
-          </a>
+  <!-- HERO: the sentence is split by a passing reel -->
+  <section class="hero-reel" id="heroReel" aria-label="QuotaVPN">
+    <div class="reel-stage">
+      <h1 class="reel-h1">
+        <span class="hl left rv" style="--d:0s">Play on the</span>
+        <span class="hl right rv" style="--d:.1s">quota you picked.</span>
+      </h1>
+
+      <div class="reel-window" aria-hidden="true">
+        <div class="reel-track" id="reelTrack">
+          <div class="rframe ui" data-ui>
+            <div class="frow fhead"><span>Connection</span><span class="fright">Standard</span></div>
+            <div class="picks">
+              <div class="pick on"><span class="pname">Gamerz</span><span class="psub">ea.com</span></div>
+              <div class="pick"><span class="pname">Streamerz</span><span class="psub">youtube.com</span></div>
+            </div>
+            <div class="frow"><span>Server</span><b>EA · ea.com</b></div>
+          </div>
+
+          <div class="rframe ui" data-ui>
+            <div class="frow fhead"><span>WE QUOTA</span><span class="fright">PLUS 2</span></div>
+            <div class="qbig"><b>125.5 GB</b><span>left of 200 GB</span></div>
+            <div class="qline"><span>MAIN</span><em>62.5 of 100</em></div>
+            <div class="qtrack"><i style="width:63%"></i></div>
+            <div class="qline"><span>GAMING</span><em>35 of 50</em></div>
+            <div class="qtrack"><i style="width:70%"></i></div>
+            <div class="qline"><span>STREAMING</span><em>28 of 50</em></div>
+            <div class="qtrack"><i style="width:56%"></i></div>
+          </div>
+
+          <div class="rframe">
+            <img src="assets/app-home.png?v=7" width="1600" height="1000" alt="QuotaVPN 0.7.7 on Windows, connected on the Gamerz package with the quota panel open" loading="eager">
+          </div>
+
+          <div class="rframe ui" data-ui>
+            <div class="frow fhead"><span>Connection</span><span class="fright">Streamerz</span></div>
+            <div class="picks">
+              <div class="pick"><span class="pname">Gamerz</span><span class="psub">ea.com</span></div>
+              <div class="pick on"><span class="pname">Streamerz</span><span class="psub">youtube.com</span></div>
+            </div>
+            <div class="frow"><span>Server</span><b>YouTube · youtube.com</b></div>
+          </div>
         </div>
-        <p class="meta" id="dlMeta"><b>Free and open source.</b> Windows 10 and 11, <span data-win-size>7 MB</span> <span class="mono">(<span data-win-ver>0.7.7</span>)</span>.<br>Android <span class="mono"><span data-apk-ver>0.7.5</span></span>, <span data-apk-size>91 MB</span>.</p>
       </div>
+
+      <p class="reel-foot rv">Your ISP bills by server name. QuotaVPN writes the package's name into the handshake, so the session lands on that package instead of general quota.</p>
     </div>
-    <figure class="frame shot hero-shot rise d4">
-      <div class="chrome">
-        <img class="cap-ico" src="assets/icon.png" alt="" width="16" height="16">
-        <span class="title">QuotaVPN</span>
-        <span class="cap-btns" aria-hidden="true">
-          <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1"/></svg></span>
-          <span><svg width="10" height="10" viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
-          <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1"/></svg></span>
-        </span>
-      </div>
-      <img src="assets/app-home.png?v=6" fetchpriority="high" decoding="async" alt="The QuotaVPN 0.7.7 Home screen on Windows: connected on Gamerz with the WE quota panel and transport bar" width="1600" height="1000">
-    </figure>
   </section>
 
-  <!-- HOW IT WORKS: three short steps and the honest line -->
-  <section class="band" id="how">
+  <!-- HOW IT WORKS: one slider, four stages, the fragment changes with the clause -->
+  <section class="stages" id="how" aria-labelledby="howH">
+    <div class="stage-left">
+      <h2 class="stage-clause rv" id="howH">
+        <span class="cl on">First, install it.</span>
+        <span class="cl">Next, pick a package.</span>
+        <span class="cl">Then, connect.</span>
+        <span class="cl">Finally, it bills there.</span>
+      </h2>
+      <p class="stage-sub rv" aria-live="polite">
+        <span class="cl on">The setup is 7 MB. On first launch Windows asks the card server for this PC's included card.</span>
+        <span class="cl">Gamerz or Streamerz. Each preset keeps its own server list and puts that server name into the handshake.</span>
+        <span class="cl">Standard is VLESS on TCP 443 and keeps the package quota. WireGuard and Hysteria2 are raw UDP and spend general quota.</span>
+        <span class="cl">The session counts against the package you picked instead of your general quota.</span>
+      </p>
+    </div>
+
+    <div class="stage-right">
+      <div class="frag-stage rv">
+        <div class="sfrag ui on" data-ui>
+          <div class="frow fhead"><span>Included card</span><span class="chip ok">Ready</span></div>
+          <div class="frow"><span>For</span><b>This PC</b></div>
+          <div class="frow"><span>Account</span><b>None</b></div>
+          <div class="frow"><span>Approval</span><b>None</b></div>
+          <div class="fnote">On first launch, Windows asks the card server for this PC's included card. Nothing to paste.</div>
+        </div>
+
+        <div class="sfrag ui" data-ui>
+          <div class="picks v">
+            <div class="pick on"><span class="pname">Gamerz</span><span class="psub">ea.com</span><span class="plist">EA · Riot · Steam and more</span></div>
+            <div class="pick"><span class="pname">Streamerz</span><span class="psub">youtube.com</span><span class="plist">YouTube · Meta · Prime Video and more</span></div>
+          </div>
+          <div class="fnote">Each preset keeps its own server list, plus any custom server name you add.</div>
+        </div>
+
+        <div class="sfrag ui" data-ui>
+          <div class="dialbtn" role="button" tabindex="0" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8"/><path d="M7.4 6.8a8 8 0 1 0 9.2 0"/></svg>
+            <span>Connect</span>
+          </div>
+          <div class="frow"><span>Server</span><b>EA · ea.com</b></div>
+          <div class="frow"><span>App routing</span><b>Whole device</b></div>
+          <div class="seg"><span class="on">Standard</span><span>WireGuard</span><span>Hysteria2</span></div>
+        </div>
+
+        <div class="sfrag ui" data-ui>
+          <div class="frow fhead"><span>WE QUOTA</span><span class="chip">This session: Gamerz</span></div>
+          <div class="qbig"><b>125.5 GB</b><span>left of 200 GB</span></div>
+          <div class="qline"><span>GAMING</span><em>35 of 50</em></div>
+          <div class="qtrack"><i style="width:70%"></i></div>
+          <div class="qline"><span>STREAMING</span><em>28 of 50</em></div>
+          <div class="qtrack"><i style="width:56%"></i></div>
+          <div class="fnote">The session counts against Gamerz, not general quota.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-ctrl">
+      <div class="slider">
+        <div class="strack" aria-hidden="true"><div class="sfill" id="stageFill"></div></div>
+        <input class="srange" id="stageRange" type="range" min="0" max="3" step="1" value="0" aria-label="How it works stage">
+      </div>
+      <ul class="snames" id="stageNames">
+        <li><button class="sname" type="button" aria-current="true">Install</button></li>
+        <li><button class="sname" type="button">Pick a package</button></li>
+        <li><button class="sname" type="button">Connect</button></li>
+        <li><button class="sname" type="button">Bills there</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FEATURES: one panel, six margin notes -->
+  <section class="features" id="features" aria-labelledby="featH">
+    <div class="feat-stage">
+      <h2 class="feat-h rv" id="featH">Inside the app.</h2>
+
+      <div class="feat-panel ui" data-ui>
+        <div class="side-top">
+          <img src="assets/icon.png" alt="" width="30" height="30">
+          <div><b>QuotaVPN</b><em>v0.7.7</em></div>
+        </div>
+        <ul class="side">
+          <li class="def" data-k="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/></svg><span>Home</span></li>
+          <li data-k="val"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span>Valorant</span></li>
+          <li data-k="net"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 2.5 3 13.5 0 16M12 4c-3 2.5-3 13.5 0 16"/></svg><span>Network</span></li>
+          <li data-k="spaces"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Spaces</span></li>
+          <li data-k="speed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16a8 8 0 1 1 14 0"/><path d="M12 13l3.5-3.5"/></svg><span>Speed</span></li>
+          <li data-k="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>History</span></li>
+          <li data-k="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2" fill="currentColor" stroke="none"/></svg><span>Settings</span></li>
+        </ul>
+      </div>
+
+      <div class="feat-notes">
+        <p class="note nl rv" style="top:108px" data-for="home" tabindex="0"><b>Home.</b>The dial, the package switch, the quota panel and the transport row.</p>
+        <p class="note nr rv" style="top:176px" data-for="val" tabindex="0"><b>Valorant.</b>The voice helper. One switch sends voice through the VPN and leaves the match connection direct.</p>
+        <p class="note nl rv" style="top:244px" data-for="net" tabindex="0"><b>Network.</b>The server list for each package, plus any custom server name you add.</p>
+        <p class="note nr rv" style="top:380px" data-for="speed" tabindex="0"><b>Speed.</b>Ping, download and upload to your own server, with history.</p>
+        <p class="note nl rv" style="top:448px" data-for="hist" tabindex="0"><b>History.</b>Past sessions with their totals.</p>
+        <p class="note nr rv" style="top:516px" data-for="set" tabindex="0"><b>Settings.</b>English or Arabic, same layout in both. Updates check from here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE: type a server name on the dark half, read the bucket on the light half -->
+  <section class="io" id="io" aria-labelledby="ioH">
+    <div class="io-left">
+      <label class="io-copy rv" for="sniInput">A server name the app can send</label>
+      <input class="io-input rv" id="sniInput" type="text" value="youtube.com" list="sniNames" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="sniHint">
+      <datalist id="sniNames">
+        <option value="ea.com"></option>
+        <option value="playvalorant.com"></option>
+        <option value="steampowered.com"></option>
+        <option value="youtube.com"></option>
+        <option value="meta.com"></option>
+        <option value="primevideo.com"></option>
+      </datalist>
+      <p class="io-hint rv" id="sniHint">Type a name from either server list, or pick one of the suggestions.</p>
+      <h2 class="io-h io-hl rv" id="ioH">What you send.</h2>
+    </div>
+    <div class="io-right">
+      <div class="io-out rv" id="sniOut" data-ui>
+        <span class="out-k">Bills to</span>
+        <strong class="out-pkg" id="outPkg">Streamerz</strong>
+        <div class="out-row"><span>Server</span><b class="mono" id="outSrv">YouTube · youtube.com</b></div>
+        <div class="out-row"><span>Transport</span><b>Standard (VLESS on TCP 443)</b></div>
+        <p class="out-note" id="outNote">The package server name goes into the handshake, so this session counts against Streamerz.</p>
+      </div>
+      <h2 class="io-h io-hr rv">Where it lands.</h2>
+    </div>
+  </section>
+
+  <!-- INCLUDED NAMES: the real server names, set as a sentence -->
+  <section class="names" aria-label="Included server names">
+    <div class="shell names-in">
+      <p class="names-lead rv">Server names included with the two packages:</p>
+      <ul class="names-row rv">
+        <li>EA</li>
+        <li>Riot</li>
+        <li>Steam</li>
+        <li>YouTube</li>
+        <li>Meta</li>
+        <li>Prime Video</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ: filled tiles -->
+  <section class="faq" id="faq" aria-labelledby="faqH">
+    <h2 class="faq-h rv" id="faqH">Questions, answered.</h2>
+    <div class="faq-list">
+      <details class="fq rv" name="faq" open>
+        <summary>Is QuotaVPN free?<span class="fx" aria-hidden="true"></span></summary>
+        <p>Yes. It is free and open source under the MIT license. There is no paid tier, no account and no tracking dashboard.</p>
+      </details>
+      <details class="fq rv" name="faq">
+        <summary>What does it actually do?<span class="fx" aria-hidden="true"></span></summary>
+        <p>Your ISP sorts each connection into a package bucket by the server name it reads in the TLS handshake. QuotaVPN writes the server name of the package you pick into that handshake, so the session counts against Gamerz or Streamerz instead of general quota.</p>
+      </details>
+      <details class="fq rv" name="faq">
+        <summary>Does it hide what I do?<span class="fx" aria-hidden="true"></span></summary>
+        <p>No. QuotaVPN is a routing tool, not an anonymity service. The package server name is visible on purpose, and the traffic is encrypted to the VPN server from there.</p>
+      </details>
+      <details class="fq rv" name="faq">
+        <summary>Which transport keeps the package quota?<span class="fx" aria-hidden="true"></span></summary>
+        <p>Standard: VLESS on TCP 443 with the package server name in the handshake. WireGuard and Hysteria2 are raw UDP, so there is no name on the wire to read and they spend general quota.</p>
+      </details>
+      <details class="fq rv" name="faq">
+        <summary>Does it work on Android too?<span class="fx" aria-hidden="true"></span></summary>
+        <p>Yes. The Android app uses the same theme and the same two packages, and per-app routing works on both platforms. The Android demo runs in your browser.</p>
+      </details>
+      <details class="fq rv" name="faq">
+        <summary>Do I need an account?<span class="fx" aria-hidden="true"></span></summary>
+        <p>No. A fresh Windows install asks the card server for this PC's included card on first launch. Nothing to sign up for, nothing to paste.</p>
+      </details>
+      <details class="fq rv" name="faq">
+        <summary>Why does Windows warn about the installer?<span class="fx" aria-hidden="true"></span></summary>
+        <p>The installer is not code-signed yet, so SmartScreen flags the publisher. Choose More info, then Run anyway. Windows verifies each release before installing updates.</p>
+      </details>
+      <details class="fq rv" name="faq">
+        <summary>Can I choose which apps use the VPN?<span class="fx" aria-hidden="true"></span></summary>
+        <p>Yes. Whole device, only these apps, or everything except them, on both Windows and Android.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CLOSING: the sentence ends in the action -->
+  <section class="close" id="download">
     <div class="shell">
-      <div class="how-head">
-        <h2>How it works.</h2>
-        <p>Your ISP reads the server name in each TLS handshake and drops the connection into a package bucket. QuotaVPN writes the package's server name into that handshake.</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-head"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"></path></svg></span><h3>Install and connect.</h3></div>
-          <p>On first launch, Windows asks the card server for this PC's included card. No account, no approval and nothing to paste.</p>
-        </div>
-        <div class="step">
-          <div class="step-head"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,112H152a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM104,96H96V88a8,8,0,0,0-16,0v8H72a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM241.48,200.65a36,36,0,0,1-54.94,4.81c-.12-.12-.24-.24-.35-.37L146.48,160h-37L69.81,205.09l-.35.37A36.08,36.08,0,0,1,44,216,36,36,0,0,1,8.56,173.75a.68.68,0,0,1,0-.14L24.93,89.52A59.88,59.88,0,0,1,83.89,40H172a60.08,60.08,0,0,1,59,49.25c0,.06,0,.12,0,.18l16.37,84.17a.68.68,0,0,1,0,.14A35.74,35.74,0,0,1,241.48,200.65ZM172,144a44,44,0,0,0,0-88H83.89A43.9,43.9,0,0,0,40.68,92.37l0,.13L24.3,176.59A20,20,0,0,0,58,194.3l41.92-47.59a8,8,0,0,1,6-2.71Zm59.7,32.59-8.74-45A60,60,0,0,1,172,160h-4.2L198,194.31a20.09,20.09,0,0,0,17.46,5.39,20,20,0,0,0,16.23-23.11Z"></path></svg></span><h3>Pick a package.</h3></div>
-          <p>Gamerz or Streamerz. Each preset keeps its own server list and puts that server name into the handshake.</p>
-        </div>
-        <div class="step">
-          <div class="step-head"><span class="ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"></path></svg></span><h3>It bills there.</h3></div>
-          <p>The session counts against that package instead of your general quota.</p>
-        </div>
-      </div>
-      <p class="under-row">Standard is VLESS on TCP 443 and keeps the package quota. WireGuard (AmneziaWG on Windows) and Hysteria2 are raw UDP, so there is no TCP name to read and they spend general quota.</p>
-    </div>
-  </section>
-
-  <!-- LIVE DEMO -->
-  <section class="sec shell" id="demo">
-    <div class="sec-head">
-      <h2>Try it in your browser.</h2>
-      <p>The real Windows 0.7.7 interface, running live. No install and no traffic is routed.</p>
-    </div>
-    <div class="frame">
-      <div class="chrome">
-        <img class="cap-ico" src="assets/icon.png" alt="" width="16" height="16">
-        <span class="title">QuotaVPN</span>
-        <span class="cap-btns" aria-hidden="true">
-          <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1"/></svg></span>
-          <span><svg width="10" height="10" viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
-          <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1"/></svg></span>
-        </span>
-      </div>
-      <div class="stage-win" id="winBody">
-        <iframe id="appFrame" data-src="demo-frame.html?src=app/index.html&amp;n=win&amp;v=6" title="QuotaVPN for Windows 0.7.7, live interactive demo" loading="lazy"></iframe>
-        <img class="still" src="assets/app-home.png?v=6" alt="QuotaVPN for Windows" width="1600" height="1000" decoding="async">
-      </div>
-    </div>
-    <p class="touch-note">Static preview on small screens. Open full screen for the live build.</p>
-    <div class="frame-foot">
-      <a class="open" href="app/index.html?v=6" target="_blank" rel="noopener">Open full screen <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-15.32L196.69,144H40a8,8,0,0,1,0-16H196.69L138.34,69.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></a>
-    </div>
-  </section>
-
-  <!-- DOWNLOAD -->
-  <section class="dl-sec" id="download">
-    <div class="shell">
-      <div class="dl-head">
-        <h2>Ready when you are.</h2>
-        <p>Free and open source under MIT. No account, no approval. Built by <a href="https://github.com/YousefMohiey">Yousef Mohiey</a>.</p>
-      </div>
-      <div class="dl-grid">
-        <a class="dl-tile dl-win" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe">
-          <span class="tile-top">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.2 4.5v7.1H3V5.5Zm0 13 7.2 1v-7H3v6Zm8.4 1.2L21 21V12.6h-9.6v7.1ZM11.4 4.3 21 3v8.6h-9.6V4.3Z"/></svg>
-            <span class="tile-os">Windows 10 and 11</span>
-          </span>
-          <span class="tile-title">Download for Windows</span>
-          <span class="tile-meta">Setup <span class="mono"><span data-win-ver>0.7.7</span></span> / <span data-win-size>7 MB</span> / self-updating</span>
-          <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-15.32L196.69,144H40a8,8,0,0,1,0-16H196.69L138.34,69.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></span>
-        </a>
-        <a class="dl-tile dl-apk" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN-mobile-signed.apk" title="Android APK direct download">
-          <span class="tile-top">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 9.2h8.8c.3 0 .5.2.5.5v6.5c0 .8-.6 1.4-1.4 1.4h-.4v2.2a1.1 1.1 0 0 1-2.2 0v-2.2h-2.1v2.2a1.1 1.1 0 0 1-2.2 0v-2.2h-.4c-.8 0-1.4-.6-1.4-1.4v-6.5c0-.3.2-.5.5-.5Zm-2.3.1c.6 0 1.1.5 1.1 1.1v4.2a1.1 1.1 0 0 1-2.2 0V10.4c0-.6.5-1.1 1.1-1.1Zm13.4 0c.6 0 1.1.5 1.1 1.1v4.2a1.1 1.1 0 0 1-2.2 0V10.4c0-.6.5-1.1 1.1-1.1ZM15.1 4.3l.9-1.6a.3.3 0 0 0-.5-.3l-.9 1.6a5.6 5.6 0 0 0-5.2 0L8.5 2.4a.3.3 0 0 0-.5.3l.9 1.6A4.6 4.6 0 0 0 6.5 8h11a4.6 4.6 0 0 0-2.4-3.7Z"/></svg>
-            <span class="tile-os">Android</span>
-          </span>
-          <span class="tile-title">Get the Android APK</span>
-          <span class="tile-meta">APK <span class="mono"><span data-apk-ver>0.7.5</span></span> / <span data-apk-size>91 MB</span> / updates in the app</span>
-          <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-15.32L196.69,144H40a8,8,0,0,1,0-16H196.69L138.34,69.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></span>
-        </a>
-      </div>
+      <h2 class="close-h rv">Ready when you are. <a class="close-btn dl-win" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe"><span class="lbl">Download</span></a></h2>
+      <p class="close-p rv"><b>Free and open source under MIT.</b> No account, no approval. Windows 10 and 11, <span data-win-size>7 MB</span> (<span data-win-ver>0.7.7</span>). Android <span data-apk-ver>0.7.5</span>, <span data-apk-size>91 MB</span>: <a class="dl-apk" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN-mobile-signed.apk">get the APK</a>. Or try the <a href="app/index.html?v=7">Windows demo</a> and the <a href="phone/index.html?v=7">Android demo</a> first.</p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="shell in">
-    <span class="brand"><img src="assets/icon.png" alt="" width="20" height="20"><span>QuotaVPN</span></span>
-    <span class="sp"></span>
-    <a href="phone/index.html?v=6" target="_blank" rel="noopener">Android demo</a>
-    <a href="https://github.com/YousefMohiey/QuotaVPN">Source on GitHub</a>
-    <a href="https://github.com/YousefMohiey/QuotaVPN/releases">Releases</a>
-    <a href="https://github.com/YousefMohiey/QuotaVPN/blob/master/SECURITY.md">Security</a>
-    <a href="https://github.com/YousefMohiey/QuotaVPN/blob/master/LICENSE">License</a>
-    <a href="https://github.com/YousefMohiey/QuotaVPN/blob/master/NOTICE">Credits</a>
+<footer class="foot">
+  <div class="shell">
+    <nav class="foot-nav" aria-label="Elsewhere">
+      <a href="https://github.com/YousefMohiey/QuotaVPN">Source on GitHub</a>
+      <a href="https://github.com/YousefMohiey/QuotaVPN/releases">Releases</a>
+      <a href="https://github.com/YousefMohiey/QuotaVPN/blob/master/SECURITY.md">Security</a>
+      <a href="https://github.com/YousefMohiey/QuotaVPN/blob/master/LICENSE">License</a>
+      <a href="https://github.com/YousefMohiey/QuotaVPN/blob/master/NOTICE">Credits</a>
+    </nav>
+    <p class="foot-name" aria-hidden="true">QuotaVPN</p>
+    <p class="foot-by">Built by <a href="https://github.com/YousefMohiey">Yousef Mohiey</a>. MIT licensed.</p>
   </div>
 </footer>
 
 <script>
-document.documentElement.classList.add('js');
-
-/* Download links, version labels and structured data. The installer and APK
-   carry their version in the file name, so buttons take the URLs the GitHub
-   API answers with. Cached for ten minutes. */
 (function(){
-  var TTL = 10 * 60 * 1000;
-  var FALLBACK_WIN = 'https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe';
-  var FALLBACK_APK = 'https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN-mobile-signed.apk';
-  var winBytes = null, apkBytes = null;
-  var winTag = '0.7.7', apkTag = '0.7.5';
-  var winUrl = null, apkUrl = null;
-  var phoneMq = null;
-  try { phoneMq = matchMedia('(max-width:760px)'); } catch(e) {}
+  var root = document.documentElement;
+  root.classList.add('js');
 
-  function mb(n){ return Math.round(n / 1048576) + ' MB'; }
-  function clean(tag){ return String(tag || '').replace(/^v/i, ''); }
-  function setText(sel, text){ document.querySelectorAll(sel).forEach(function(el){ el.textContent = text; }); }
-  function paintMeta(){
-    if(winBytes) setText('[data-win-size]', mb(winBytes));
-    if(apkBytes) setText('[data-apk-size]', mb(apkBytes));
-    setText('[data-win-ver]', winTag);
-    setText('[data-apk-ver]', apkTag);
-  }
-  function setHeaderMode(){
-    var el = document.getElementById('hdrCta');
-    if(!el) return;
-    var phone = phoneMq && phoneMq.matches;
-    el.setAttribute('data-mode', phone ? 'apk' : 'win');
-    el.setAttribute('href', phone ? (apkUrl || FALLBACK_APK) : (winUrl || FALLBACK_WIN));
-    var lbl = el.querySelector('.lbl');
-    if(lbl) lbl.textContent = phone ? 'Get the APK' : 'Download';
-  }
-  function paintLinks(){
-    document.querySelectorAll('.dl-win').forEach(function(el){ el.setAttribute('href', winUrl || FALLBACK_WIN); });
-    document.querySelectorAll('.dl-apk').forEach(function(el){ el.setAttribute('href', apkUrl || FALLBACK_APK); });
-    setHeaderMode();
-  }
-  function applySchema(){
-    var sc = document.getElementById('app-schema');
-    if(!sc) return;
-    try {
-      var data = JSON.parse(sc.textContent);
-      data.softwareVersion = winTag;
-      sc.textContent = JSON.stringify(data);
-    } catch(e) {}
-  }
-  function cachePut(key, value){ try { localStorage.setItem(key, JSON.stringify({ d: value, t: Date.now() })); } catch(e) {} }
-  function cacheGet(key){
-    try {
-      var raw = localStorage.getItem(key);
-      if(!raw) return null;
-      var o = JSON.parse(raw);
-      if(o && o.d && (Date.now() - (o.t || 0)) < TTL) return o.d;
-    } catch(e) {}
-    return null;
-  }
-  function applyWin(rel){
-    if(!rel || !rel.tag_name) return;
-    var setup = null;
-    (rel.assets || []).forEach(function(a){ if(/-setup\.exe$/i.test(a.name)) setup = a; });
-    if(!setup) return;
-    winTag = clean(rel.tag_name); winBytes = setup.size; winUrl = setup.browser_download_url;
-    paintMeta(); paintLinks(); applySchema();
-  }
-  function applyApk(rel){
-    if(!rel || !rel.tag_name) return;
-    var apk = null;
-    (rel.assets || []).forEach(function(a){ if(/\.apk$/i.test(a.name)) apk = a; });
-    if(!apk) return;
-    apkTag = clean(rel.tag_name); apkBytes = apk.size; apkUrl = apk.browser_download_url;
-    paintMeta(); paintLinks();
-  }
+  try {
+    /* Header: solid once the page moves. */
+    var hdr = document.getElementById('hdr');
+    var sent = document.getElementById('sent');
+    if(hdr && sent && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(list){ hdr.classList.toggle('stuck', !list[0].isIntersecting); }, { threshold: 0 }).observe(sent);
+    } else if(hdr){ hdr.classList.add('stuck'); }
 
-  paintLinks(); paintMeta();
-  var cachedWin = cacheGet('qvWin'); if(cachedWin) applyWin(cachedWin);
-  var cachedApk = cacheGet('qvApk'); if(cachedApk) applyApk(cachedApk);
-
-  fetch('https://api.github.com/repos/YousefMohiey/QuotaVPN/releases/latest', { cache: 'no-store' })
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){ if(d && d.tag_name){ applyWin(d); cachePut('qvWin', d); } })
-    .catch(function(){});
-
-  fetch('https://api.github.com/repos/YousefMohiey/QuotaVPN/releases?per_page=15', { cache: 'no-store' })
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(list){
-      if(!Array.isArray(list)) return;
-      for(var i = 0; i < list.length; i++){
-        var rel = list[i];
-        if(!rel || rel.draft) continue;
-        if(!(rel.assets || []).some(function(a){ return /\.apk$/i.test(a.name); })) continue;
-        applyApk(rel); cachePut('qvApk', rel); return;
-      }
-    })
-    .catch(function(){});
-
-  if(phoneMq && phoneMq.addEventListener) phoneMq.addEventListener('change', setHeaderMode);
-  window.addEventListener('resize', setHeaderMode, { passive: true });
-})();
-
-/* Header hairline once the page moves. */
-(function(){
-  var hdr = document.getElementById('hdr');
-  var sent = document.getElementById('sent');
-  if(!hdr) return;
-  if(sent && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(list){ hdr.classList.toggle('stuck', !list[0].isIntersecting); }, { threshold: 0 }).observe(sent);
-  } else { hdr.classList.add('stuck'); }
-})();
-
-/* The live demo: sized by its 1280x800 design width and loaded near the viewport. */
-(function(){
-  var box = document.getElementById('winBody');
-  if(!box) return;
-  function fit(){ box.style.setProperty('--s', (box.clientWidth / 1280).toFixed(4)); }
-  fit();
-  window.addEventListener('resize', fit, { passive: true });
-  window.addEventListener('load', fit);
-  if('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
-  function arm(tries){
-    var n = 0;
-    (function go(){
-      var f = box.querySelector('iframe');
-      var d = f && f.contentDocument;
-      try { if(d && d.querySelector('button')){ box.classList.add('ready'); return; } } catch(e) {}
-      if(++n < (tries || 40)) setTimeout(go, 350);
-    })();
-  }
-  function load(){
-    var f = box.querySelector('iframe[data-src]');
-    if(f){
-      var hidden = false;
-      try { hidden = getComputedStyle(f).display === 'none'; } catch(e) {}
-      if(hidden){ box.classList.add('solid'); return false; }
-      f.src = f.getAttribute('data-src');
-      f.removeAttribute('data-src');
+    /* Reveal on the way in. */
+    var rvs = [].slice.call(document.querySelectorAll('.rv'));
+    rvs.forEach(function(e){
+      if(e.style.getPropertyValue('--d')) return;
+      var par = e.parentElement; if(!par) return;
+      var sibs = [].slice.call(par.children).filter(function(c){ return c.classList && c.classList.contains('rv'); });
+      var i = sibs.indexOf(e);
+      if(i > 0) e.style.setProperty('--d', (Math.min(i, 5) * 0.07).toFixed(2) + 's');
+    });
+    if(!('IntersectionObserver' in window)){ rvs.forEach(function(e){ e.classList.add('in'); }); }
+    else {
+      var rio = new IntersectionObserver(function(list){
+        list.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      rvs.forEach(function(e){ rio.observe(e); });
     }
-    arm();
-    return true;
+
+    /* Hero reel: the centre strip advances while the two halves hold their place. */
+    var reel = document.getElementById('heroReel');
+    var track = document.getElementById('reelTrack');
+    var wide = window.matchMedia('(min-width: 981px)');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(reel && track){
+      var tick = function(){
+        if(!reel.classList.contains('pinned')) return;
+        var frames = track.children; var n = frames.length; if(n < 2) return;
+        var total = reel.offsetHeight - window.innerHeight;
+        if(total <= 0) return;
+        var top = reel.getBoundingClientRect().top;
+        var t = Math.min(1, Math.max(0, -top / total));
+        var idx = Math.round(t * (n - 1));
+        var fh = frames[0].getBoundingClientRect().height;
+        var winH = track.parentElement.clientHeight;
+        var y = winH / 2 - (idx * (fh + 24) + fh / 2);
+        track.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+      };
+      var pin = function(){
+        var on = wide.matches && !calm.matches;
+        reel.classList.toggle('pinned', on);
+        if(on){ tick(); } else { track.style.transform = ''; }
+      };
+      var queued = false;
+      var onScroll = function(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; tick(); }); };
+      pin();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', pin, { passive: true });
+      if(wide.addEventListener){ wide.addEventListener('change', pin); calm.addEventListener('change', pin); }
+    }
+
+    /* Stages: the slider drives the clause and the fragment together. */
+    var how = document.getElementById('how');
+    if(how){
+      var range = document.getElementById('stageRange');
+      var fill = document.getElementById('stageFill');
+      var clauses = [].slice.call(how.querySelectorAll('.stage-clause .cl'));
+      var subs = [].slice.call(how.querySelectorAll('.stage-sub .cl'));
+      var frags = [].slice.call(how.querySelectorAll('.sfrag'));
+      var names = [].slice.call(how.querySelectorAll('.sname'));
+      var setStage = function(i){
+        i = Math.max(0, Math.min(3, i | 0));
+        range.value = i;
+        fill.style.width = (i / 3 * 100) + '%';
+        clauses.forEach(function(c, k){ c.classList.toggle('on', k === i); });
+        subs.forEach(function(c, k){ c.classList.toggle('on', k === i); });
+        frags.forEach(function(f, k){ f.classList.toggle('on', k === i); });
+        names.forEach(function(b, k){ b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      };
+      range.addEventListener('input', function(){ setStage(parseInt(range.value, 10)); });
+      names.forEach(function(b, k){ b.addEventListener('click', function(){ setStage(k); range.focus(); }); });
+      setStage(parseInt(range.value, 10) || 0);
+    }
+
+    /* The connect dial in the fragment really switches. */
+    [].slice.call(document.querySelectorAll('.dialbtn')).forEach(function(b){
+      var toggle = function(){
+        var on = b.classList.toggle('on');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var label = b.querySelector('span');
+        if(label) label.textContent = on ? 'Disconnect' : 'Connect';
+      };
+      b.addEventListener('click', toggle);
+      b.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+    });
+
+    /* Feature notes light their control. */
+    var feat = document.querySelector('.feat-stage');
+    if(feat){
+      var notes = [].slice.call(feat.querySelectorAll('.note'));
+      var items = [].slice.call(feat.querySelectorAll('.side li'));
+      var lit = function(note, on){
+        var key = note.getAttribute('data-for');
+        feat.classList.toggle('focused', on);
+        items.forEach(function(li){ li.classList.toggle('lit', on && li.getAttribute('data-k') === key); });
+      };
+      notes.forEach(function(note){
+        note.addEventListener('mouseenter', function(){ lit(note, true); });
+        note.addEventListener('mouseleave', function(){ lit(note, false); });
+        note.addEventListener('focus', function(){ lit(note, true); });
+        note.addEventListener('blur', function(){ lit(note, false); });
+      });
+    }
+
+    /* Showcase: the typed name decides the output half. */
+    var input = document.getElementById('sniInput');
+    var out = document.getElementById('sniOut');
+    var pkgEl = document.getElementById('outPkg');
+    var srvEl = document.getElementById('outSrv');
+    var noteEl = document.getElementById('outNote');
+    var namesMap = {
+      'ea.com': ['gamerz', 'EA', 'ea.com'],
+      'origin.com': ['gamerz', 'EA', 'origin.com'],
+      'playvalorant.com': ['gamerz', 'Riot', 'playvalorant.com'],
+      'riotgames.com': ['gamerz', 'Riot', 'riotgames.com'],
+      'steampowered.com': ['gamerz', 'Steam', 'steampowered.com'],
+      'steamcommunity.com': ['gamerz', 'Steam', 'steamcommunity.com'],
+      'youtube.com': ['streamerz', 'YouTube', 'youtube.com'],
+      'youtu.be': ['streamerz', 'YouTube', 'youtu.be'],
+      'meta.com': ['streamerz', 'Meta', 'meta.com'],
+      'facebook.com': ['streamerz', 'Meta', 'facebook.com'],
+      'instagram.com': ['streamerz', 'Meta', 'instagram.com'],
+      'primevideo.com': ['streamerz', 'Prime Video', 'primevideo.com']
+    };
+    var clean = function(v){
+      return String(v || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].split('?')[0];
+    };
+    var readName = function(){
+      var name = clean(input.value);
+      if(!name){
+        out.classList.add('is-none');
+        pkgEl.textContent = 'Type a name';
+        srvEl.textContent = 'none yet';
+        noteEl.textContent = 'Pick a name from either server list and the package shows up here.';
+        return;
+      }
+      var hit = namesMap[name];
+      if(hit){
+        out.classList.remove('is-none');
+        var pkg = hit[0] === 'gamerz' ? 'Gamerz' : 'Streamerz';
+        pkgEl.textContent = pkg;
+        srvEl.textContent = hit[1] + ' · ' + hit[2];
+        noteEl.textContent = 'The package server name goes into the handshake, so this session counts against ' + pkg + '.';
+      } else {
+        out.classList.add('is-none');
+        pkgEl.textContent = 'Not on a list';
+        srvEl.textContent = name;
+        noteEl.textContent = 'No package list has this server name. Pick one of the included names to see where it bills.';
+      }
+    };
+    if(input && out){
+      input.addEventListener('input', readName);
+      readName();
+    }
+
+    /* Download links, versions and sizes from the GitHub API. Cached ten minutes. */
+    (function(){
+      var TTL = 10 * 60 * 1000;
+      var FALLBACK_WIN = 'https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe';
+      var FALLBACK_APK = 'https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN-mobile-signed.apk';
+      var winBytes = null, apkBytes = null;
+      var winTag = '0.7.7', apkTag = '0.7.5';
+      var winUrl = null, apkUrl = null;
+      var phoneMq = null;
+      try { phoneMq = matchMedia('(max-width:760px)'); } catch(e) {}
+      var mb = function(n){ return Math.round(n / 1048576) + ' MB'; };
+      var cleanTag = function(tag){ return String(tag || '').replace(/^v/i, ''); };
+      var setText = function(sel, text){ document.querySelectorAll(sel).forEach(function(el){ el.textContent = text; }); };
+      var paintMeta = function(){
+        if(winBytes) setText('[data-win-size]', mb(winBytes));
+        if(apkBytes) setText('[data-apk-size]', mb(apkBytes));
+        setText('[data-win-ver]', winTag);
+        setText('[data-apk-ver]', apkTag);
+      };
+      var setHeaderMode = function(){
+        var el = document.getElementById('hdrCta');
+        if(!el) return;
+        var phone = phoneMq && phoneMq.matches;
+        el.setAttribute('data-mode', phone ? 'apk' : 'win');
+        el.setAttribute('href', phone ? (apkUrl || FALLBACK_APK) : (winUrl || FALLBACK_WIN));
+        var lbl = el.querySelector('.lbl');
+        if(lbl) lbl.textContent = phone ? 'Get the APK' : 'Download';
+      };
+      var paintLinks = function(){
+        document.querySelectorAll('.dl-win').forEach(function(el){ el.setAttribute('href', winUrl || FALLBACK_WIN); });
+        document.querySelectorAll('.dl-apk').forEach(function(el){ el.setAttribute('href', apkUrl || FALLBACK_APK); });
+        setHeaderMode();
+      };
+      var applySchema = function(){
+        var sc = document.getElementById('app-schema');
+        if(!sc) return;
+        try {
+          var data = JSON.parse(sc.textContent);
+          data.softwareVersion = winTag;
+          sc.textContent = JSON.stringify(data);
+        } catch(e) {}
+      };
+      var cachePut = function(key, value){ try { localStorage.setItem(key, JSON.stringify({ d: value, t: Date.now() })); } catch(e) {} };
+      var cacheGet = function(key){
+        try {
+          var raw = localStorage.getItem(key);
+          if(!raw) return null;
+          var o = JSON.parse(raw);
+          if(o && o.d && (Date.now() - (o.t || 0)) < TTL) return o.d;
+        } catch(e) {}
+        return null;
+      };
+      var applyWin = function(rel){
+        if(!rel || !rel.tag_name) return;
+        var setup = null;
+        (rel.assets || []).forEach(function(a){ if(/-setup\.exe$/i.test(a.name)) setup = a; });
+        if(!setup) return;
+        winTag = cleanTag(rel.tag_name); winBytes = setup.size; winUrl = setup.browser_download_url;
+        paintMeta(); paintLinks(); applySchema();
+      };
+      var applyApk = function(rel){
+        if(!rel || !rel.tag_name) return;
+        var apk = null;
+        (rel.assets || []).forEach(function(a){ if(/\.apk$/i.test(a.name)) apk = a; });
+        if(!apk) return;
+        apkTag = cleanTag(rel.tag_name); apkBytes = apk.size; apkUrl = apk.browser_download_url;
+        paintMeta(); paintLinks();
+      };
+      paintLinks(); paintMeta();
+      var cachedWin = cacheGet('qvWin'); if(cachedWin) applyWin(cachedWin);
+      var cachedApk = cacheGet('qvApk'); if(cachedApk) applyApk(cachedApk);
+      fetch('https://api.github.com/repos/YousefMohiey/QuotaVPN/releases/latest', { cache: 'no-store' })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ if(d && d.tag_name){ applyWin(d); cachePut('qvWin', d); } })
+        .catch(function(){});
+      fetch('https://api.github.com/repos/YousefMohiey/QuotaVPN/releases?per_page=15', { cache: 'no-store' })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(list){
+          if(!Array.isArray(list)) return;
+          for(var i = 0; i < list.length; i++){
+            var rel = list[i];
+            if(!rel || rel.draft) continue;
+            if(!(rel.assets || []).some(function(a){ return /\.apk$/i.test(a.name); })) continue;
+            applyApk(rel); cachePut('qvApk', rel); return;
+          }
+        })
+        .catch(function(){});
+      if(phoneMq && phoneMq.addEventListener) phoneMq.addEventListener('change', setHeaderMode);
+      window.addEventListener('resize', setHeaderMode, { passive: true });
+    })();
+  } catch (err) {
+    root.classList.remove('js');
+    if(window.console && console.error) console.error(err);
   }
-  if('IntersectionObserver' in window){
-    var late = new IntersectionObserver(function(list){
-      list.forEach(function(e){ if(e.isIntersecting && load()) late.unobserve(e.target); });
-    }, { rootMargin: '600px 0px' });
-    late.observe(box);
-    setTimeout(load, 5000);
-  } else { load(); }
 })();
 </script>
 </body>

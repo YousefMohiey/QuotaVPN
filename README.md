@@ -30,13 +30,11 @@ QuotaVPN puts the server name of the package you chose into that handshake. Pick
 
 ## Screens
 
-<img src="assets/app-home.png" alt="QuotaVPN on Windows, connected with the Gamerz package" width="860">
+<img src="assets/app-home.png" alt="QuotaVPN 0.7.7 on Windows, connected with the Gamerz package, with the WE quota panel and transport row" width="860">
 
-| Valorant voice chat | Server list | Arabic interface |
-|---|---|---|
-| ![Valorant voice chat helper](assets/app-valorant-voice.png) | ![Server list](assets/app-servers.png) | ![Arabic interface](assets/app-arabic.png) |
+The Home screen: the package switch, the live connection, the WE quota panel and the transport row. The Android app uses the same theme and the same two packages.
 
-Windows app shown. The Android app uses the same theme and the same two packages; try it live in the [Android demo](https://quotavpn.app/phone/).
+The interface runs live in your browser: try the [Windows demo](https://quotavpn.app/app/) or the [Android demo](https://quotavpn.app/phone/). No install, and no traffic is routed.
 
 ## What the app does
 
