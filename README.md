@@ -43,6 +43,9 @@ The interface runs live in your browser: try the [Windows demo](https://quotavpn
 - **Per-app routing on both platforms.** Whole device, only these apps, or everything except them.
 - **Valorant voice chat helper.** If voice chat is blocked in your region, one switch moves the voice traffic through the VPN and leaves your match connection direct.
 - **Speed screen.** Ping, download and upload against your own server, with history.
+- **QuotaSpace LAN (Spaces).** A private LAN for your other PC or friends: create a space, send the invite code, peers join directly or relayed, with latency shown.
+- **Network view.** Every device on your network, named from your router, with live status. Limit and block wait on the packet driver, and the screen says so.
+- **Eight themes.** Quartz, Tokyo Night, Nord, Dracula and more, plus an accent color, interface font and UI scale.
 - **English and Arabic, both apps.** Same layout in both languages; nothing mirrors.
 - **Self-updating.** Windows installs new releases by itself. Android checks from Settings, downloads, and asks for one confirm tap.
 
