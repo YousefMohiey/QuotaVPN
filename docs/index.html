@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://quotavpn.app/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="QuotaVPN on Windows 0.7.7, connected on the Gamerz package with the WE quota panel open">
+<meta property="og:image:alt" content="Play on the quota you picked. QuotaVPN site hero with the live console on the Gamerz package.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="QuotaVPN">
 <meta name="twitter:description" content="Play on the quota you picked. Windows and Android, free and open source.">
@@ -184,8 +184,10 @@
   .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--txt); font: 700 17px/1 Archivo, sans-serif; letter-spacing: -.01em; }
   .brand img { width: 28px; height: 28px; border-radius: 8px; display: block; }
   .nav { margin-left: auto; display: flex; align-items: center; gap: 22px; }
-  .nav a { color: var(--txt2); text-decoration: none; font: 500 13.5px Inter, sans-serif; }
+  .nav a { position: relative; color: var(--txt2); text-decoration: none; font: 500 13.5px Inter, sans-serif; }
   .nav a:hover { color: var(--txt); }
+  .nav a[aria-current="true"] { color: var(--txt); }
+  .nav a[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: var(--accent); }
   .hdr .btn { height: 38px; padding: 0 16px; font-size: 13px; border-radius: 10px; }
 
   /* buttons */
@@ -198,7 +200,10 @@
   .btn svg { flex: 0 0 auto; }
 
   /* hero */
-  .hero { padding: 28px 0 48px; }
+  .hero { position: relative; overflow: hidden; padding: 28px 0 48px; }
+  .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 560px; background-image: radial-gradient(circle, var(--line2) 1px, transparent 1.2px); background-size: 26px 26px; opacity: .5; -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 20%, transparent 72%); mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 20%, transparent 72%); pointer-events: none; }
+  .hero::after { content: ""; position: absolute; left: 50%; top: 300px; width: min(1100px, 120vw); height: 480px; transform: translateX(-50%); background: radial-gradient(closest-side, var(--glow), transparent 72%); filter: blur(30px); opacity: .5; pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 1; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
   .hero-copy { max-width: 760px; }
   .hero-spec { border-top: 1px solid var(--line); margin-top: 6px; }
@@ -243,6 +248,9 @@
   .tp:hover { border-color: var(--line2); color: var(--txt); }
   .tp.is-on { background: color-mix(in srgb, var(--accent) 22%, var(--panel2)); color: var(--txt); border-color: var(--accent); }
   .tp-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--txt3); }
+  .q-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .qreset { padding: 0; border: 0; background: none; font: 500 10px/1.4 "Geist Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--txt3); cursor: pointer; }
+  .qreset:hover { color: var(--txt); }
   .meter { padding: 9px 12px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); transition: border-color .2s, background .2s; }
   .m-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .m-name { font: 600 13px/1.2 Inter, sans-serif; }
@@ -319,6 +327,20 @@
   .lb-cap p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--txt2); }
   .lb-x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line2); background: transparent; color: var(--txt); font-size: 19px; line-height: 1; cursor: pointer; }
 
+  /* live demo */
+  .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 500 10.5px/1.4 "Geist Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--txt3); }
+  .stage-bar .dots { display: flex; gap: 5px; }
+  .stage-bar .dots i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--line2); }
+  .stage-win { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #000; overflow: hidden; }
+  .stage-win iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: top left; transform: scale(var(--s, 1)); opacity: 0; transition: opacity .4s ease; }
+  .stage-win.ready iframe { opacity: 1; }
+  .stage-phone { position: relative; display: none; width: min(300px, 76vw); aspect-ratio: 390 / 844; margin: 22px auto; background: #000; border: 1px solid var(--line2); border-radius: 28px; overflow: hidden; }
+  .stage-phone iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform-origin: top left; transform: scale(var(--sp, 1)); opacity: 0; transition: opacity .4s ease; }
+  .stage-phone.ready iframe { opacity: 1; }
+  .stage-lbl-phone { display: none; }
+  .stage-note { margin: 14px 0 0; font: 400 12px/1.5 "Geist Mono", monospace; color: var(--txt3); }
+
   /* themes */
   .themes-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
   .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -394,6 +416,10 @@
   }
   @media (max-width: 900px) {
     .nav { display: none; }
+    .stage-win { display: none; }
+    .stage-phone { display: block; }
+    .stage-lbl-win { display: none; }
+    .stage-lbl-phone { display: inline; }
     .hdr .wrap { justify-content: space-between; }
     .console { grid-template-columns: 1fr; }
     .c-left { flex-direction: row; align-items: center; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); padding: 20px; }
@@ -444,6 +470,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#wire">Handshake</a>
       <a href="#screens">Screens</a>
+      <a href="#demo">Demo</a>
       <a href="#themes">Themes</a>
       <a href="#features">Features</a>
       <a href="#faq">FAQ</a>
@@ -487,7 +514,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
             <span class="dial-t">Connect</span>
           </button>
-          <p class="c-status" id="cStatus">IDLE · NOT CONNECTED</p>
+          <p class="c-status" id="cStatus" role="status" aria-live="polite">IDLE · NOT CONNECTED</p>
           <p class="c-session" id="cSession">00:00 · ↓ 0.0 MB · ↑ 0.0 MB</p>
         </div>
 
@@ -499,25 +526,28 @@
           </div>
           <p class="lbl">Transport</p>
           <div class="seg3" role="group" aria-label="Transport">
-            <button class="tp is-on" type="button" data-tp="standard">Standard</button>
-            <button class="tp" type="button" data-tp="wireguard">WireGuard</button>
-            <button class="tp" type="button" data-tp="hysteria2">Hysteria2</button>
+            <button class="tp is-on" type="button" data-tp="standard" title="VLESS on TCP 443, keeps the package quota">Standard</button>
+            <button class="tp" type="button" data-tp="wireguard" title="Raw UDP, bills to general quota">WireGuard</button>
+            <button class="tp" type="button" data-tp="hysteria2" title="UDP 443, bills to general quota">Hysteria2</button>
           </div>
           <p class="tp-note" id="cTpNote">VLESS on TCP 443 · keeps the package quota</p>
         </div>
 
         <div class="c-right">
-          <p class="lbl">WE quota <span class="dim">· 125.5 GB left of 200</span></p>
+          <div class="q-head">
+            <p class="lbl">WE quota <span class="dim">· <span id="qTotal">125.5</span> GB left of 200</span></p>
+            <button class="qreset" id="qReset" type="button" title="Reset the demo numbers">reset</button>
+          </div>
           <div class="meter is-billed" data-m="gamerz">
-            <div class="m-top"><span class="m-name">Gamerz<span class="m-tag">target</span></span><span class="m-left"><b>35.0</b> left of 50</span></div>
+            <div class="m-top"><span class="m-name">Gamerz<span class="m-tag">target</span></span><span class="m-left"><b data-left>35.0</b> left of 50</span></div>
             <div class="m-bar"><i style="width:70%"></i></div>
           </div>
           <div class="meter" data-m="streamerz">
-            <div class="m-top"><span class="m-name">Streamerz<span class="m-tag">target</span></span><span class="m-left"><b>28.0</b> left of 50</span></div>
+            <div class="m-top"><span class="m-name">Streamerz<span class="m-tag">target</span></span><span class="m-left"><b data-left>28.0</b> left of 50</span></div>
             <div class="m-bar"><i style="width:56%"></i></div>
           </div>
           <div class="meter" data-m="general">
-            <div class="m-top"><span class="m-name">General<span class="m-tag">target</span></span><span class="m-left"><b>62.5</b> left of 100</span></div>
+            <div class="m-top"><span class="m-name">General<span class="m-tag">target</span></span><span class="m-left"><b data-left>62.5</b> left of 100</span></div>
             <div class="m-bar"><i style="width:63%"></i></div>
           </div>
         </div>
@@ -537,7 +567,7 @@
       <div class="sec-head rv">
         <p class="kicker">The whole trick</p>
         <h2>One field decides the bill.</h2>
-        <p class="sub">Type a server name and watch where the handshake sends it. This is the standard transport. The two UDP modes carry no TCP name, so they always land on general quota.</p>
+        <p class="sub">Type a server name, then switch the transport. Standard carries the name on TCP. The two UDP modes still land on general quota.</p>
       </div>
       <div class="wire-grid rv">
         <div class="wire-in">
@@ -556,14 +586,20 @@
             <button class="chip" type="button">shahid.mbc.net</button>
             <button class="chip" type="button">netflix.com</button>
           </div>
+          <p class="lbl" style="margin-top:18px">Transport</p>
+          <div class="seg3" role="group" aria-label="Transport">
+            <button class="tp is-on" type="button" data-wtp="standard">Standard</button>
+            <button class="tp" type="button" data-wtp="wireguard">WireGuard</button>
+            <button class="tp" type="button" data-wtp="hysteria2">Hysteria2</button>
+          </div>
           <p class="wire-note">Names match by suffix, so www.youtube.com counts too. Anything not on a package list falls back to general quota.</p>
         </div>
         <div class="packet" id="packet" data-bill="streamerz">
-          <div class="p-top"><span>TLS ClientHello</span><span>TCP 443</span></div>
-          <div class="p-line">server_name = "<b id="sniOut">youtube.com</b>"</div>
-          <div class="p-line">version     = TLS 1.3</div>
-          <div class="p-line">transport   = standard</div>
-          <div class="p-line">alpn        = h2</div>
+          <div class="p-top"><span id="pTitle">TLS ClientHello</span><span id="pMode">TCP 443</span></div>
+          <div class="p-line"><span id="pL1a">server_name = "</span><b id="sniOut">youtube.com</b><span id="pL1b">"</span></div>
+          <div class="p-line" id="pL2">version     = TLS 1.3</div>
+          <div class="p-line" id="pL3">transport   = standard</div>
+          <div class="p-line" id="pL4">alpn        = h2</div>
           <div class="p-bill"><span class="lbl">Bills to</span><span class="to" id="billTo">Streamerz</span></div>
         </div>
       </div>
@@ -614,6 +650,26 @@
           <button class="rbtn" id="rnext" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="demo">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">Live demo</p>
+        <h2>The real app, in this tab.</h2>
+        <p class="sub">The real build running in your browser. Nothing is installed and no traffic is routed.</p>
+      </div>
+      <div class="stage rv" id="stage">
+        <div class="stage-bar"><span class="stage-lbl-win">QuotaVPN 0.7.7 · Windows demo</span><span class="stage-lbl-phone">QuotaVPN 0.7.5 · Android demo</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="stage-win" id="stageWin"><iframe data-src="demo-frame.html?src=app/index.html&amp;n=win&amp;v=9" title="QuotaVPN for Windows 0.7.7, live interactive demo" loading="lazy"></iframe></div>
+        <div class="stage-phone" id="stagePhone"><iframe data-src="demo-frame.html?src=phone/index.html&amp;n=apk&amp;v=9" title="QuotaVPN for Android 0.7.5, live interactive demo" loading="lazy"></iframe></div>
+      </div>
+      <p class="stage-note">Desktop shows Windows 0.7.7, phones show Android 0.7.5. The demo keeps its own saved state, so you can click around freely.</p>
+      <p class="dl-links">
+        <a href="https://quotavpn.app/app/">Open the Windows demo full screen</a>
+        <a href="https://quotavpn.app/phone/">Android demo</a>
+      </p>
     </div>
   </section>
 
@@ -804,9 +860,20 @@
     var reduced = false;
     try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e) {}
 
-    /* header hairline */
+    /* header hairline + nav scrollspy */
     var hdr = $('#hdr');
-    function onScroll(){ hdr.classList.toggle('stuck', (window.scrollY || 0) > 8); }
+    var navLinks = $$('.nav a');
+    var spySections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    function onScroll(){
+      var y = window.scrollY || 0;
+      hdr.classList.toggle('stuck', y > 8);
+      var at = y + 140, cur = null;
+      spySections.forEach(function(s){ if (s.offsetTop <= at) cur = s; });
+      navLinks.forEach(function(a){
+        var on = cur && a.getAttribute('href') === '#' + cur.id;
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
@@ -831,6 +898,22 @@
     var cTpNote = $('#cTpNote'), laneSni = $('#laneSni'), laneDest = $('#laneDest'), consoleEl = $('#console');
     var pkBtns = $$('.pk'), tpBtns = $$('.tp'), meters = $$('.meter');
     var timer = null;
+    var Q = { gamerz: { left: 35.0, cap: 50 }, streamerz: { left: 28.0, cap: 50 }, general: { left: 62.5, cap: 100 } };
+    var Q0 = { gamerz: 35.0, streamerz: 28.0, general: 62.5 };
+    var qTotal = $('#qTotal'), qReset = $('#qReset');
+
+    function paintQuota(){
+      var sum = 0;
+      meters.forEach(function(m){
+        var k = m.dataset.m, q = Q[k];
+        sum += q.left;
+        var b = m.querySelector('[data-left]');
+        if (b) b.textContent = q.left.toFixed(1);
+        var bar = m.querySelector('.m-bar i');
+        if (bar) bar.style.width = Math.max(0, Math.min(100, q.left / q.cap * 100)).toFixed(1) + '%';
+      });
+      if (qTotal) qTotal.textContent = sum.toFixed(1);
+    }
 
     function billed(){ return st.tp === 'standard' ? st.pkg : 'general'; }
     function fmtTime(s){ var m = String(Math.floor(s / 60)); var x = String(s % 60); return (m.length < 2 ? '0' + m : m) + ':' + (x.length < 2 ? '0' + x : x); }
@@ -841,8 +924,8 @@
       cStatus.classList.toggle('on', st.on);
       consoleEl.dataset.state = st.on ? 'on' : 'idle';
       consoleEl.dataset.bill = billed();
-      pkBtns.forEach(function(b){ b.classList.toggle('is-on', b.dataset.pkg === st.pkg); });
-      tpBtns.forEach(function(b){ b.classList.toggle('is-on', b.dataset.tp === st.tp); });
+      pkBtns.forEach(function(b){ var on = b.dataset.pkg === st.pkg; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      tpBtns.forEach(function(b){ var on = b.dataset.tp === st.tp; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       var std = st.tp === 'standard';
       cTpNote.textContent = std ? 'VLESS on TCP 443 · keeps the package quota' : (st.tp === 'wireguard' ? 'Raw UDP · bills to general quota' : 'UDP 443 · bills to general quota');
       laneSni.textContent = std ? 'server_name = "' + P[st.pkg].domain + '"' : 'no TCP name on the wire';
@@ -858,6 +941,9 @@
     function tick(){
       st.sec += 1; st.down += 0.6 + Math.random() * 4.2; st.up += 0.15 + Math.random() * 1.0;
       cSession.textContent = fmtTime(st.sec) + ' · ↓ ' + st.down.toFixed(1) + ' MB · ↑ ' + st.up.toFixed(1) + ' MB';
+      var b = billed();
+      Q[b].left = Math.max(0, Q[b].left - (0.05 + Math.random() * 0.05));
+      paintQuota();
     }
     function setOn(v){
       if (st.on === v) return;
@@ -869,7 +955,14 @@
     dial.addEventListener('click', function(){ setOn(!st.on); });
     pkBtns.forEach(function(b){ b.addEventListener('click', function(){ st.pkg = b.dataset.pkg; renderConsole(); }); });
     tpBtns.forEach(function(b){ b.addEventListener('click', function(){ st.tp = b.dataset.tp; renderConsole(); }); });
+    if (qReset) qReset.addEventListener('click', function(){
+      Q.gamerz.left = Q0.gamerz; Q.streamerz.left = Q0.streamerz; Q.general.left = Q0.general;
+      st.sec = 0; st.down = 0; st.up = 0;
+      cSession.textContent = '00:00 · ↓ 0.0 MB · ↑ 0.0 MB';
+      paintQuota();
+    });
     renderConsole();
+    paintQuota();
 
     /* lane canvas */
     var cv = $('#laneCanvas');
@@ -915,7 +1008,11 @@
       }
       ctx.globalAlpha = 1;
     }
-    function loop(now){ draw(now); requestAnimationFrame(loop); }
+    var consoleVisible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){ es.forEach(function(e){ consoleVisible = e.isIntersecting; }); }, { threshold: 0.01 }).observe(consoleEl);
+    }
+    function loop(now){ if (consoleVisible && !document.hidden) draw(now); requestAnimationFrame(loop); }
     sizeCanvas();
     if (!reduced) requestAnimationFrame(loop); else draw(0);
     window.addEventListener('resize', function(){ sizeCanvas(); if (reduced) draw(0); });
@@ -935,6 +1032,8 @@
       });
       themeNow.textContent = name;
       readColors();
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
       if (reduced) draw(0);
       if (save) { try { localStorage.setItem('qv-theme', t); } catch(e) {} }
     }
@@ -954,7 +1053,9 @@
       'tiktok.com': 'Streamerz', 'netflix.com': 'Streamerz'
     };
     var sniInput = $('#sni'), sniOut = $('#sniOut'), billTo = $('#billTo'), packetEl = $('#packet');
-    var chips = $$('.chip');
+    var chips = $$('.chip'), wtp = 'standard', wtpBtns = $$('[data-wtp]');
+    var pTitle = $('#pTitle'), pMode = $('#pMode'), pL1a = $('#pL1a'), pL1b = $('#pL1b');
+    var pL2 = $('#pL2'), pL3 = $('#pL3'), pL4 = $('#pL4');
     function norm(v){ return String(v || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, ''); }
     function matchSni(v){
       if (SNI[v]) return SNI[v];
@@ -963,14 +1064,35 @@
     }
     function renderSni(){
       var v = norm(sniInput.value) || 'youtube.com';
-      sniOut.textContent = v;
       var hit = matchSni(v);
-      billTo.textContent = hit || 'General quota';
-      packetEl.dataset.bill = hit ? hit.toLowerCase() : 'general';
+      var std = wtp === 'standard';
+      billTo.textContent = std ? (hit || 'General quota') : 'General quota';
+      packetEl.dataset.bill = (std && hit) ? hit.toLowerCase() : 'general';
+      if (std) {
+        pTitle.textContent = 'TLS ClientHello'; pMode.textContent = 'TCP 443';
+        pL1a.textContent = 'server_name = "'; sniOut.textContent = v; pL1b.textContent = '"';
+        pL2.textContent = 'version     = TLS 1.3';
+        pL3.textContent = 'transport   = standard';
+        pL4.textContent = 'alpn        = h2'; pL4.parentElement.style.display = '';
+      } else if (wtp === 'wireguard') {
+        pTitle.textContent = 'UDP packet'; pMode.textContent = 'UDP';
+        pL1a.textContent = 'no TLS handshake for the ISP'; sniOut.textContent = ''; pL1b.textContent = '';
+        pL2.textContent = 'transport   = wireguard';
+        pL3.textContent = 'bills to    = general quota';
+        pL4.textContent = ''; pL4.parentElement.style.display = 'none';
+      } else {
+        pTitle.textContent = 'UDP 443'; pMode.textContent = 'QUIC';
+        pL1a.textContent = 'server_name = "'; sniOut.textContent = v; pL1b.textContent = '"';
+        pL2.textContent = 'transport   = hysteria2';
+        pL3.textContent = 'ISPs read the name off TCP only';
+        pL4.textContent = 'bills to    = general quota'; pL4.parentElement.style.display = '';
+      }
       chips.forEach(function(c){ c.classList.toggle('is-on', norm(c.textContent) === v); });
+      wtpBtns.forEach(function(b){ var on = b.dataset.wtp === wtp; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     }
     sniInput.addEventListener('input', renderSni);
     chips.forEach(function(c){ c.addEventListener('click', function(){ sniInput.value = c.textContent.trim(); renderSni(); }); });
+    wtpBtns.forEach(function(b){ b.addEventListener('click', function(){ wtp = b.dataset.wtp; renderSni(); }); });
     renderSni();
 
     /* ---------- screen reel ---------- */
@@ -1027,6 +1149,38 @@
     });
     lbClose.addEventListener('click', function(){ lb.close(); });
     lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
+
+    /* live demo frame: Windows on desktop, Android on phones */
+    var stageWin = $('#stageWin'), stagePhone = $('#stagePhone');
+    var stageMq = null;
+    try { stageMq = matchMedia('(max-width: 900px)'); } catch(e) {}
+    if (stageWin && stagePhone) {
+      var stageFrames = {
+        win: { box: stageWin, f: stageWin.querySelector('iframe'), w: 1280, prop: '--s', loaded: false },
+        phone: { box: stagePhone, f: stagePhone.querySelector('iframe'), w: 390, prop: '--sp', loaded: false }
+      };
+      function phoneMode(){ return !!(stageMq && stageMq.matches); }
+      function sizeStage(){
+        for (var k in stageFrames) {
+          var o = stageFrames[k];
+          o.box.style.setProperty(o.prop, (o.box.clientWidth / o.w).toFixed(4));
+        }
+      }
+      function loadFrame(kind){
+        var o = stageFrames[kind];
+        if (o.loaded) return; o.loaded = true;
+        o.f.addEventListener('load', function(){ o.box.classList.add('ready'); });
+        o.f.src = o.f.dataset.src;
+      }
+      function ensureStage(){ loadFrame(phoneMode() ? 'phone' : 'win'); }
+      sizeStage();
+      window.addEventListener('resize', function(){ sizeStage(); ensureStage(); });
+      if (stageMq && stageMq.addEventListener) stageMq.addEventListener('change', function(){ sizeStage(); ensureStage(); });
+      if ('IntersectionObserver' in window) {
+        var sio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { ensureStage(); sio.disconnect(); } }); }, { rootMargin: '500px 0px' });
+        sio.observe($('#stage'));
+      } else ensureStage();
+    }
 
     /* copy invite */
     var copyBtn = $('#copyInv'), codeEl = $('#invCode');

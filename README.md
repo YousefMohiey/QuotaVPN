@@ -36,7 +36,7 @@ The Home screen: the package switch, the live connection, the WE quota panel and
 
 The interface runs live in your browser: try the [Windows demo](https://quotavpn.app/app/) or the [Android demo](https://quotavpn.app/phone/). No install, and no traffic is routed.
 
-The [site](https://quotavpn.app/) itself is interactive: a live console you can connect, a handshake simulator that shows where a server name bills, a screen reel, and the app's eight themes as a page-wide switcher.
+The [site](https://quotavpn.app/) itself is interactive: a live console you can connect, a handshake simulator that shows where a server name bills, a screen reel, the real 0.7.7 build embedded, and the app's eight themes as a page-wide switcher.
 
 ## What the app does
 
