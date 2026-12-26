@@ -250,8 +250,8 @@
   @media (max-width: 820px) {
     .stages { display: flex; flex-direction: column; min-height: 0; }
     .stage-left { order: 3; padding: 32px var(--m) 36px; }
-    .stage-right { order: 1; min-height: 46svh; padding: 48px var(--m) 104px; }
-    .stage-ctrl { order: 2; position: static; padding: 0 var(--m); margin-top: -44px; }
+    .stage-right { order: 1; min-height: 0; padding: 40px var(--m) 40px; }
+    .stage-ctrl { order: 2; position: static; padding: 0 var(--m) 18px; margin-top: 0; }
     .snames { grid-template-columns: 1fr 1fr; gap: 4px 16px; }
   }
 
@@ -465,7 +465,7 @@
         <span class="cl">Finally, it bills there.</span>
       </h2>
       <p class="stage-sub rv" aria-live="polite">
-        <span class="cl on">The setup is 7 MB. On first launch Windows asks the card server for this PC's included card.</span>
+        <span class="cl on">The Windows setup is 7 MB and installs for the current user. No admin rights needed.</span>
         <span class="cl">Gamerz or Streamerz. Each preset keeps its own server list and puts that server name into the handshake.</span>
         <span class="cl">Standard is VLESS on TCP 443 and keeps the package quota. WireGuard and Hysteria2 are raw UDP and spend general quota.</span>
         <span class="cl">The session counts against the package you picked instead of your general quota.</span>
@@ -521,7 +521,7 @@
         <li><button class="sname" type="button" aria-current="true">Install</button></li>
         <li><button class="sname" type="button">Pick a package</button></li>
         <li><button class="sname" type="button">Connect</button></li>
-        <li><button class="sname" type="button">Bills there</button></li>
+        <li><button class="sname" type="button">It bills there</button></li>
       </ul>
     </div>
   </section>
