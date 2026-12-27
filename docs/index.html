@@ -6,8 +6,8 @@
 <title>QuotaVPN</title>
 <meta name="description" content="A free, open source VPN for Windows and Android. Pick Gamerz or Streamerz and the session counts toward that package instead of general quota.">
 <link rel="canonical" href="https://quotavpn.app/">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07070b">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08080c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuotaVPN">
 <meta property="og:title" content="QuotaVPN: play on the quota you picked">
@@ -24,9 +24,7 @@
 <link rel="dns-prefetch" href="https://api.github.com">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<script>try{var t=localStorage.getItem('qv-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,76 +47,27 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <a class="brand" href="#top" aria-label="QuotaVPN home">
-    <span class="brand-tile"><img src="assets/icon.png" width="34" height="34" alt=""></span>
-    <span class="brand-text">
-      <span class="brand-name">QuotaVPN</span>
-      <span class="brand-sub">Quota-aware VPN <span class="slash">/</span> Windows + Android</span>
-    </span>
-  </a>
-  <div class="topbar-right">
-    <span class="status-pill"><span class="dot"></span>Open source &middot; MIT</span>
-    <button class="cursor-toggle is-on" id="cursorToggle" type="button" aria-pressed="true" title="Toggle the glass cursor">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
-      <span class="label">Glass cursor</span>
-      <span class="switch" aria-hidden="true"><span class="knob"></span></span>
-    </button>
-    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
-      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-    </button>
-  </div>
-</header>
+<div class="page">
 
-<div class="shell">
-  <aside class="sidebar" aria-label="Page sections">
-    <div class="side-label">WORKSPACE</div>
-    <nav class="nav" id="sectionNav" aria-label="Sections">
-      <span class="nav-indicator" aria-hidden="true"></span>
-      <a class="nav-item is-active" href="#top" data-section="overview">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
-        <span class="nav-copy"><span class="nav-title">Overview</span><span class="nav-sub">Download and preview</span></span>
-      </a>
-      <a class="nav-item" href="#preview" data-section="preview">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="m10 7 4 3-4 3V7Z"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
-        <span class="nav-copy"><span class="nav-title">Live preview</span><span class="nav-sub">Try the Windows app</span></span>
-      </a>
-      <a class="nav-item" href="#how" data-section="how">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></span>
-        <span class="nav-copy"><span class="nav-title">How it works</span><span class="nav-sub">The TLS handshake</span></span>
-      </a>
-      <a class="nav-item" href="#download" data-section="download">
-        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span>
-        <span class="nav-copy"><span class="nav-title">Download</span><span class="nav-sub">Windows and Android</span></span>
-      </a>
+  <header class="nav glass">
+    <a class="brand" href="#top" aria-label="QuotaVPN home">
+      <img src="assets/icon.png" width="28" height="28" alt="">
+      <span>QuotaVPN</span>
+    </a>
+    <nav class="nav-links" aria-label="Links">
+      <a href="#preview">Preview</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/YousefMohiey/QuotaVPN" target="_blank" rel="noopener">GitHub</a>
     </nav>
+    <a class="btn btn-primary dl-win" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe">Download</a>
+  </header>
 
-    <div class="side-links">
-      <div class="side-label">LINKS</div>
-      <a class="side-link" href="https://github.com/YousefMohiey/QuotaVPN">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-      <a class="side-link" href="https://github.com/YousefMohiey/QuotaVPN/releases">Releases <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-      <a class="side-link" href="https://quotavpn.app/phone/">Android demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-    </div>
+  <main id="main">
 
-    <div class="side-card">
-      <div class="side-card-head">
-        <span class="mini-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></span>
-        <div>
-          <div class="side-card-name">QuotaVPN</div>
-          <div class="side-card-sub">MIT / v<span data-win-ver>0.7.7</span></div>
-        </div>
-      </div>
-      <p class="side-card-note">Free and open source. No account needed.</p>
-    </div>
-  </aside>
-
-  <main class="content" id="main">
-
-    <section class="section hero" id="overview" data-section>
-      <div class="eyebrow"><span class="eyebrow-dot"></span>Windows and Android &middot; free and open source</div>
-      <h1>Play on the <span class="accent">quota</span> you picked.</h1>
-      <p class="lead">Your ISP sorts traffic by the server name in the TLS handshake. QuotaVPN writes the name of the package you pick into that handshake, so the session counts toward <b>Gamerz</b> or <b>Streamerz</b> instead of your general quota.</p>
+    <section class="hero">
+      <p class="eyebrow"><span class="dot"></span>Free and open source &middot; Windows and Android</p>
+      <h1>Play on the quota you picked.</h1>
+      <p class="lead">Your ISP sorts traffic by the server name in the TLS handshake. QuotaVPN puts the package you pick there, so the session counts toward <strong>Gamerz</strong> or <strong>Streamerz</strong> instead of your general quota.</p>
       <div class="actions">
         <a class="btn btn-primary dl-win" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z"/></svg>
@@ -129,154 +78,83 @@
           Android APK
         </a>
       </div>
-      <div class="meta-row">
-        <span class="meta-chip"><span class="mono-label">WINDOWS</span><b data-win-ver>0.7.7</b><span class="dim">&middot;</span><b data-win-size>7 MB</b></span>
-        <span class="meta-chip"><span class="mono-label">ANDROID</span><b data-apk-ver>0.7.5</b><span class="dim">&middot;</span><b data-apk-size>91 MB</b></span>
-        <span class="meta-chip"><b>MIT</b><span class="dim">&middot;</span><span>no account</span></span>
-      </div>
-      <div class="stats">
-        <div class="stat-card">
-          <span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
-          <div class="stat-copy">
-            <span class="stat-label">Windows build</span>
-            <span class="stat-value">v<span data-win-ver>0.7.7</span></span>
-            <span class="stat-sub">x64 installer &middot; <span data-win-size>7 MB</span></span>
-          </div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
-          <div class="stat-copy">
-            <span class="stat-label">Android build</span>
-            <span class="stat-value">v<span data-apk-ver>0.7.5</span></span>
-            <span class="stat-sub">APK &middot; <span data-apk-size>91 MB</span></span>
-          </div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <div class="stat-copy">
-            <span class="stat-label">License</span>
-            <span class="stat-value">MIT</span>
-            <span class="stat-sub">No account needed</span>
-          </div>
-        </div>
-      </div>
+      <p class="meta">
+        <span>Windows <b data-win-ver>0.7.7</b> &middot; <b data-win-size>7 MB</b></span>
+        <span class="sep">&middot;</span>
+        <span>Android <b data-apk-ver>0.7.5</b> &middot; <b data-apk-size>91 MB</b></span>
+        <span class="sep">&middot;</span>
+        <span>MIT</span>
+      </p>
     </section>
 
-    <section class="section" id="preview" data-section>
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">LIVE DEMO</div>
-          <h2>Try it here.</h2>
-          <p>The real Windows build, running in this page. Nothing is installed and no traffic is routed.</p>
-        </div>
-        <span class="badge badge-green"><span class="dot"></span>Windows <span data-win-ver>0.7.7</span></span>
-      </div>
-      <div class="card preview-card">
-        <div class="window">
-          <div class="titlebar">
-            <img src="assets/icon.png" width="16" height="16" alt="">
-            <span class="t">QuotaVPN <span data-win-ver>0.7.7</span></span>
-            <span class="win-ctrls" aria-hidden="true">
-              <span><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></span>
-              <span><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1.2"/></svg></span>
-              <span><svg viewBox="0 0 12 12"><path d="m3 3 6 6M9 3l-6 6"/></svg></span>
-            </span>
-          </div>
-          <div class="win-body" id="winBody">
-            <iframe data-src="demo-frame.html?src=app/index.html&amp;n=win&amp;v=10" title="QuotaVPN for Windows, live interactive demo" loading="lazy"></iframe>
-            <a class="win-fallback" href="https://quotavpn.app/app/" aria-label="Open the live demo">
-              <img src="assets/screens/home.webp" width="1440" height="900" alt="QuotaVPN Home screen on Windows">
-              <span>Open the live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-            </a>
-          </div>
-        </div>
-        <div class="preview-foot">
-          <p class="preview-note">This is the <span data-win-ver>0.7.7</span> Windows build. On a phone, <a href="https://quotavpn.app/phone/">try the Android demo</a>.</p>
-          <a class="text-link" href="https://quotavpn.app/app/">Open in a new tab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-        </div>
-      </div>
+    <section class="demo" id="preview" aria-label="QuotaVPN live app">
+      <iframe data-src="demo-frame.html?src=app/index.html&amp;n=win&amp;v=10" title="QuotaVPN for Windows, live interactive demo"></iframe>
+      <a class="demo-fallback" href="https://quotavpn.app/app/" aria-label="Open the live demo">
+        <img src="assets/screens/home.webp" width="1440" height="900" alt="QuotaVPN Home screen on Windows">
+      </a>
     </section>
 
-    <section class="section" id="how" data-section>
+    <section class="how" id="how">
       <div class="section-head">
-        <div>
-          <div class="section-kicker">HOW IT WORKS</div>
-          <h2>One name in the handshake.</h2>
-          <p>No custom protocol and no account. QuotaVPN works with the package names your ISP already reads in the TLS handshake.</p>
-        </div>
+        <h2>How it works</h2>
+        <p>No account and no custom protocol. QuotaVPN uses the package name your ISP already reads.</p>
       </div>
       <div class="steps">
-        <article class="card step-card">
-          <div class="step-top">
-            <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg></span>
-            <span class="step-num">01</span>
-          </div>
-          <h3>Pick Gamerz or Streamerz</h3>
-          <p>Choose the package you want the session to count toward. No account is needed, and the app is free and open source.</p>
-        </article>
-        <article class="card step-card">
-          <div class="step-top">
-            <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <span class="step-num">02</span>
-          </div>
-          <h3>QuotaVPN writes the handshake</h3>
-          <p>Your ISP sorts traffic by the server name in the TLS handshake. QuotaVPN puts the package name you picked there.</p>
-        </article>
-        <article class="card step-card">
-          <div class="step-top">
-            <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
-            <span class="step-num">03</span>
-          </div>
-          <h3>It counts toward that package</h3>
-          <p>The session is billed to Gamerz or Streamerz instead of your general quota, so the data you picked is the data that gets used.</p>
-        </article>
-      </div>
-      <p class="fineprint">MIT licensed on GitHub. Windows and Android builds live in the same repository.</p>
-    </section>
-
-    <section class="section" id="download" data-section>
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">DOWNLOAD</div>
-          <h2>Get QuotaVPN.</h2>
-          <p>Pick your platform. Every release is published on GitHub.</p>
+        <div class="step glass">
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <h3>Pick a package</h3>
+          <p>Choose Gamerz or Streamerz. The app is free, open source and needs no account.</p>
         </div>
-        <span class="badge">MIT &middot; v<span data-win-ver>0.7.7</span></span>
-      </div>
-      <div class="dl-grid">
-        <a class="card dl-tile dl-win" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe">
-          <span class="tile-top">
-            <span class="tile-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z"/></svg></span>
-            <span class="tile-os">Windows 10 / 11</span>
-          </span>
-          <span class="tile-title">Windows installer</span>
-          <span class="tile-meta">v<span data-win-ver>0.7.7</span> &middot; x64 setup &middot; <span data-win-size>7 MB</span></span>
-          <span class="tile-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-        </a>
-        <a class="card dl-tile dl-apk" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN-mobile-signed.apk">
-          <span class="tile-top">
-            <span class="tile-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a2 2 0 0 1-2 2h-1v2h-2v-2h-2v2H9v-2H8a2 2 0 0 1-2-2V9Zm-2 .5A1.5 1.5 0 0 1 5.5 11v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 4 9.5Zm16 0a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 20 9.5ZM8.2 3.3l1.2 2.1a6.5 6.5 0 0 1 5.2 0l1.2-2.1.9.5-1.2 2.1A6 6 0 0 1 18 9H6a6 6 0 0 1 2.5-3.1L7.3 3.8l.9-.5ZM9.5 7.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Zm5 0a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z"/></svg></span>
-            <span class="tile-os">Android</span>
-          </span>
-          <span class="tile-title">Android APK</span>
-          <span class="tile-meta">v<span data-apk-ver>0.7.5</span> &middot; signed APK &middot; <span data-apk-size>91 MB</span></span>
-          <span class="tile-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-        </a>
+        <div class="step glass">
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <h3>QuotaVPN writes the handshake</h3>
+          <p>QuotaVPN puts the package name into the TLS server name your ISP already reads.</p>
+        </div>
+        <div class="step glass">
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span>
+          <h3>It counts toward that package</h3>
+          <p>The session is counted toward Gamerz or Streamerz instead of your general quota.</p>
+        </div>
       </div>
     </section>
 
-    <footer class="content-foot">
-      <span>QuotaVPN &middot; MIT</span>
-      <nav aria-label="Footer">
-        <a href="https://github.com/YousefMohiey/QuotaVPN">GitHub</a>
-        <a href="https://github.com/YousefMohiey/QuotaVPN/releases">Releases</a>
-        <a href="https://quotavpn.app/app/">Windows demo</a>
-        <a href="https://quotavpn.app/phone/">Android demo</a>
-        <a href="https://github.com/YousefMohiey/solace-ui">UI kit</a>
-      </nav>
-    </footer>
+    <section class="download" id="download">
+      <div class="section-head">
+        <h2>Download</h2>
+        <p>Every release is published on GitHub.</p>
+      </div>
+      <div class="dl-panel glass">
+        <a class="dl-row dl-win" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe">
+          <span class="dl-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z"/></svg></span>
+          <span class="dl-copy">
+            <span class="dl-title">Windows 10 / 11</span>
+            <span class="dl-meta">Installer &middot; v<b data-win-ver>0.7.7</b> &middot; <b data-win-size>7 MB</b> &middot; x64</span>
+          </span>
+          <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+        </a>
+        <a class="dl-row dl-apk" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN-mobile-signed.apk">
+          <span class="dl-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a2 2 0 0 1-2 2h-1v2h-2v-2h-2v2H9v-2H8a2 2 0 0 1-2-2V9Zm-2 .5A1.5 1.5 0 0 1 5.5 11v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 4 9.5Zm16 0a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 20 9.5ZM8.2 3.3l1.2 2.1a6.5 6.5 0 0 1 5.2 0l1.2-2.1.9.5-1.2 2.1A6 6 0 0 1 18 9H6a6 6 0 0 1 2.5-3.1L7.3 3.8l.9-.5ZM9.5 7.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Zm5 0a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z"/></svg></span>
+          <span class="dl-copy">
+            <span class="dl-title">Android</span>
+            <span class="dl-meta">APK &middot; v<b data-apk-ver>0.7.5</b> &middot; <b data-apk-size>91 MB</b> &middot; signed</span>
+          </span>
+          <span class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+        </a>
+      </div>
+    </section>
 
   </main>
+
+  <footer>
+    <span>QuotaVPN &middot; MIT</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/YousefMohiey/QuotaVPN" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/YousefMohiey/QuotaVPN/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://quotavpn.app/app/" target="_blank" rel="noopener">Windows demo</a>
+      <a href="https://quotavpn.app/phone/" target="_blank" rel="noopener">Android demo</a>
+    </nav>
+  </footer>
+
 </div>
 
 <script src="assets/glass-cursor.js"></script>

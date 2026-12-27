@@ -534,7 +534,7 @@
         body.querySelectorAll('[data-live-only]').forEach(function (n) { n.remove(); });
       }
 
-      var fallback = clone.querySelector('.win-fallback');
+      var fallback = clone.querySelector('.demo-fallback, .win-fallback');
       if (fallback) fallback.style.setProperty('display', 'block', 'important');
 
       var images = Array.from(clone.querySelectorAll('img'));
@@ -556,7 +556,8 @@
         'html { width: ' + width + 'px !important; min-height: ' + height + 'px !important; }',
         'body { width: ' + width + 'px !important; min-height: ' + height + 'px !important; }',
         '*, *::before, *::after { animation: none !important; transition: none !important; }',
-        '.win-fallback { display: block !important; }',
+        '.demo-fallback, .win-fallback { display: block !important; }',
+        '.demo.ready .demo-fallback, .win-body.ready .win-fallback { display: block !important; }',
         '.skip { display: none !important; }'
       ].join('\n');
       var head = clone.querySelector('head');
