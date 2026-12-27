@@ -841,7 +841,7 @@
 
     function onPointerLeave(event) {
       var related = event && event.relatedTarget;
-      if (related && related.tagName !== 'IFRAME') return;
+      if (related && related.nodeType === 1) return;
       pointer.present = false;
       removeClass();
       if (trail.seeded) requestFrame();
@@ -856,6 +856,10 @@
         if (trail.seeded) requestFrame();
       });
       window.addEventListener('blur', function () {
+        // Clicking into a same-origin iframe (the live app) moves focus there;
+        // keep the glass cursor alive, the page feeds that frame's pointer in.
+        var active = document.activeElement;
+        if (active && active.tagName === 'IFRAME') return;
         pointer.present = false;
         removeClass();
         if (trail.seeded) requestFrame();
@@ -866,13 +870,6 @@
       window.addEventListener('resize', function () {
         resize();
         if (snapshotReady) scheduleRefresh();
-      });
-      document.querySelectorAll('iframe').forEach(function (frameEl) {
-        frameEl.addEventListener('mouseenter', function () {
-          pointer.present = false;
-          removeClass();
-          if (trail.seeded) requestFrame();
-        });
       });
     }
 

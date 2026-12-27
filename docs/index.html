@@ -7,7 +7,7 @@
 <meta name="description" content="A free, open source VPN for Windows and Android. Pick Gamerz or Streamerz and the session counts toward that package instead of general quota.">
 <link rel="canonical" href="https://quotavpn.app/">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#08080c">
+<meta name="theme-color" content="#070a11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuotaVPN">
 <meta property="og:title" content="QuotaVPN: play on the quota you picked">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.github.com">
 <link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
@@ -65,62 +65,99 @@
   <main id="main">
 
     <section class="hero">
-      <p class="eyebrow"><span class="dot"></span>Free and open source &middot; Windows and Android</p>
-      <h1>Play on the quota you picked.</h1>
-      <p class="lead">Your ISP sorts traffic by the server name in the TLS handshake. QuotaVPN puts the package you pick there, so the session counts toward <strong>Gamerz</strong> or <strong>Streamerz</strong> instead of your general quota.</p>
-      <div class="actions">
-        <a class="btn btn-primary dl-win" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z"/></svg>
-          Download for Windows
-        </a>
-        <a class="btn btn-glass dl-apk" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN-mobile-signed.apk">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a2 2 0 0 1-2 2h-1v2h-2v-2h-2v2H9v-2H8a2 2 0 0 1-2-2V9Zm-2 .5A1.5 1.5 0 0 1 5.5 11v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 4 9.5Zm16 0a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 20 9.5ZM8.2 3.3l1.2 2.1a6.5 6.5 0 0 1 5.2 0l1.2-2.1.9.5-1.2 2.1A6 6 0 0 1 18 9H6a6 6 0 0 1 2.5-3.1L7.3 3.8l.9-.5ZM9.5 7.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Zm5 0a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z"/></svg>
-          Android APK
-        </a>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Free and open source &middot; Windows and Android</p>
+        <h1>Play on the quota you picked.</h1>
+        <p class="lead">QuotaVPN bills your traffic to the package you choose. Pick <strong>Gamerz</strong> or <strong>Streamerz</strong> and the session counts toward that package, not your general quota.</p>
+        <div class="actions">
+          <a class="btn btn-primary dl-win" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.7/QuotaVPN_0.7.7_x64-setup.exe">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-glass dl-apk" href="https://github.com/YousefMohiey/QuotaVPN/releases/download/v0.7.5/QuotaVPN-mobile-signed.apk">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a2 2 0 0 1-2 2h-1v2h-2v-2h-2v2H9v-2H8a2 2 0 0 1-2-2V9Zm-2 .5A1.5 1.5 0 0 1 5.5 11v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 4 9.5Zm16 0a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 20 9.5ZM8.2 3.3l1.2 2.1a6.5 6.5 0 0 1 5.2 0l1.2-2.1.9.5-1.2 2.1A6 6 0 0 1 18 9H6a6 6 0 0 1 2.5-3.1L7.3 3.8l.9-.5ZM9.5 7.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Zm5 0a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z"/></svg>
+            Android APK
+          </a>
+        </div>
+        <p class="meta">
+          <span>Windows <b data-win-ver>0.7.7</b> &middot; <b data-win-size>7 MB</b></span>
+          <span class="sep">&middot;</span>
+          <span>Android <b data-apk-ver>0.7.5</b> &middot; <b data-apk-size>91 MB</b></span>
+          <span class="sep">&middot;</span>
+          <span>MIT</span>
+        </p>
       </div>
-      <p class="meta">
-        <span>Windows <b data-win-ver>0.7.7</b> &middot; <b data-win-size>7 MB</b></span>
-        <span class="sep">&middot;</span>
-        <span>Android <b data-apk-ver>0.7.5</b> &middot; <b data-apk-size>91 MB</b></span>
-        <span class="sep">&middot;</span>
-        <span>MIT</span>
-      </p>
+
+      <aside class="quota-card glass" aria-hidden="true">
+        <div class="quota-head">
+          <span class="kicker">Quota routing</span>
+          <span class="quota-pill"><i></i>Standard &middot; VLESS</span>
+        </div>
+        <div class="quota-row is-active">
+          <span class="quota-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4 4 0 0 1 3.9 3.1l.9 4.2a2.2 2.2 0 0 1-4 1.6L16.5 15h-9l-1.3 1.9a2.2 2.2 0 0 1-4-1.6l.9-4.2A4 4 0 0 1 7 8Z"/><path d="M8 11v2M7 12h2M15.5 11.5h.01M17.5 13.5h.01"/></svg></span>
+          <div>
+            <div class="quota-name">Gamerz <small>ea.com</small></div>
+            <div class="quota-bar"><i style="width:70%"></i></div>
+          </div>
+          <div class="quota-val"><b>35 GB</b><span>left &middot; 70%</span></div>
+        </div>
+        <div class="quota-row">
+          <span class="quota-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5v-5Z" fill="currentColor" stroke="none"/></svg></span>
+          <div>
+            <div class="quota-name">Streamerz <small>youtube.com</small></div>
+            <div class="quota-bar"><i style="width:56%"></i></div>
+          </div>
+          <div class="quota-val"><b>28 GB</b><span>left &middot; 56%</span></div>
+        </div>
+        <div class="quota-foot">
+          <span>General quota</span>
+          <b>125.5 GB left</b>
+        </div>
+      </aside>
     </section>
 
-    <section class="demo" id="preview" aria-label="QuotaVPN live app">
-      <iframe data-src="demo-frame.html?src=app/index.html&amp;n=win&amp;v=10" title="QuotaVPN for Windows, live interactive demo"></iframe>
-      <a class="demo-fallback" href="https://quotavpn.app/app/" aria-label="Open the live demo">
-        <img src="assets/screens/home.webp" width="1440" height="900" alt="QuotaVPN Home screen on Windows">
-      </a>
+    <section class="stage" id="preview" aria-label="QuotaVPN live app">
+      <div class="demo" id="demo">
+        <iframe data-src="demo-frame.html?src=app/index.html&amp;n=win&amp;v=10" title="QuotaVPN for Windows, live interactive demo"></iframe>
+        <a class="demo-fallback" href="https://quotavpn.app/app/" aria-label="Open the live demo">
+          <img src="assets/screens/home.webp" width="1440" height="900" alt="QuotaVPN Home screen on Windows">
+        </a>
+      </div>
     </section>
 
     <section class="how" id="how">
       <div class="section-head">
-        <h2>How it works</h2>
+        <div>
+          <span class="kicker">Routing</span>
+          <h2>How it works</h2>
+        </div>
         <p>No account and no custom protocol. QuotaVPN uses the package name your ISP already reads.</p>
       </div>
       <div class="steps">
         <div class="step glass">
-          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
           <h3>Pick a package</h3>
           <p>Choose Gamerz or Streamerz. The app is free, open source and needs no account.</p>
         </div>
         <div class="step glass">
-          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="10" x="4" y="11" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></span>
           <h3>QuotaVPN writes the handshake</h3>
-          <p>QuotaVPN puts the package name into the TLS server name your ISP already reads.</p>
+          <p>The package name goes into the TLS server name your ISP already reads.</p>
         </div>
         <div class="step glass">
-          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span>
+          <span class="step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="2"/><path d="M6.5 10v4a2 2 0 0 0 2 2h4"/><rect width="7" height="7" x="14" y="14" rx="2"/><path d="M10 7h4a2 2 0 0 1 2 2v3"/></svg></span>
           <h3>It counts toward that package</h3>
-          <p>The session is counted toward Gamerz or Streamerz instead of your general quota.</p>
+          <p>Your session is billed to Gamerz or Streamerz instead of your general quota.</p>
         </div>
       </div>
     </section>
 
     <section class="download" id="download">
       <div class="section-head">
-        <h2>Download</h2>
+        <div>
+          <span class="kicker">Releases</span>
+          <h2>Download</h2>
+        </div>
         <p>Every release is published on GitHub.</p>
       </div>
       <div class="dl-panel glass">

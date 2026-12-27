@@ -14,34 +14,80 @@
       if (glassOK) GC.setEnabled(true);
     } catch (e) { glassOK = false; }
   }
-  function refreshGlass(immediate) {
-    if (!glassOK) return;
-    if (immediate) GC.refresh(true); else GC.refresh();
+  function refreshGlass() {
+    if (glassOK) GC.refresh();
   }
 
-  /* ---- live app iframe, sized 1280x800 inside a 16:10 box ------------- */
-  var demo = $('#preview');
+  /* ---- live app iframe, sized 1280x800 inside a 16:10 box ----------------
+     The frame stays same-origin, so the site gives the app a transparent
+     background (it then sits on the glass stage) and feeds pointer movement
+     back to the page so the glass cursor keeps working over the app. */
+  var stage = $('#preview');
+  var demo = stage ? stage.querySelector('.demo') : null;
   var frame = demo ? demo.querySelector('iframe') : null;
   var frameLoaded = false;
+
   function isSmall() { try { return matchMedia('(max-width: 640px)').matches; } catch (e) { return false; } }
-  function sizeBody() {
-    if (!demo) return;
-    demo.style.setProperty('--s', (demo.clientWidth / 1280).toFixed(4));
+  function sizeDemo() {
+    if (demo) demo.style.setProperty('--s', (demo.clientWidth / 1280).toFixed(4));
   }
+
+  function integrateFrame() {
+    var doc, win;
+    try { doc = frame.contentDocument; win = frame.contentWindow; } catch (e) { return; }
+    if (!doc || !doc.documentElement) return;
+
+    var css = [
+      'html, body, .scene, .bg-\\[var\\(--bg\\)\\] { background: transparent !important; }',
+      ':root { --bg: transparent !important; --side: rgba(8, 12, 22, .5) !important; }'
+    ];
+    if (glassOK) css.push('html, html * { cursor: none !important; }');
+    var style = doc.createElement('style');
+    style.id = 'qv-embed';
+    style.textContent = css.join('\n');
+    (doc.head || doc.documentElement).appendChild(style);
+
+    if (!glassOK) return;
+
+    function forward(e) {
+      if (e && e.pointerType === 'touch') return;
+      var rect = frame.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var sx = rect.width / (frame.offsetWidth || 1280);
+      var sy = rect.height / (frame.offsetHeight || 800);
+      var x = rect.left + e.clientX * sx;
+      var y = rect.top + e.clientY * sy;
+      var Ctor = window.PointerEvent || window.MouseEvent;
+      window.dispatchEvent(new Ctor('pointermove', {
+        clientX: x, clientY: y, pointerType: 'mouse', bubbles: true, cancelable: false
+      }));
+    }
+    function leave(e) {
+      if (e && e.relatedTarget) return;
+      var Ctor = window.PointerEvent || window.MouseEvent;
+      document.dispatchEvent(new Ctor('pointerout', { pointerType: 'mouse', bubbles: true, relatedTarget: null }));
+    }
+
+    doc.addEventListener('pointermove', forward, { passive: true });
+    doc.addEventListener('pointerdown', forward, { passive: true });
+    doc.documentElement.addEventListener('pointerleave', leave);
+  }
+
   function ensureFrame() {
     if (!demo || !frame || frameLoaded || isSmall()) return;
     frameLoaded = true;
     frame.addEventListener('load', function () {
       demo.classList.add('ready');
-      sizeBody();
+      sizeDemo();
+      integrateFrame();
     });
     frame.src = frame.dataset.src;
   }
   if (demo && frame) {
-    sizeBody();
+    sizeDemo();
     ensureFrame();
     window.addEventListener('resize', function () {
-      sizeBody();
+      sizeDemo();
       ensureFrame();
       refreshGlass();
     });
@@ -114,10 +160,10 @@
     .catch(function () {});
 
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { refreshGlass(true); });
+    document.fonts.ready.then(function () { refreshGlass(); });
   }
   window.addEventListener('load', function () {
-    sizeBody();
+    sizeDemo();
     refreshGlass();
   });
 })();
