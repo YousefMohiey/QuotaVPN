@@ -293,10 +293,7 @@
 
   function detectSupport() {
     if (!window.WebGL2RenderingContext) return false;
-    if (window.matchMedia) {
-      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return false;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    }
+    if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return false;
     if (navigator.userAgentData && navigator.userAgentData.mobile) return false;
     return true;
   }
